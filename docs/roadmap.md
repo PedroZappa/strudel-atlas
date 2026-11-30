@@ -24,8 +24,9 @@ This is the active implementation roadmap for Strudel Atlas. The authoritative s
 - [x] Specification split into topic documents under `docs/` and this roadmap created.
 - [x] Formal ADRs written under `docs/decisions/`.
 - [x] Phase 0 Rust project skeleton created.
+- [x] Phase 1 shared entity metadata model created.
 
-No schemas, canonical data, generated artifacts, or dependencies exist yet. The Phase 0 skeleton was verified with `cargo check` and `cargo test`; both passed. No dependency installs or Git-mutating commands were run.
+No schemas, canonical data or generated artifacts exist yet. The approved Phase 1 dependencies are `serde` 1 with `derive` as a runtime dependency and `serde_json` 1 as a dev-dependency for model tests. Version selections are recorded in [ADR-0008](decisions/0008-initial-dependency-set.md). No Git-mutating commands were run.
 
 ## Resolved architecture decisions
 
@@ -112,7 +113,7 @@ Do not begin bulk ingestion before these criteria pass.
 **Deliverable:** canonical entity models, versioned schemas, and validation rules.
 
 - [x] Add `Cargo.toml` and a minimal library-only crate.
-- [ ] Implement canonical entity models with shared common metadata.
+- [x] Implement canonical entity models with shared common metadata.
 - [ ] Implement domain-specific entity variants without collapsing all entities into one generic record.
 - [ ] Implement Serde serialization and deserialization.
 - [ ] Define and enforce stable ID validation.
@@ -412,3 +413,4 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - 2026-11-30 — Phase 0 — remaining decisions: the initial dependency set, fuzzy-search implementation and ADR timing were approved by the project owner and added to **Resolved architecture decisions**.
 - 2026-11-30 — Phase 0 — ADRs: formal ADRs were written under `docs/decisions/` for all resolved architecture decisions, including dependency and fuzzy-search decisions.
 - 2026-11-30 — Phase 0 — Rust skeleton: added `Cargo.toml`, `src/lib.rs` and `Cargo.lock` for a dependency-free library crate using Rust edition 2024. `cargo check` and `cargo test` passed; `cargo test` reported 0 unit tests and 0 doc tests.
+- 2026-11-30 — Phase 1 — shared metadata: added `EntityCommon`, strict canonical enums and minimal source/relationship references. `serde` was added with `derive`; `serde_json` was added as a dev-dependency for tests. `cargo fmt --check`, `cargo check` and `cargo test` passed; `cargo test` reported 4 unit tests and 0 doc tests.

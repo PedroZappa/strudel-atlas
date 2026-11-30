@@ -1,4 +1,6 @@
 //! Strudel Atlas reference knowledge library.
 //!
-//! This is the Phase 0 project skeleton. The data model, dataset loader,
+//! The canonical knowledge model is exposed through [`model`]. Dataset loading,
 //! validation, search, export and CLI APIs are planned but not implemented yet.
+
+pub mod model;

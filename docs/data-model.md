@@ -26,6 +26,14 @@ Optional fields should be omitted when genuinely unavailable or represented expl
 
 Never fabricate default values for missing upstream information.
 
+### Implemented common metadata contract
+
+Phase 1 implements a reusable `EntityCommon` Rust type for the required common fields. Domain-specific entities flatten it into top-level canonical JSON fields rather than nesting a `common` object.
+
+Unknown scalar metadata is represented explicitly with JSON `null`; missing common fields are rejected during deserialization. Empty arrays are used only when a collection is genuinely empty.
+
+`entity_type`, `verification`, source types and relationship types use strict snake_case Rust enums. Unknown enum values are rejected. Minimal source and relationship references support the common fields now; full records and validation are implemented in later roadmap items.
+
 ## Entity types
 
 The initial schema architecture must accommodate:

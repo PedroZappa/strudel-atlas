@@ -32,3 +32,9 @@ Each approved dependency has a direct requirement. Deferred dependencies lack a 
 - Dependencies are added only when their phase starts.
 - Any additional dependency requires a new approval.
 - Version selection and feature flags are recorded when dependencies are first added.
+
+## Version selection
+
+- 2026-11-30 — Phase 1: `serde` 1 with the `derive` feature was added as a runtime dependency; `Cargo.lock` resolved `serde` 1.0.229.
+- 2026-11-30 — Phase 1: `serde_json` 1 was added as a dev-dependency for model tests; `Cargo.lock` resolved `serde_json` 1.0.154. It is promoted to a runtime dependency when the dataset loader needs it.
+- `thiserror` and `clap` remain unadded until their implementation phases.
