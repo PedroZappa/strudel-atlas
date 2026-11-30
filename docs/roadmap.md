@@ -1,0 +1,413 @@
+# Implementation roadmap
+
+This is the active implementation roadmap for Strudel Atlas. The authoritative specification is [`../AGENTS.md`](../AGENTS.md); the topic split is indexed in [`README.md`](README.md).
+
+## Status rules
+
+- `- [ ]` means the item has not been verified as complete.
+- `- [x]` means the item is complete and has evidence in a commit, issue, pull request, test output, linked document, or this roadmap's verification log.
+- Check an item only after its acceptance criteria are met.
+- Update this file in the same change that completes an item.
+- Record verification notes beneath completed phases when useful.
+- Deliberate deferrals belong under **Deferred work**, with a reason and a revisit trigger.
+- No item is pre-checked merely because work has started.
+- Do not begin bulk ingestion before the foundational contracts in Phase 0 and Phase 1 are established.
+
+## Current position
+
+- [x] Repository inspected: only `.gitignore` and `AGENTS.md` existed at the start of Phase 0.
+- [x] `AGENTS.md` read in full and treated as the authoritative specification.
+- [x] Phase 0 architecture proposal delivered in the working session.
+- [x] Six unresolved architecture decisions answered by the project owner.
+- [x] Three remaining open decisions answered by the project owner.
+- [x] `AGENTS.md` remains unchanged; this documentation split is additive.
+- [x] Specification split into topic documents under `docs/` and this roadmap created.
+- [x] Formal ADRs written under `docs/decisions/`.
+- [ ] No implementation phase has started.
+
+No Rust source, schemas, canonical data, generated artifacts, tests, or Cargo metadata exist yet. No tests, builds, generation commands, dependency installs, or Git-mutating commands were run for this documentation change.
+
+## Resolved architecture decisions
+
+These decisions are summarized here; formal ADRs are in [`decisions/`](decisions/README.md).
+
+| Decision | Resolution |
+| --- | --- |
+| Entity file granularity | One JSON file per entity under domain directories; switch to grouped files only if a domain exceeds ~200 entities or tooling shows too many files. |
+| Runtime JSON Schema validation | No runtime `jsonschema` dependency; Serde typed deserialization validates at load, and versioned JSON Schema files are CI/external contracts. |
+| Version string representation | Opaque strings in the schema; optional semver parsing only for comparison queries. |
+| Ingestion implementation language | Rust core for normalization, identification, validation, provenance and review; external scripts only when a concrete source requires them, with per-dependency approval. |
+| CLI packaging | Same crate initially as a bin target; split only if a concrete build or distribution need appears. |
+| Relationship cycles | Allow cycles only for `RelatedTo`, `Uses`, and `Requires`; prohibit cycles for all identity, hierarchy and order relations. |
+| `AGENTS.md` vs `SPEC.md` | Keep `AGENTS.md` unchanged as the authoritative specification; do not create `SPEC.md` unless explicitly requested. |
+| Initial dependency set | `serde`, `serde_json`, `thiserror`, and `clap` when the CLI phase begins; defer all other dependencies. |
+| Fuzzy-search implementation | Small deterministic Levenshtein-based matcher in Atlas; no crate unless measurements justify one. |
+| ADR timing | Formal ADRs written in Phase 0, before implementation starts. |
+
+## Decisions requiring approval
+
+- [x] Approve the initial dependency set before adding any dependency.
+- [x] Choose the fuzzy-search implementation: manual edit distance or a crate.
+- [x] Decide when formal ADRs should be written: Phase 0, before implementation.
+- [ ] Add approved dependencies when their phases begin.
+
+## Deferred work
+
+Use this section for worthwhile improvements intentionally postponed.
+
+### Initial deferrals
+
+- **Embeddings, vector databases and external search services**
+  - Reason: initial search must be deterministic and local.
+  - Trigger: measured limitations of deterministic search on the real dataset.
+
+- **Database backends**
+  - Reason: the canonical repository is file-based; no concrete alternative-storage use case exists.
+  - Trigger: a concrete consumer or scale requirement that file storage cannot satisfy.
+
+- **MCP and local service integrations**
+  - Reason: future integrations, not initial core requirements.
+  - Trigger: a justified external consumer requirement.
+
+- **Shell completion for every shell**
+  - Reason: command structure must be designed for it, not implemented immediately.
+  - Trigger: explicit demand from users or downstream integrations.
+
+---
+
+## Phase 0 — Repository inspection and architecture
+
+**Deliverable:** foundational architecture and contracts.
+
+- [x] Inspect the repository.
+- [x] Review `AGENTS.md`.
+- [x] Establish project conventions.
+- [x] Review the specification.
+- [x] Identify architectural decisions requiring clarification.
+- [x] Establish the Rust toolchain baseline.
+- [x] Confirm the minimum dependency set policy.
+- [x] Define the canonical JSON organization strategy.
+- [x] Define the entity ID strategy.
+- [x] Define the source/provenance model.
+- [x] Split the specification into topic documents.
+- [x] Write initial ADRs for major decisions.
+- [ ] Create the Rust project skeleton when implementation is approved.
+
+### Phase 0 acceptance criteria
+
+- [x] Architectural boundaries are clear.
+- [x] No unnecessary infrastructure has been introduced.
+- [x] The canonical knowledge format is defined.
+- [x] Entity identity is defined.
+- [x] Provenance and verification are designed.
+- [x] Future integration requirements are accommodated.
+- [x] Initial ADRs exist for major decisions.
+
+Do not begin bulk ingestion before these criteria pass.
+
+---
+
+## Phase 1 — Data model and schemas
+
+**Deliverable:** canonical entity models, versioned schemas, and validation rules.
+
+- [ ] Add `Cargo.toml` and a minimal library-only crate.
+- [ ] Implement canonical entity models with shared common metadata.
+- [ ] Implement domain-specific entity variants without collapsing all entities into one generic record.
+- [ ] Implement Serde serialization and deserialization.
+- [ ] Define and enforce stable ID validation.
+- [ ] Define relationship types and cycle policy in code.
+- [ ] Define source records and verification statuses.
+- [ ] Define version metadata with opaque version strings.
+- [ ] Add versioned JSON Schemas for common, entity, function, mini-notation, package and recipe records.
+- [ ] Add valid fixtures.
+- [ ] Add invalid fixtures.
+- [ ] Add schema and model tests.
+- [ ] Write the data model and schema documentation.
+
+### Phase 1 acceptance criteria
+
+- [ ] Entity types are represented consistently.
+- [ ] Required metadata is validated.
+- [ ] IDs are deterministic and stable.
+- [ ] Relationships are explicit.
+- [ ] Provenance is supported.
+- [ ] Version metadata is supported.
+- [ ] JSON can be consumed independently of Rust.
+- [ ] `cargo test` passes and results are recorded.
+
+---
+
+## Phase 2 — Initial knowledge dataset
+
+**Deliverable:** first verified canonical dataset.
+
+- [ ] Create `data/manifest.json`.
+- [ ] Create `sources/sources.json`.
+- [ ] Add the official package catalog.
+- [ ] Add core functions.
+- [ ] Add pattern methods.
+- [ ] Add Mini-Notation entities.
+- [ ] Add parameters.
+- [ ] Add aliases.
+- [ ] Add API examples.
+- [ ] Add concepts.
+- [ ] Attach source metadata to sourced records.
+- [ ] Add entity relationships.
+- [ ] Set honest verification statuses.
+
+### Phase 2 acceptance criteria
+
+- [ ] Every record validates.
+- [ ] No duplicate canonical IDs exist.
+- [ ] Relationships resolve.
+- [ ] Provenance exists for sourced material.
+- [ ] Unverified information is labeled.
+- [ ] The initial dataset is useful for actual reference queries.
+- [ ] Dataset validation passes and results are recorded.
+
+Do not pursue exhaustive coverage at the expense of accuracy.
+
+---
+
+## Phase 3 — Dataset loader and core library
+
+**Deliverable:** local dataset loading and public query interface.
+
+- [ ] Implement local directory dataset loading.
+- [ ] Implement packaged dataset loading if needed.
+- [ ] Implement explicit error types.
+- [ ] Implement entity lookup.
+- [ ] Implement alias resolution.
+- [ ] Implement relationship retrieval.
+- [ ] Implement package and category filtering.
+- [ ] Document the public API.
+
+### Phase 3 acceptance criteria
+
+- [ ] The dataset loads locally.
+- [ ] Entity lookup is deterministic.
+- [ ] Missing entities are handled explicitly.
+- [ ] Relationships can be retrieved.
+- [ ] No network is required for queries.
+- [ ] No editor-specific dependencies exist.
+- [ ] Integration tests pass and results are recorded.
+
+---
+
+## Phase 4 — Search engine
+
+**Deliverable:** deterministic local search and ranking.
+
+- [ ] Implement exact ID and exact name lookup.
+- [ ] Implement alias lookup in search.
+- [ ] Implement prefix search.
+- [ ] Implement case-insensitive matching.
+- [ ] Implement chosen fuzzy-search algorithm.
+- [ ] Implement filters by entity type, domain, category, package, tags, verification and version compatibility.
+- [ ] Implement typed relationship search.
+- [ ] Implement symbolic Mini-Notation search without discarding special characters.
+- [ ] Implement example search or document its separation from entity search.
+- [ ] Implement deterministic ranking.
+- [ ] Add search result metadata.
+- [ ] Benchmark against the real dataset.
+
+### Phase 4 acceptance criteria
+
+- [ ] Exact matches rank correctly.
+- [ ] Aliases resolve correctly.
+- [ ] Symbolic searches work.
+- [ ] Filters operate correctly.
+- [ ] Ranking is deterministic.
+- [ ] Search results include useful metadata.
+- [ ] Performance is measured and baselines are recorded.
+- [ ] No semantic embeddings are introduced.
+
+---
+
+## Phase 5 — CLI
+
+**Deliverable:** standalone offline CLI built on the public library API.
+
+- [ ] Add the CLI bin target to the existing crate.
+- [ ] Implement `atlas search <query>` with core filters.
+- [ ] Implement `atlas info <entity>`.
+- [ ] Implement `atlas mini <symbol-or-name>`.
+- [ ] Implement `atlas package <name>`.
+- [ ] Implement `atlas related <entity>`.
+- [ ] Implement `atlas examples <query>`.
+- [ ] Implement `atlas validate`.
+- [ ] Implement `atlas export`.
+- [ ] Implement `atlas dataset info` and `atlas dataset stats`.
+- [ ] Add help output.
+- [ ] Add human-readable, JSON and compact output modes.
+- [ ] Add stable exit codes.
+- [ ] Add CLI tests.
+
+### Phase 5 acceptance criteria
+
+- [ ] The CLI can operate offline.
+- [ ] Queries use the library.
+- [ ] Output is useful in terminal workflows.
+- [ ] JSON output is machine-readable.
+- [ ] Errors are understandable.
+- [ ] CLI functionality does not duplicate the query engine.
+- [ ] CLI tests pass and results are recorded.
+
+---
+
+## Phase 6 — Export and documentation
+
+**Deliverable:** reproducible language-independent exports.
+
+- [ ] Implement full JSON dataset export.
+- [ ] Implement entity-specific JSON export.
+- [ ] Implement compact JSON export.
+- [ ] Implement generated Markdown reference export.
+- [ ] Add schema and version metadata to exports.
+- [ ] Add selective export where practical.
+- [ ] Create generated artifacts under `generated/`.
+- [ ] Document export contracts.
+
+### Phase 6 acceptance criteria
+
+- [ ] Output is valid.
+- [ ] Output is reproducible.
+- [ ] Entity IDs are preserved.
+- [ ] Provenance is preserved where applicable.
+- [ ] Generated artifacts are clearly distinguished from canonical data.
+- [ ] Export tests pass and results are recorded.
+
+---
+
+## Phase 7 — Neovim integration
+
+**Deliverable:** lightweight inspector consumption contract.
+
+- [ ] Define the Neovim integration contract.
+- [ ] Choose the simplest consumption method: generated JSON or CLI queries.
+- [ ] Implement cursor-aware reference lookup support.
+- [ ] Implement symbol inspection support.
+- [ ] Implement function documentation retrieval.
+- [ ] Implement parameter information retrieval.
+- [ ] Implement Mini-Notation reference retrieval.
+- [ ] Implement related entity navigation support.
+- [ ] Implement example retrieval.
+- [ ] Implement package information retrieval.
+- [ ] Implement integration tests.
+
+### Phase 7 acceptance criteria
+
+- [ ] Neovim consumes Atlas without maintaining its own reference database.
+- [ ] Queries remain responsive.
+- [ ] Basic inspection works offline.
+- [ ] Integration remains lightweight.
+- [ ] Atlas does not depend on Neovim.
+- [ ] Integration tests pass and results are recorded.
+
+---
+
+## Phase 8 — LSP integration
+
+**Deliverable:** documentation metadata for the Strudel LSP.
+
+- [ ] Define the LSP integration contract.
+- [ ] Implement an Atlas query adapter.
+- [ ] Provide documentation for hover.
+- [ ] Provide documentation for completion.
+- [ ] Provide signature and parameter metadata.
+- [ ] Provide alias and related-entity metadata.
+- [ ] Provide package metadata.
+- [ ] Provide version metadata for version-aware diagnostics.
+- [ ] Add integration tests.
+
+### Phase 8 acceptance criteria
+
+- [ ] LSP consumes Atlas.
+- [ ] No duplicate canonical reference data exists in the LSP.
+- [ ] LSP context remains owned by the LSP.
+- [ ] Atlas remains editor-independent.
+- [ ] Integration tests pass and results are recorded.
+
+---
+
+## Phase 9 — Ecosystem expansion
+
+**Deliverable:** progressive domain coverage with verified data.
+
+- [ ] Define scope for synthesis data.
+- [ ] Define scope for audio effects.
+- [ ] Define scope for samples and sample banks.
+- [ ] Define scope for tonal and xenharmonic data.
+- [ ] Define scope for MIDI, OSC, Web Audio, soundfonts, Csound, serial and embedding.
+- [ ] Define scope for external packages.
+- [ ] Define scope for advanced concepts, recipes and workflows.
+- [ ] Add each domain only after its schema and source strategy are defined.
+- [ ] Measure coverage per domain.
+
+### Phase 9 acceptance criteria
+
+- [ ] Each domain has defined scope.
+- [ ] Data conforms to schemas.
+- [ ] Sources are preserved.
+- [ ] Relationships are meaningful.
+- [ ] Coverage can be measured.
+- [ ] Data is verified appropriately.
+- [ ] Dataset validation passes after each domain addition.
+
+---
+
+## Phase 10 — Automated upstream maintenance
+
+**Deliverable:** reproducible change detection and review workflow.
+
+- [ ] Implement source monitoring.
+- [ ] Implement documentation change detection.
+- [ ] Implement package change detection.
+- [ ] Implement export change detection.
+- [ ] Detect removed or deprecated entities.
+- [ ] Implement versioned dataset comparison.
+- [ ] Generate change reports.
+- [ ] Create update proposals without overwriting canonical data.
+- [ ] Add CI integration.
+
+### Phase 10 acceptance criteria
+
+- [ ] Changes can be detected reproducibly.
+- [ ] Canonical data is not overwritten blindly.
+- [ ] Conflicts are reported.
+- [ ] Updates can be reviewed.
+- [ ] Dataset integrity is preserved.
+- [ ] CI validation passes and results are recorded.
+
+---
+
+## Phase 11 — External integrations
+
+**Deliverable:** justified integrations only.
+
+- [ ] Record a concrete requirement before starting any additional integration.
+- [ ] Evaluate other editors.
+- [ ] Evaluate IDEs.
+- [ ] Evaluate documentation tooling.
+- [ ] Evaluate AI coding assistants.
+- [ ] Evaluate MCP only as a query exposure layer.
+- [ ] Evaluate local reference services only if offline CLI and exports are insufficient.
+
+### Phase 11 acceptance criteria
+
+- [ ] Integrations are implemented only when justified.
+- [ ] Consumers expose Atlas queries rather than duplicating the knowledge model.
+- [ ] Core library does not depend on integration-specific packages.
+- [ ] Integration tests pass and results are recorded.
+
+---
+
+## Verification log
+
+- 2026-11-30 — Phase 0 — repository inspection: confirmed that the repository contained only `.gitignore` and an untracked `AGENTS.md`; confirmed stable Rust toolchain availability; inspected sibling consumer projects without modifying them.
+- 2026-11-30 — Phase 0 — architecture: delivered a detailed architecture proposal covering crate strategy, data organization, entity model, IDs, schemas, provenance, versioning, relationships, loading, search, API, CLI, exports, ingestion, testing, integration boundaries, dependencies and phased implementation.
+- 2026-11-30 — Phase 0 — decisions: six unresolved architecture questions were answered by the project owner and recorded under **Resolved architecture decisions**.
+- 2026-11-30 — Documentation — topic split: `AGENTS.md` was kept unchanged; the specification was split into topic documents under `docs/`; this roadmap was created with checkable deliverables and acceptance criteria. No tests, builds, generation commands, dependency installs, or Git-mutating commands were run for this documentation change.
+- 2026-11-30 — Phase 0 — remaining decisions: the initial dependency set, fuzzy-search implementation and ADR timing were approved by the project owner and added to **Resolved architecture decisions**.
+- 2026-11-30 — Phase 0 — ADRs: formal ADRs were written under `docs/decisions/` for all resolved architecture decisions, including dependency and fuzzy-search decisions.

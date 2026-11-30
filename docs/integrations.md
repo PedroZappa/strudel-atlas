@@ -1,0 +1,161 @@
+# Integrations
+
+## Neovim integration
+
+### Role
+
+Neovim is the first major integration target.
+
+Atlas must enable a Strudel Inspector experience inside Neovim without owning the editor interface.
+
+### Inspector capabilities
+
+The future Neovim integration should support:
+
+- Cursor-aware reference lookup.
+- Symbol inspection.
+- Function documentation.
+- Parameter information.
+- Mini-Notation reference.
+- Related entities.
+- Example retrieval.
+- Package information.
+- Search.
+- Contextual help.
+
+### Integration boundary
+
+Atlas must not implement:
+
+- Floating windows.
+- Neovim buffers.
+- Keymaps.
+- Cursor tracking.
+- Lua UI.
+- Editor state.
+- Editor-specific commands.
+
+These belong to the Neovim plugin.
+
+### Consumption methods
+
+Evaluate the following options:
+
+1. Generated local JSON dataset.
+2. Atlas CLI queries.
+3. Rust library integration through a compatible interface.
+4. Future local service.
+
+Start with the simplest method that meets actual integration requirements.
+
+Do not require a local daemon.
+
+Do not require Lua to embed Rust.
+
+The Neovim integration must remain lightweight.
+
+## LSP integration
+
+### Role
+
+Atlas provides reference knowledge to the Strudel LSP.
+
+The LSP owns:
+
+- Document parsing.
+- Context.
+- Symbol resolution.
+- Semantic analysis.
+- Editor communication.
+- Diagnostics.
+- Completion.
+- Hover.
+
+Atlas provides:
+
+- Documentation.
+- Signatures.
+- Parameters.
+- Aliases.
+- Related entities.
+- Package information.
+- Semantic descriptions.
+- Version metadata.
+
+### Integration capabilities
+
+The LSP should eventually use Atlas for:
+
+- Hover.
+- Completion documentation.
+- Signature help.
+- Contextual reference lookup.
+- Semantic explanations.
+- Related-symbol navigation.
+- Version-aware diagnostics.
+
+Atlas must not duplicate the LSP's semantic engine.
+
+## Tree-sitter, Mini-Notation parser and formatter
+
+### Tree-sitter
+
+Atlas may provide syntax-related reference metadata.
+
+It must not own or replace the Tree-sitter grammar.
+
+Use explicit mappings between Atlas entities and Tree-sitter node types.
+
+### Mini-Notation parser
+
+The dedicated Mini-Notation parser owns parsing and AST generation.
+
+Atlas provides:
+
+- Operator descriptions.
+- Operand rules.
+- Semantic information.
+- Examples.
+- Related syntax.
+- Version information.
+
+Do not assume that the parser's internal AST is identical to Atlas's data model.
+
+### Formatter
+
+The formatter owns formatting behavior.
+
+Atlas may be used to provide syntax documentation and metadata, but the formatter must not depend on Atlas for basic formatting decisions unless a specific requirement justifies it.
+
+Avoid creating circular dependencies between Atlas, parser, formatter and LSP.
+
+## External integrations
+
+### Future integration targets
+
+The architecture must accommodate:
+
+- Other editors.
+- IDEs.
+- External CLI tools.
+- Documentation generators.
+- AI-assisted development tools.
+- MCP-compatible interfaces.
+- External applications.
+
+### Integration principles
+
+- Consumers must not require access to canonical source files.
+- Public exports must remain language-independent.
+- Entity IDs must remain stable.
+- Query behavior must be documented.
+- Version information must be accessible.
+- Provenance must be preserved where relevant.
+
+### MCP
+
+MCP support is a future integration, not an initial core requirement.
+
+If implemented later, it should expose Atlas queries rather than duplicate the knowledge model.
+
+Do not make the core library dependent on MCP.
