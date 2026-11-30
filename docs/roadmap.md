@@ -23,9 +23,9 @@ This is the active implementation roadmap for Strudel Atlas. The authoritative s
 - [x] `AGENTS.md` remains unchanged; this documentation split is additive.
 - [x] Specification split into topic documents under `docs/` and this roadmap created.
 - [x] Formal ADRs written under `docs/decisions/`.
-- [ ] No implementation phase has started.
+- [x] Phase 0 Rust project skeleton created.
 
-No Rust source, schemas, canonical data, generated artifacts, tests, or Cargo metadata exist yet. No tests, builds, generation commands, dependency installs, or Git-mutating commands were run for this documentation change.
+No schemas, canonical data, generated artifacts, or dependencies exist yet. The Phase 0 skeleton was verified with `cargo check` and `cargo test`; both passed. No dependency installs or Git-mutating commands were run.
 
 ## Resolved architecture decisions
 
@@ -91,7 +91,7 @@ Use this section for worthwhile improvements intentionally postponed.
 - [x] Define the source/provenance model.
 - [x] Split the specification into topic documents.
 - [x] Write initial ADRs for major decisions.
-- [ ] Create the Rust project skeleton when implementation is approved.
+- [x] Create the Rust project skeleton when implementation is approved.
 
 ### Phase 0 acceptance criteria
 
@@ -111,7 +111,7 @@ Do not begin bulk ingestion before these criteria pass.
 
 **Deliverable:** canonical entity models, versioned schemas, and validation rules.
 
-- [ ] Add `Cargo.toml` and a minimal library-only crate.
+- [x] Add `Cargo.toml` and a minimal library-only crate.
 - [ ] Implement canonical entity models with shared common metadata.
 - [ ] Implement domain-specific entity variants without collapsing all entities into one generic record.
 - [ ] Implement Serde serialization and deserialization.
@@ -411,3 +411,4 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - 2026-11-30 — Documentation — topic split: `AGENTS.md` was kept unchanged; the specification was split into topic documents under `docs/`; this roadmap was created with checkable deliverables and acceptance criteria. No tests, builds, generation commands, dependency installs, or Git-mutating commands were run for this documentation change.
 - 2026-11-30 — Phase 0 — remaining decisions: the initial dependency set, fuzzy-search implementation and ADR timing were approved by the project owner and added to **Resolved architecture decisions**.
 - 2026-11-30 — Phase 0 — ADRs: formal ADRs were written under `docs/decisions/` for all resolved architecture decisions, including dependency and fuzzy-search decisions.
+- 2026-11-30 — Phase 0 — Rust skeleton: added `Cargo.toml`, `src/lib.rs` and `Cargo.lock` for a dependency-free library crate using Rust edition 2024. `cargo check` and `cargo test` passed; `cargo test` reported 0 unit tests and 0 doc tests.

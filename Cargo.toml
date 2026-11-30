@@ -1,0 +1,5 @@
+[package]
+name = "strudel-atlas"
+version = "0.1.0"
+edition = "2024"
+description = "Structured, version-aware reference knowledge for the Strudel ecosystem"
