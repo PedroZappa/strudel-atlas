@@ -5,6 +5,7 @@
 
 pub mod atlas;
 pub mod export;
+pub mod ingestion;
 pub mod maintenance;
 pub mod model;
 pub mod search;
