@@ -49,5 +49,3 @@ fn collect(dir: &Path, out: &mut Vec<Entity>) -> Result<(), std::io::Error> {
     }
     Ok(())
 }
-EOF
-echo done
