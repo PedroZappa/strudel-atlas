@@ -18,6 +18,19 @@ pub fn normalize_entity(value: &serde_json::Value) -> Result<Entity, String> {
     serde_json::from_value(value.clone()).map_err(|e| e.to_string())
 }
 
+/// Detect duplicate entity IDs in a candidate set.
+pub fn detect_duplicates(entities: &[Entity]) -> Vec<String> {
+    use std::collections::BTreeSet;
+    let mut seen = BTreeSet::new();
+    let mut dupes = Vec::new();
+    for e in entities {
+        if !seen.insert(e.id().to_string()) {
+            dupes.push(e.id().to_string());
+        }
+    }
+    dupes
+}
+
 /// Fetch a URL to a destination file using the system `curl`.
 /// Returns an error if curl is unavailable or the request fails.
 pub fn fetch_url(url: &str, dest: &std::path::Path) -> Result<(), std::io::Error> {

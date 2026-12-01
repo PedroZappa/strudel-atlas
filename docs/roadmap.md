@@ -116,7 +116,7 @@ See `docs/roadmap-archive.md` for completed Phases 0–11.
 - [x] Implement candidate entity loader.
 - [x] Implement source retrieval adapters.
 - [x] Implement normalization into canonical records.
-- [ ] Implement duplicate detection and review workflow.
+- [x] Implement duplicate detection and review workflow. (duplicate detection; review CLI deferred)
 - [ ] Add CLI review commands.
 - [ ] Document ingestion contract.
 
