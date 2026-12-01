@@ -6,7 +6,7 @@ use serde_json::Value;
 
 use strudel_atlas::model::{
     AudioEntity, BasicEntity, EntityCommon, ExampleEntity, FunctionEntity, MethodEntity,
-    MiniNotationEntity, PackageEntity, SourceRecord,
+    MiniNotationEntity, MusicTheoryEntity, PackageEntity, SourceRecord,
 };
 
 #[derive(Debug)]
@@ -16,6 +16,7 @@ enum Entity {
     MiniNotation(MiniNotationEntity),
     Package(PackageEntity),
     Audio(AudioEntity),
+    MusicTheory(MusicTheoryEntity),
     Concept(BasicEntity),
     Example(ExampleEntity),
 }
@@ -28,6 +29,7 @@ impl Entity {
             Self::MiniNotation(e) => &e.common,
             Self::Package(e) => &e.common,
             Self::Audio(e) => &e.common,
+            Self::MusicTheory(e) => &e.common,
             Self::Concept(e) => &e.common,
             Self::Example(e) => &e.common,
         }
@@ -57,6 +59,11 @@ fn deserialize_entity(value: &Value) -> Result<Entity, String> {
         | "filter" | "envelope" | "modulator" => serde_json::from_value(value.clone())
             .map(Entity::Audio)
             .map_err(|e| e.to_string()),
+        "note" | "scale" | "chord" | "interval" | "voicing" | "tuning_system" => {
+            serde_json::from_value(value.clone())
+                .map(Entity::MusicTheory)
+                .map_err(|e| e.to_string())
+        }
         "concept" => serde_json::from_value(value.clone())
             .map(Entity::Concept)
             .map_err(|e| e.to_string()),

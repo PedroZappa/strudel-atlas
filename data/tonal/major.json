@@ -1,0 +1,22 @@
+{
+  "id": "scale.major",
+  "entity_type": "scale",
+  "name": "major",
+  "description": "Major scale.",
+  "aliases": [],
+  "categories": ["tonal", "scale"],
+  "tags": ["scale"],
+  "package": "tonal",
+  "sources": [{"source_id": "official.reference"}],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "theory_domain": "major",
+  "notes": ["c", "d", "e", "f", "g", "a", "b"],
+  "intervals": ["2", "2", "1", "2", "2", "2", "1"],
+  "tuning": null,
+  "related_entities": [],
+  "examples": []
+}

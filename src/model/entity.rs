@@ -5,7 +5,7 @@ use serde_json::Value;
 use super::common::EntityCommon;
 use super::domain::{
     AudioEntity, BasicEntity, ExampleEntity, FunctionEntity, MethodEntity, MiniNotationEntity,
-    PackageEntity,
+    MusicTheoryEntity, PackageEntity,
 };
 
 /// Union of all canonical entity record types.
@@ -20,6 +20,7 @@ pub enum Entity {
     MiniNotationConstruct(MiniNotationEntity),
     Package(PackageEntity),
     Audio(AudioEntity),
+    MusicTheory(MusicTheoryEntity),
     Concept(BasicEntity),
     Example(ExampleEntity),
 }
@@ -36,6 +37,7 @@ impl Serialize for Entity {
             Self::MiniNotationConstruct(e) => e.serialize(serializer),
             Self::Package(e) => e.serialize(serializer),
             Self::Audio(e) => e.serialize(serializer),
+            Self::MusicTheory(e) => e.serialize(serializer),
             Self::Concept(e) => e.serialize(serializer),
             Self::Example(e) => e.serialize(serializer),
         }
@@ -73,6 +75,11 @@ impl<'de> Deserialize<'de> for Entity {
             | "filter" | "envelope" | "modulator" => serde_json::from_value(value)
                 .map(Self::Audio)
                 .map_err(D::Error::custom),
+            "note" | "scale" | "chord" | "interval" | "voicing" | "tuning_system" => {
+                serde_json::from_value(value)
+                    .map(Self::MusicTheory)
+                    .map_err(D::Error::custom)
+            }
             "concept" => serde_json::from_value(value)
                 .map(Self::Concept)
                 .map_err(D::Error::custom),
@@ -94,6 +101,7 @@ impl Entity {
             Self::MiniNotationConstruct(e) => &e.common,
             Self::Package(e) => &e.common,
             Self::Audio(e) => &e.common,
+            Self::MusicTheory(e) => &e.common,
             Self::Concept(e) => &e.common,
             Self::Example(e) => &e.common,
         }

@@ -4576,6 +4576,61 @@
     "examples": []
   },
   {
+    "id": "scale.major",
+    "entity_type": "scale",
+    "name": "major",
+    "description": "Major scale.",
+    "aliases": [],
+    "categories": [
+      "tonal",
+      "scale"
+    ],
+    "tags": [
+      "scale"
+    ],
+    "package": "tonal",
+    "sources": [
+      {
+        "source_id": "official.reference"
+      }
+    ],
+    "relationships": [],
+    "verification": "documentation_derived",
+    "version": null,
+    "version_metadata": {
+      "introduced_in": null,
+      "deprecated_in": null,
+      "removed_in": null,
+      "signature_changes": [],
+      "behavior_changes": [],
+      "compatibility": [],
+      "examples": []
+    },
+    "schema_version": "1",
+    "theory_domain": "major",
+    "notes": [
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "a",
+      "b"
+    ],
+    "intervals": [
+      "2",
+      "2",
+      "1",
+      "2",
+      "2",
+      "2",
+      "1"
+    ],
+    "tuning": null,
+    "related_entities": [],
+    "examples": []
+  },
+  {
     "id": "synth.sawtooth",
     "entity_type": "synthesizer",
     "name": "sawtooth",

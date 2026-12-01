@@ -10,7 +10,7 @@ fn export_files_exist_and_valid() {
     let text = fs::read_to_string(&json_path).unwrap();
     let v: serde_json::Value = serde_json::from_str(&text).unwrap();
     assert!(v.is_array());
-    assert_eq!(v.as_array().unwrap().len(), 89);
+    assert_eq!(v.as_array().unwrap().len(), 90);
 }
 
 #[test]

@@ -350,6 +350,10 @@ Xenharmonic and microtonal tuning functions.
 
 Kick drum sample.
 
+# major
+
+Major scale.
+
 # sawtooth
 
 Sawtooth oscillator.
