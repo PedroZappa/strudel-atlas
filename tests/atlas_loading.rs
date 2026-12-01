@@ -6,7 +6,7 @@ use strudel_atlas::Atlas;
 #[test]
 fn opens_canonical_dataset() {
     let atlas = Atlas::open(Path::new(env!("CARGO_MANIFEST_DIR"))).expect("open dataset");
-    assert_eq!(atlas.len(), 86);
+    assert_eq!(atlas.len(), 89);
     assert!(atlas.get("function.sound").is_some());
     assert!(!atlas.sources().is_empty());
 }

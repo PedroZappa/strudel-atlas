@@ -272,6 +272,51 @@
     "examples": []
   },
   {
+    "id": "effect.delay",
+    "entity_type": "effect",
+    "name": "delay",
+    "description": "Delay effect.",
+    "aliases": [],
+    "categories": [
+      "audio",
+      "effect"
+    ],
+    "tags": [
+      "effect"
+    ],
+    "package": "core",
+    "sources": [
+      {
+        "source_id": "official.reference"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "belongs_to_package",
+        "target": "package.core"
+      }
+    ],
+    "verification": "documentation_derived",
+    "version": null,
+    "version_metadata": {
+      "introduced_in": null,
+      "deprecated_in": null,
+      "removed_in": null,
+      "signature_changes": [],
+      "behavior_changes": [],
+      "compatibility": [],
+      "examples": []
+    },
+    "schema_version": "1",
+    "audio_domain": "time",
+    "control_domain": "delay_time",
+    "signal_behavior": null,
+    "routing": [],
+    "dependencies": [],
+    "parameters": [],
+    "examples": []
+  },
+  {
     "id": "example.cat-pattern",
     "entity_type": "example",
     "name": "Cat Pattern",
@@ -4484,5 +4529,95 @@
       "https://strudel.cc/technical-manual/packages/"
     ],
     "maintenance_status": "active"
+  },
+  {
+    "id": "sample.kick",
+    "entity_type": "sample",
+    "name": "kick",
+    "description": "Kick drum sample.",
+    "aliases": [],
+    "categories": [
+      "audio",
+      "sample"
+    ],
+    "tags": [
+      "drums"
+    ],
+    "package": "core",
+    "sources": [
+      {
+        "source_id": "official.reference"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "belongs_to_package",
+        "target": "package.core"
+      }
+    ],
+    "verification": "documentation_derived",
+    "version": null,
+    "version_metadata": {
+      "introduced_in": null,
+      "deprecated_in": null,
+      "removed_in": null,
+      "signature_changes": [],
+      "behavior_changes": [],
+      "compatibility": [],
+      "examples": []
+    },
+    "schema_version": "1",
+    "audio_domain": "sample",
+    "control_domain": null,
+    "signal_behavior": null,
+    "routing": [],
+    "dependencies": [],
+    "parameters": [],
+    "examples": []
+  },
+  {
+    "id": "synth.sawtooth",
+    "entity_type": "synthesizer",
+    "name": "sawtooth",
+    "description": "Sawtooth oscillator.",
+    "aliases": [],
+    "categories": [
+      "synthesis",
+      "oscillator"
+    ],
+    "tags": [
+      "oscillator"
+    ],
+    "package": "core",
+    "sources": [
+      {
+        "source_id": "official.reference"
+      }
+    ],
+    "relationships": [
+      {
+        "relation": "belongs_to_package",
+        "target": "package.core"
+      }
+    ],
+    "verification": "documentation_derived",
+    "version": null,
+    "version_metadata": {
+      "introduced_in": null,
+      "deprecated_in": null,
+      "removed_in": null,
+      "signature_changes": [],
+      "behavior_changes": [],
+      "compatibility": [],
+      "examples": []
+    },
+    "schema_version": "1",
+    "audio_domain": "oscillator",
+    "control_domain": null,
+    "signal_behavior": "sawtooth wave",
+    "routing": [],
+    "dependencies": [],
+    "parameters": [],
+    "examples": []
   }
 ]

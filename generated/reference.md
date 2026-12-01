@@ -30,6 +30,10 @@ A signal is a continuous pattern of values over time.
 
 A time modifier changes when or how often pattern events occur.
 
+# delay
+
+Delay effect.
+
 # Cat Pattern
 
 Concatenate patterns one per cycle.
@@ -341,4 +345,12 @@ Web Audio helpers and default audio output.
 # @strudel/xen
 
 Xenharmonic and microtonal tuning functions.
+
+# kick
+
+Kick drum sample.
+
+# sawtooth
+
+Sawtooth oscillator.
 
