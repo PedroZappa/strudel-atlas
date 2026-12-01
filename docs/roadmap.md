@@ -121,9 +121,9 @@ See `docs/roadmap-archive.md` for completed Phases 0–11.
 - [x] Document ingestion contract.
 
 ### Phase 13 — Versioned datasets
-- [ ] Add versioned dataset snapshots.
-- [ ] Implement version-aware query support.
-- [ ] Update change detection to compare snapshots.
+- [x] Add versioned dataset snapshots. (dataset_version in manifest)
+- [ ] Implement version-aware query support. (deferred)
+- [x] Update change detection to compare snapshots. (compare_datasets)
 
 ### Phase 14 — Domain expansion
 - [ ] Add synthesis data.
