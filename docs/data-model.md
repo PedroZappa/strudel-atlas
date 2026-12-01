@@ -32,7 +32,11 @@ Phase 1 implements a reusable `EntityCommon` Rust type for the required common f
 
 Unknown scalar metadata is represented explicitly with JSON `null`; missing common fields are rejected during deserialization. Empty arrays are used only when a collection is genuinely empty.
 
-`entity_type`, `verification`, source types and relationship types use strict snake_case Rust enums. Unknown enum values are rejected. `SourceRef` values point to full `SourceRecord` entries in the source catalog; relationship references remain minimal until the validation engine is implemented.
+`entity_type`, `verification`, source types and relationship types use strict snake_case Rust enums. Unknown enum values are rejected. `SourceRef` values point to full `SourceRecord` entries in the source catalog; relationship references remain minimal until the validation engine is implemented. `VersionMetadata` is embedded in `EntityCommon` and uses opaque version strings for introduction, deprecation, removal, signature changes, behavior changes, compatibility and version-specific examples.
+
+### JSON Schemas
+
+Versioned JSON Schemas are published under `schemas/` using JSON Schema 2020-12. Schema `$id` values use the `/v1/` path, and canonical records use `schema_version` `"1"`. `common.schema.json` defines shared metadata and reusable definitions; `entity.schema.json` is the generic entity contract, while `function.schema.json`, `mini-notation.schema.json`, `package.schema.json` and `recipe.schema.json` compose the common definition with domain-specific fields through `allOf`.
 
 ### Implemented domain-specific record set
 
@@ -48,6 +52,91 @@ Phase 1 implements separate typed records for major domains:
 - `BasicEntity` for simple remaining kinds that do not need domain-specific fields.
 
 These records flatten `EntityCommon` into top-level canonical JSON fields. A union `Entity` type is deferred until the dataset loader or public API requires one. Domain fields use optional values where upstream information may be unknown; validation of domain/entity-type consistency is planned for later Phase 1 items.
+
+### Implemented source references
+
+`SourceRef` contains only `source_id`. Full source metadata is represented by `SourceRecord` in the planned source catalog:
+
+- `source_id`: validated lowercase dot-separated `SourceId`.
+- `name`: source name.
+- `url`: nullable source URL.
+- `source_type`: strict `SourceType` enum.
+- `publisher_or_project`: nullable publisher or project.
+- `upstream_package`: nullable upstream package.
+- `upstream_version`: nullable opaque upstream version.
+- `retrieval`: nullable `RetrievalInfo` with `retrieved_at` and `method`.
+- `license`: nullable license identifier or text.
+- `attribution`: nullable attribution text.
+- `schema_version`: schema version string.
+
+`SourceRef` rejects unknown fields, so stale inline `source_type` or `url` values cannot be silently ignored.
+
+### Implemented relationship references
+
+`RelationshipRef` contains:
+
+- `relation`: strict `RelationshipType` enum.
+- `target`: validated canonical entity ID string.
+
+The accepted cycle policy is available through `RelationshipType::allows_cycles()`: `true` for `related_to`, `uses` and `requires`; `false` for all other relationship types. Graph-level validation remains future work.
+
+### Implemented version metadata
+
+`EntityCommon.version` is an opaque nullable string. `VersionMetadata` is embedded and defaults to an empty value. It contains:
+
+- `introduced_in`: nullable opaque version string.
+- `deprecated_in`: nullable opaque version string.
+- `removed_in`: nullable opaque version string.
+- `signature_changes`: list of `SignatureChange` records with `version`, `signature` and `description`.
+- `behavior_changes`: list of `BehaviorChange` records with `version` and `description`.
+- `compatibility`: list of `CompatibilityInfo` records with `version` and `description`.
+- `examples`: list of `Example` records.
+
+Opaque version strings are never normalized or inferred.
+
+### Implemented function and method records
+
+`FunctionEntity` and `MethodEntity` share `FunctionDetails`:
+
+- `invocation`: required `InvocationKind`.
+- `signature`: nullable signature string.
+- `parameters`: list of `Parameter`.
+- `returns`: nullable return description.
+- `constraints`: list of constraint strings.
+- `examples`: list of `Example`.
+
+`Parameter` contains `name`, `parameter_type`, `description`, `required`, `default`, `pattern_compatible`, `units` and `examples`.
+
+### Implemented Mini-Notation records
+
+`MiniNotationEntity` contains:
+
+- `symbol`: required syntax symbol.
+- `semantics`: nullable semantics text.
+- `operand_rules`: list of operand rules.
+- `constraints`: list of constraints.
+- `nesting_rules`: nullable nesting rules.
+- `precedence`: nullable non-negative integer.
+- `associativity`: nullable `Associativity` (`left`, `right`, `non_associative`).
+- `parser_mappings`: list of `{ parser, node_type }`.
+- `ast_mapping`: nullable AST mapping.
+- `examples`: list of `Example`.
+
+### Implemented package records
+
+`PackageEntity` contains:
+
+- `package_id`: package identifier.
+- `responsibility`: nullable responsibility text.
+- `repository`: nullable repository URL.
+- `dependencies`: list of dependency identifiers.
+- `exports`: list of exported names.
+- `documentation`: list of documentation links.
+- `maintenance_status`: nullable `MaintenanceStatus` (`active`, `maintained`, `deprecated`, `unknown`).
+
+### Implemented audio, music theory and basic records
+
+`AudioEntity`, `MusicTheoryEntity` and `BasicEntity` flatten `EntityCommon` and add nullable domain fields, lists and examples. `RecipeEntity` and `ExampleEntity` flatten `EntityCommon` and require their code fields.
 
 ## Entity types
 

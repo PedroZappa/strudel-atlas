@@ -2,6 +2,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 
 use super::id::EntityId;
 use super::source::SourceRef;
+use super::version::VersionMetadata;
 
 /// Entity kinds supported by the initial Atlas model.
 ///
@@ -135,6 +136,8 @@ pub struct EntityCommon {
     pub verification: VerificationStatus,
     #[serde(deserialize_with = "deserialize_required_option")]
     pub version: Option<String>,
+    #[serde(default)]
+    pub version_metadata: VersionMetadata,
     pub schema_version: String,
 }
 
@@ -160,6 +163,8 @@ impl<'de> Deserialize<'de> for EntityCommon {
             verification: VerificationStatus,
             #[serde(deserialize_with = "deserialize_required_option")]
             version: Option<String>,
+            #[serde(default)]
+            version_metadata: VersionMetadata,
             schema_version: String,
         }
 
@@ -180,6 +185,7 @@ impl<'de> Deserialize<'de> for EntityCommon {
             relationships: fields.relationships,
             verification: fields.verification,
             version: fields.version,
+            version_metadata: fields.version_metadata,
             schema_version: fields.schema_version,
         })
     }
@@ -328,5 +334,35 @@ mod tests {
         let common: EntityCommon =
             serde_json::from_value(value).expect("valid mini-notation metadata");
         assert_eq!(common.id.as_str(), "operator.mini.euclidean");
+    }
+
+    #[test]
+    fn deserializes_version_metadata() {
+        let mut value = entity_json();
+        value["version_metadata"] = json!({
+            "introduced_in": "1.0.0",
+            "deprecated_in": null,
+            "removed_in": null,
+            "signature_changes": [{
+                "version": "1.1.0",
+                "signature": "sound(name, options)",
+                "description": null
+            }],
+            "behavior_changes": [],
+            "compatibility": [],
+            "examples": []
+        });
+
+        let common: EntityCommon = serde_json::from_value(value).expect("valid version metadata");
+        assert_eq!(
+            common.version_metadata.introduced_in.as_deref(),
+            Some("1.0.0")
+        );
+        assert_eq!(
+            common.version_metadata.signature_changes[0]
+                .signature
+                .as_deref(),
+            Some("sound(name, options)")
+        );
     }
 }

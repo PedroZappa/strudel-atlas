@@ -1,0 +1,25 @@
+{
+  "id": "concept.pattern",
+  "entity_type": "concept",
+  "name": "Pattern",
+  "description": "A pattern describes events over time.",
+  "aliases": ["patterns"],
+  "categories": ["language"],
+  "tags": ["time"],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "concept.time"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1"
+}

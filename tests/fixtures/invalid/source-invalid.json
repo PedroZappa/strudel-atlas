@@ -1,0 +1,12 @@
+{
+  "source_id": "official.reference",
+  "name": "Official reference",
+  "url": "https://example.invalid/reference",
+  "source_type": "official_reference",
+  "publisher_or_project": null,
+  "upstream_package": null,
+  "upstream_version": null,
+  "retrieval": null,
+  "license": null,
+  "attribution": null
+}

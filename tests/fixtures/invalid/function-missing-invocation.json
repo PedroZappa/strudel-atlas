@@ -1,0 +1,21 @@
+{
+  "id": "function.sound",
+  "entity_type": "function",
+  "name": "sound",
+  "description": null,
+  "aliases": [],
+  "categories": [],
+  "tags": [],
+  "package": null,
+  "sources": [],
+  "relationships": [],
+  "verification": "unverified",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "signature": null,
+  "parameters": [],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "recipe.simple-bass",
+  "entity_type": "recipe",
+  "name": "Simple bass",
+  "description": null,
+  "aliases": [],
+  "categories": [],
+  "tags": [],
+  "package": null,
+  "sources": [],
+  "relationships": [],
+  "verification": "unverified",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "purpose": null,
+  "complexity": "beginner",
+  "required_concepts": [],
+  "functions_used": [],
+  "packages_required": [],
+  "expected_behavior": null
+}

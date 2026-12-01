@@ -20,6 +20,10 @@ Do not assume the Strudel ecosystem uses a single version number for all package
 
 Resolved decision: version values are opaque strings in the schema; semver parsing is optional and used only when comparison queries need ordering. See [roadmap](roadmap.md#resolved-architecture-decisions).
 
+### Implemented version metadata
+
+`EntityCommon` carries an opaque `version: Option<String>` plus an embedded `VersionMetadata` value. `VersionMetadata` stores opaque `introduced_in`, `deprecated_in` and `removed_in` strings, plus vectors of signature changes, behavior changes, compatibility information and version-specific examples. Missing version metadata defaults to an empty value, so unknown versions remain representable without fabricated data.
+
 ## Unknown versions
 
 Version information must be allowed to be unknown.

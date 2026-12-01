@@ -1,0 +1,29 @@
+{
+  "id": "recipe.simple-bass",
+  "entity_type": "recipe",
+  "name": "Simple bass",
+  "description": "A beginner bassline.",
+  "aliases": [],
+  "categories": ["recipes"],
+  "tags": ["bass"],
+  "package": null,
+  "sources": [],
+  "relationships": [],
+  "verification": "unverified",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "purpose": "Build a bassline.",
+  "code": "note(\"c2\")",
+  "complexity": "beginner",
+  "required_concepts": [
+    "note"
+  ],
+  "functions_used": [
+    "note"
+  ],
+  "packages_required": [
+    "core"
+  ],
+  "expected_behavior": null
+}

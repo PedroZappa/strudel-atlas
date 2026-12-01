@@ -69,7 +69,7 @@ pub struct ParserMapping {
 }
 
 /// API or syntax example attached to an entity.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Example {
     #[serde(default)]
     pub name: Option<String>,

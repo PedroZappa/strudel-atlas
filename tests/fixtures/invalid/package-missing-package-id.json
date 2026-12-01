@@ -1,0 +1,22 @@
+{
+  "id": "package.core",
+  "entity_type": "package",
+  "name": "core",
+  "description": null,
+  "aliases": [],
+  "categories": [],
+  "tags": [],
+  "package": null,
+  "sources": [],
+  "relationships": [],
+  "verification": "unverified",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "responsibility": null,
+  "repository": null,
+  "dependencies": [],
+  "exports": [],
+  "documentation": [],
+  "maintenance_status": null
+}

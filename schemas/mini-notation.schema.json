@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://strudel-atlas.dev/schemas/v1/mini-notation.schema.json",
+  "title": "Strudel Atlas Mini-Notation record",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/EntityCommon"
+    },
+    {
+      "type": "object",
+      "required": ["symbol"],
+      "properties": {
+        "symbol": {
+          "type": "string"
+        },
+        "semantics": {
+          "type": ["string", "null"]
+        },
+        "operand_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nesting_rules": {
+          "type": ["string", "null"]
+        },
+        "precedence": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "associativity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["left", "right", "non_associative"]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parser_mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["parser", "node_type"],
+            "properties": {
+              "parser": {
+                "type": "string"
+              },
+              "node_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "ast_mapping": {
+          "type": ["string", "null"]
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Example"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

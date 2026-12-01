@@ -1,0 +1,28 @@
+{
+  "id": "concept.pattern",
+  "entity_type": "concept",
+  "name": "Pattern",
+  "description": null,
+  "aliases": [],
+  "categories": [],
+  "tags": [],
+  "package": null,
+  "sources": [],
+  "relationships": [],
+  "verification": "unverified",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [
+      {
+        "version": "1.0.0"
+      }
+    ],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1"
+}

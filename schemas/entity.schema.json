@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://strudel-atlas.dev/schemas/v1/entity.schema.json",
+  "title": "Strudel Atlas generic entity record",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/EntityCommon"
+    }
+  ],
+  "additionalProperties": true
+}

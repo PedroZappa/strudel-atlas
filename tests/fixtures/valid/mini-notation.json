@@ -1,0 +1,34 @@
+{
+  "id": "operator.mini.euclidean",
+  "entity_type": "mini_notation_operator",
+  "name": "Euclidean",
+  "description": "Distribute pulses evenly.",
+  "aliases": [],
+  "categories": ["mini-notation"],
+  "tags": ["rhythm"],
+  "package": "mini",
+  "sources": [],
+  "relationships": [],
+  "verification": "unverified",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "symbol": "(3,8)",
+  "semantics": "Euclidean rhythm.",
+  "operand_rules": [
+    "pulses",
+    "steps"
+  ],
+  "constraints": [],
+  "nesting_rules": null,
+  "precedence": null,
+  "associativity": null,
+  "parser_mappings": [
+    {
+      "parser": "tree_sitter",
+      "node_type": "mini_euclidean"
+    }
+  ],
+  "ast_mapping": null,
+  "examples": []
+}

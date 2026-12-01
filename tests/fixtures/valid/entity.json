@@ -1,0 +1,16 @@
+{
+  "id": "syntax.sequence",
+  "entity_type": "syntax_construct",
+  "name": "Sequence",
+  "description": "A sequence groups events in order.",
+  "aliases": [],
+  "categories": ["language"],
+  "tags": ["sequence"],
+  "package": "core",
+  "sources": [],
+  "relationships": [],
+  "verification": "unverified",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1"
+}

@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://strudel-atlas.dev/schemas/v1/common.schema.json",
+  "title": "Strudel Atlas common entity metadata",
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:\\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*)+$"
+    },
+    "EntityType": {
+      "type": "string",
+      "enum": [
+        "function",
+        "method",
+        "syntax_construct",
+        "operator",
+        "parameter",
+        "type",
+        "expression",
+        "language_feature",
+        "mini_notation_operator",
+        "mini_notation_construct",
+        "pattern_operation",
+        "pattern_transformation",
+        "timing_construct",
+        "conditional_construct",
+        "package",
+        "module",
+        "integration",
+        "protocol",
+        "output_backend",
+        "synthesizer",
+        "oscillator",
+        "instrument",
+        "sample",
+        "sample_bank",
+        "effect",
+        "filter",
+        "envelope",
+        "modulator",
+        "note",
+        "scale",
+        "chord",
+        "interval",
+        "voicing",
+        "tuning_system",
+        "concept",
+        "technique",
+        "recipe",
+        "example",
+        "tutorial",
+        "workflow"
+      ]
+    },
+    "VerificationStatus": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "documentation_derived",
+        "source_verified",
+        "partially_verified",
+        "unverified",
+        "deprecated",
+        "unknown"
+      ]
+    },
+    "SourceType": {
+      "type": "string",
+      "enum": [
+        "official_reference",
+        "official_tutorial",
+        "official_workshop",
+        "upstream_source_code",
+        "package_manifest",
+        "official_repository",
+        "community_documentation",
+        "third_party_documentation",
+        "project_authored_explanation"
+      ]
+    },
+    "RelationshipType": {
+      "type": "string",
+      "enum": [
+        "related_to",
+        "alias_of",
+        "belongs_to_package",
+        "uses",
+        "requires",
+        "extends",
+        "implements_concept",
+        "syntax_for",
+        "parsed_as",
+        "example_of",
+        "replacement_for",
+        "deprecated_in_favor_of",
+        "introduced_in_version",
+        "removed_in_version"
+      ]
+    },
+    "SourceRef": {
+      "type": "object",
+      "required": ["source_id"],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RelationshipRef": {
+      "type": "object",
+      "required": ["relation", "target"],
+      "properties": {
+        "relation": {
+          "$ref": "#/$defs/RelationshipType"
+        },
+        "target": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Example": {
+      "type": "object",
+      "required": ["code"],
+      "properties": {
+        "name": {
+          "type": ["string", "null"]
+        },
+        "code": {
+          "type": "string"
+        },
+        "description": {
+          "type": ["string", "null"]
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerificationStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Parameter": {
+      "type": "object",
+      "required": ["name", "parameter_type", "required"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "parameter_type": {
+          "type": "string"
+        },
+        "description": {
+          "type": ["string", "null"]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "default": {
+          "type": ["string", "number", "boolean", "array", "object", "null"]
+        },
+        "pattern_compatible": {
+          "type": ["boolean", "null"]
+        },
+        "units": {
+          "type": ["string", "null"]
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "SignatureChange": {
+      "type": "object",
+      "required": ["version"],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "signature": {
+          "type": ["string", "null"]
+        },
+        "description": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "BehaviorChange": {
+      "type": "object",
+      "required": ["version", "description"],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompatibilityInfo": {
+      "type": "object",
+      "required": ["version"],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "description": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "VersionMetadata": {
+      "type": "object",
+      "properties": {
+        "introduced_in": {
+          "type": ["string", "null"]
+        },
+        "deprecated_in": {
+          "type": ["string", "null"]
+        },
+        "removed_in": {
+          "type": ["string", "null"]
+        },
+        "signature_changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SignatureChange"
+          }
+        },
+        "behavior_changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BehaviorChange"
+          }
+        },
+        "compatibility": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CompatibilityInfo"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Example"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "default": {}
+    },
+    "EntityCommon": {
+      "type": "object",
+      "required": [
+        "id",
+        "entity_type",
+        "name",
+        "description",
+        "aliases",
+        "categories",
+        "tags",
+        "package",
+        "sources",
+        "relationships",
+        "verification",
+        "version",
+        "schema_version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "entity_type": {
+          "$ref": "#/$defs/EntityType"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": ["string", "null"]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "package": {
+          "type": ["string", "null"]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelationshipRef"
+          }
+        },
+        "verification": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "version": {
+          "type": ["string", "null"]
+        },
+        "version_metadata": {
+          "$ref": "#/$defs/VersionMetadata"
+        },
+        "schema_version": {
+          "type": "string",
+          "const": "1"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/EntityCommon"
+    },
+    {
+      "additionalProperties": false
+    }
+  ]
+}

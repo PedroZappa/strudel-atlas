@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://strudel-atlas.dev/schemas/v1/package.schema.json",
+  "title": "Strudel Atlas package record",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/EntityCommon"
+    },
+    {
+      "type": "object",
+      "required": ["package_id"],
+      "properties": {
+        "package_id": {
+          "type": "string"
+        },
+        "responsibility": {
+          "type": ["string", "null"]
+        },
+        "repository": {
+          "type": ["string", "null"]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exports": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "documentation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maintenance_status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["active", "maintained", "deprecated", "unknown"]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

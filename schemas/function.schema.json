@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://strudel-atlas.dev/schemas/v1/function.schema.json",
+  "title": "Strudel Atlas function or method record",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/EntityCommon"
+    },
+    {
+      "type": "object",
+      "required": ["invocation"],
+      "properties": {
+        "invocation": {
+          "type": "string",
+          "enum": [
+            "global_function",
+            "pattern_method",
+            "function_alias",
+            "higher_order_function",
+            "control_function",
+            "runtime_specific_function"
+          ]
+        },
+        "signature": {
+          "type": ["string", "null"]
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Parameter"
+          }
+        },
+        "returns": {
+          "type": ["string", "null"]
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Example"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

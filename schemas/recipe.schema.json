@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://strudel-atlas.dev/schemas/v1/recipe.schema.json",
+  "title": "Strudel Atlas recipe record",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/EntityCommon"
+    },
+    {
+      "type": "object",
+      "required": ["code", "complexity"],
+      "properties": {
+        "purpose": {
+          "type": ["string", "null"]
+        },
+        "code": {
+          "type": "string"
+        },
+        "complexity": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "required_concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "functions_used": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "packages_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_behavior": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

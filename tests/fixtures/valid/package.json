@@ -1,0 +1,25 @@
+{
+  "id": "package.core",
+  "entity_type": "package",
+  "name": "core",
+  "description": "Core Strudel functions.",
+  "aliases": [],
+  "categories": ["ecosystem"],
+  "tags": ["core"],
+  "package": null,
+  "sources": [],
+  "relationships": [],
+  "verification": "unverified",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "package_id": "@strudel/core",
+  "responsibility": "Core pattern functions.",
+  "repository": "https://example.invalid/core",
+  "dependencies": [],
+  "exports": [
+    "sound"
+  ],
+  "documentation": [],
+  "maintenance_status": "active"
+}

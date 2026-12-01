@@ -7,6 +7,7 @@ mod common;
 mod domain;
 mod id;
 mod source;
+mod version;
 
 pub use common::{EntityCommon, EntityType, RelationshipRef, RelationshipType, VerificationStatus};
 pub use domain::{
@@ -16,3 +17,6 @@ pub use domain::{
 };
 pub use id::{EntityId, EntityIdError};
 pub use source::{RetrievalInfo, SourceId, SourceIdError, SourceRecord, SourceRef, SourceType};
+pub use version::{
+    BehaviorChange, CompatibilityInfo, SignatureChange, VersionMetadata, VersionString,
+};

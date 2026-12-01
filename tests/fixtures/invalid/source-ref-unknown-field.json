@@ -1,0 +1,21 @@
+{
+  "id": "concept.pattern",
+  "entity_type": "concept",
+  "name": "Pattern",
+  "description": null,
+  "aliases": [],
+  "categories": [],
+  "tags": [],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference",
+      "source_type": "official_reference"
+    }
+  ],
+  "relationships": [],
+  "verification": "unverified",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "function.sound",
+  "entity_type": "function",
+  "name": "sound",
+  "description": "Play a named sound.",
+  "aliases": ["s"],
+  "categories": ["pattern"],
+  "tags": ["audio"],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": "1.0.0",
+  "version_metadata": {
+    "introduced_in": "1.0.0",
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "sound(name)",
+  "parameters": [
+    {
+      "name": "name",
+      "parameter_type": "string",
+      "description": "Sound name.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": false,
+      "units": null,
+      "examples": [
+        "bd"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [
+    "name must resolve to a sample"
+  ],
+  "examples": [
+    {
+      "name": "basic",
+      "code": "sound(\"bd\")",
+      "description": null,
+      "verification": "unverified"
+    }
+  ]
+}
