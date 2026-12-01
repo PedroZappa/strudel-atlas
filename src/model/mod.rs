@@ -1,11 +1,17 @@
 //! Canonical Strudel Atlas knowledge model.
 //!
-//! Phase 1 currently provides the shared metadata carried by every entity.
-//! Domain-specific entity records are added in later Phase 1 work.
+//! Shared metadata and domain-specific entity records are exposed here.
+//! A union `Entity` type is deferred until the dataset loader needs one.
 
 mod common;
+mod domain;
 
 pub use common::{
     EntityCommon, EntityType, RelationshipRef, RelationshipType, SourceRef, SourceType,
     VerificationStatus,
+};
+pub use domain::{
+    Associativity, AudioEntity, BasicEntity, Complexity, Example, ExampleEntity, FunctionDetails,
+    FunctionEntity, InvocationKind, MaintenanceStatus, MethodEntity, MiniNotationEntity,
+    MusicTheoryEntity, PackageEntity, Parameter, ParserMapping, RecipeEntity,
 };

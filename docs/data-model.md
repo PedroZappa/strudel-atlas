@@ -34,6 +34,21 @@ Unknown scalar metadata is represented explicitly with JSON `null`; missing comm
 
 `entity_type`, `verification`, source types and relationship types use strict snake_case Rust enums. Unknown enum values are rejected. Minimal source and relationship references support the common fields now; full records and validation are implemented in later roadmap items.
 
+### Implemented domain-specific record set
+
+Phase 1 implements separate typed records for major domains:
+
+- `FunctionEntity` and `MethodEntity`, sharing `FunctionDetails`.
+- `MiniNotationEntity`, including explicit parser-node mappings.
+- `PackageEntity`.
+- `AudioEntity`.
+- `MusicTheoryEntity`.
+- `RecipeEntity`.
+- `ExampleEntity`.
+- `BasicEntity` for simple remaining kinds that do not need domain-specific fields.
+
+These records flatten `EntityCommon` into top-level canonical JSON fields. A union `Entity` type is deferred until the dataset loader or public API requires one. Domain fields use optional values where upstream information may be unknown; validation of domain/entity-type consistency is planned for later Phase 1 items.
+
 ## Entity types
 
 The initial schema architecture must accommodate:

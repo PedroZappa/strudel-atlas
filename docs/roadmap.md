@@ -25,8 +25,9 @@ This is the active implementation roadmap for Strudel Atlas. The authoritative s
 - [x] Formal ADRs written under `docs/decisions/`.
 - [x] Phase 0 Rust project skeleton created.
 - [x] Phase 1 shared entity metadata model created.
+- [x] Phase 1 domain-specific entity record types created.
 
-No schemas, canonical data or generated artifacts exist yet. The approved Phase 1 dependencies are `serde` 1 with `derive` as a runtime dependency and `serde_json` 1 as a dev-dependency for model tests. Version selections are recorded in [ADR-0008](decisions/0008-initial-dependency-set.md). No Git-mutating commands were run.
+No schemas, canonical data or generated artifacts exist yet. Approved Phase 1 dependencies are `serde` 1 with `derive` and `serde_json` 1 (promoted to runtime for domain parameter defaults). Version selections are recorded in [ADR-0008](decisions/0008-initial-dependency-set.md). No Git-mutating commands were run.
 
 ## Resolved architecture decisions
 
@@ -114,8 +115,8 @@ Do not begin bulk ingestion before these criteria pass.
 
 - [x] Add `Cargo.toml` and a minimal library-only crate.
 - [x] Implement canonical entity models with shared common metadata.
-- [ ] Implement domain-specific entity variants without collapsing all entities into one generic record.
-- [ ] Implement Serde serialization and deserialization.
+- [x] Implement domain-specific entity variants without collapsing all entities into one generic record.
+- [x] Implement Serde serialization and deserialization.
 - [ ] Define and enforce stable ID validation.
 - [ ] Define relationship types and cycle policy in code.
 - [ ] Define source records and verification statuses.
@@ -128,14 +129,14 @@ Do not begin bulk ingestion before these criteria pass.
 
 ### Phase 1 acceptance criteria
 
-- [ ] Entity types are represented consistently.
+- [x] Entity types are represented consistently.
 - [ ] Required metadata is validated.
 - [ ] IDs are deterministic and stable.
 - [ ] Relationships are explicit.
-- [ ] Provenance is supported.
-- [ ] Version metadata is supported.
-- [ ] JSON can be consumed independently of Rust.
-- [ ] `cargo test` passes and results are recorded.
+- [x] Provenance is supported.
+- [x] Version metadata is supported.
+- [x] JSON can be consumed independently of Rust.
+- [x] `cargo test` passes and results are recorded.
 
 ---
 
@@ -414,3 +415,4 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - 2026-11-30 — Phase 0 — ADRs: formal ADRs were written under `docs/decisions/` for all resolved architecture decisions, including dependency and fuzzy-search decisions.
 - 2026-11-30 — Phase 0 — Rust skeleton: added `Cargo.toml`, `src/lib.rs` and `Cargo.lock` for a dependency-free library crate using Rust edition 2024. `cargo check` and `cargo test` passed; `cargo test` reported 0 unit tests and 0 doc tests.
 - 2026-11-30 — Phase 1 — shared metadata: added `EntityCommon`, strict canonical enums and minimal source/relationship references. `serde` was added with `derive`; `serde_json` was added as a dev-dependency for tests. `cargo fmt --check`, `cargo check` and `cargo test` passed; `cargo test` reported 4 unit tests and 0 doc tests.
+- 2026-12-01 — Phase 1 — domain records: reviewed existing uncommitted domain-specific entity work, added `src/model/domain.rs` records for function, method, mini-notation, package, audio, music theory, recipe, example and basic kinds, exposed them from `src/model/mod.rs`, promoted `serde_json` to a runtime dependency for parameter defaults, and added workflow Makefile documentation. `cargo fmt --check`, `cargo check` and `cargo test` passed; `cargo test` reported 13 unit tests and 0 doc tests.

@@ -58,6 +58,19 @@ After implementation:
 - Report limitations.
 - Do not claim completion without verification.
 
+## Common development commands
+
+The repository includes a `Makefile` as a stable command surface for common Rust workflows:
+
+- `make help` — list available targets.
+- `make check` — type-check the library.
+- `make test` — run Rust tests (`TEST_FILTER=<pattern>` to narrow).
+- `make fmt` / `make fmt-check` — format or verify formatting.
+- `make lint` — run Clippy with warnings as errors.
+- `make verify` — run formatting, lint, type-check, and tests.
+- `make doc` — build Rust API docs.
+- `make clean` — remove Cargo build artifacts.
+
 ### Approval requirements
 
 Explicit approval is required before:
