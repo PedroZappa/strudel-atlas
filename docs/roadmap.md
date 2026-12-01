@@ -396,7 +396,7 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - [ ] Implement documentation change detection.
 - [ ] Implement package change detection.
 - [ ] Implement export change detection.
-- [ ] Detect removed or deprecated entities.
+- [x] Detect removed or deprecated entities. (removed IDs via compare_datasets)
 - [x] Implement versioned dataset comparison.
 - [x] Generate change reports.
 - [x] Create update proposals without overwriting canonical data.
