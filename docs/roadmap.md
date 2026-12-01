@@ -291,23 +291,23 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 
 **Deliverable:** reproducible language-independent exports.
 
-- [ ] Implement full JSON dataset export.
-- [ ] Implement entity-specific JSON export.
-- [ ] Implement compact JSON export.
-- [ ] Implement generated Markdown reference export.
-- [ ] Add schema and version metadata to exports.
-- [ ] Add selective export where practical.
-- [ ] Create generated artifacts under `generated/`.
-- [ ] Document export contracts.
+- [x] Implement full JSON dataset export.
+- [x] Implement entity-specific JSON export.
+- [x] Implement compact JSON export.
+- [x] Implement generated Markdown reference export.
+- [x] Add schema and version metadata to exports.
+- [x] Add selective export where practical.
+- [x] Create generated artifacts under `generated/`.
+- [x] Document export contracts.
 
 ### Phase 6 acceptance criteria
 
-- [ ] Output is valid.
-- [ ] Output is reproducible.
-- [ ] Entity IDs are preserved.
-- [ ] Provenance is preserved where applicable.
-- [ ] Generated artifacts are clearly distinguished from canonical data.
-- [ ] Export tests pass and results are recorded.
+- [x] Output is valid.
+- [x] Output is reproducible.
+- [x] Entity IDs are preserved.
+- [x] Provenance is preserved where applicable.
+- [x] Generated artifacts are clearly distinguished from canonical data.
+- [x] Export tests pass and results are recorded.
 
 ---
 

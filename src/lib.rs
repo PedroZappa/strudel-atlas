@@ -4,6 +4,7 @@
 //! validation, search, export and CLI APIs are planned but not implemented yet.
 
 pub mod atlas;
+pub mod export;
 pub mod model;
 pub mod search;
 
