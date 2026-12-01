@@ -1,6 +1,7 @@
 use serde::{Deserialize, Deserializer, Serialize};
 
 use super::id::EntityId;
+use super::source::SourceRef;
 
 /// Entity kinds supported by the initial Atlas model.
 ///
@@ -64,22 +65,10 @@ pub enum VerificationStatus {
     Unknown,
 }
 
-/// Provenance category for a source reference.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum SourceType {
-    OfficialReference,
-    OfficialTutorial,
-    OfficialWorkshop,
-    UpstreamSourceCode,
-    PackageManifest,
-    OfficialRepository,
-    CommunityDocumentation,
-    ThirdPartyDocumentation,
-    ProjectAuthoredExplanation,
-}
-
 /// Typed relationship from an entity to another canonical entity.
+///
+/// The JSON representation is strict snake_case. [`RelationshipType::allows_cycles`]
+/// applies the accepted cycle policy from ADR-0006.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum RelationshipType {
@@ -99,19 +88,22 @@ pub enum RelationshipType {
     RemovedInVersion,
 }
 
-/// Minimal source reference carried by common entity metadata.
-///
-/// Full source records are expanded in later ingestion/model work.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct SourceRef {
-    pub source_id: String,
-    pub source_type: SourceType,
-    pub url: Option<String>,
+impl RelationshipType {
+    /// Whether cycles are permitted for this relationship type.
+    ///
+    /// ADR-0006 allows cycles only for mutual relevance and dependency
+    /// relations. Identity, ownership, hierarchy, order and replacement
+    /// relations must remain acyclic.
+    pub fn allows_cycles(self) -> bool {
+        matches!(self, Self::RelatedTo | Self::Uses | Self::Requires)
+    }
 }
 
 /// Minimal typed relationship carried by common entity metadata.
 ///
-/// Cycle validation and target validation are added with the validation model.
+/// The relation carries its cycle policy through [`RelationshipType::allows_cycles`].
+/// Target resolution, duplicate detection and graph validation are added with
+/// the validation model.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RelationshipRef {
     pub relation: RelationshipType,
@@ -194,7 +186,7 @@ impl<'de> Deserialize<'de> for EntityCommon {
 }
 
 /// Requires an `Option` field to be present while still accepting JSON `null`.
-fn deserialize_required_option<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+pub(crate) fn deserialize_required_option<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
 where
     D: Deserializer<'de>,
     T: Deserialize<'de>,
@@ -225,9 +217,7 @@ mod tests {
             "tags": ["stereo"],
             "package": "core",
             "sources": [{
-                "source_id": "official.reference",
-                "source_type": "official_reference",
-                "url": null
+                "source_id": "official.reference"
             }],
             "relationships": [{
                 "relation": "related_to",
@@ -251,7 +241,7 @@ mod tests {
             VerificationStatus::DocumentationDerived
         );
         assert_eq!(common.version, None);
-        assert_eq!(common.sources[0].source_type, SourceType::OfficialReference);
+        assert_eq!(common.sources[0].source_id.as_str(), "official.reference");
         assert_eq!(
             common.relationships[0].relation,
             RelationshipType::RelatedTo
@@ -276,6 +266,33 @@ mod tests {
         value["entity_type"] = json!("not_a_type");
 
         assert!(serde_json::from_value::<EntityCommon>(value).is_err());
+    }
+
+    #[test]
+    fn relationship_cycle_policy_matches_adr_0006() {
+        for relation in [
+            RelationshipType::RelatedTo,
+            RelationshipType::Uses,
+            RelationshipType::Requires,
+        ] {
+            assert!(relation.allows_cycles(), "{relation:?}");
+        }
+
+        for relation in [
+            RelationshipType::AliasOf,
+            RelationshipType::BelongsToPackage,
+            RelationshipType::Extends,
+            RelationshipType::ImplementsConcept,
+            RelationshipType::SyntaxFor,
+            RelationshipType::ParsedAs,
+            RelationshipType::ExampleOf,
+            RelationshipType::ReplacementFor,
+            RelationshipType::DeprecatedInFavorOf,
+            RelationshipType::IntroducedInVersion,
+            RelationshipType::RemovedInVersion,
+        ] {
+            assert!(!relation.allows_cycles(), "{relation:?}");
+        }
     }
 
     #[test]

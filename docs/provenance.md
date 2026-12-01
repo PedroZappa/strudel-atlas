@@ -47,6 +47,20 @@ The meaning of these statuses must be documented.
 
 Verification must never be implied merely because a record was ingested automatically.
 
+### Implemented source and verification model
+
+Source metadata is represented by a `SourceRef` containing a validated lowercase dot-separated `source_id`. Full source metadata lives in the planned `sources/sources.json` catalog as `SourceRecord`, including name, URL, source type, publisher or project, upstream package, upstream version, retrieval details, license and attribution.
+
+`VerificationStatus` is a strict snake_case enum with the following meanings:
+
+- `verified`: reviewed and confirmed against available authoritative evidence.
+- `source_verified`: confirmed directly against upstream source code.
+- `documentation_derived`: derived from official documentation without independent source verification.
+- `partially_verified`: some fields are verified, while others remain unverified.
+- `unverified`: no verification has been performed.
+- `deprecated`: the entity is deprecated; this is a lifecycle state as well as a verification marker.
+- `unknown`: verification status cannot be determined.
+
 ## Discrepancies
 
 When official documentation and source code disagree:

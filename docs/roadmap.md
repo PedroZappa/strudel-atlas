@@ -27,6 +27,8 @@ This is the active implementation roadmap for Strudel Atlas. The authoritative s
 - [x] Phase 1 shared entity metadata model created.
 - [x] Phase 1 domain-specific entity record types created.
 - [x] Phase 1 stable entity ID validation implemented.
+- [x] Phase 1 relationship types and cycle policy defined in code.
+- [x] Phase 1 source records and verification statuses defined.
 
 No schemas, canonical data or generated artifacts exist yet. Approved Phase 1 dependencies are `serde` 1 with `derive` and `serde_json` 1 (promoted to runtime for domain parameter defaults). Version selections are recorded in [ADR-0008](decisions/0008-initial-dependency-set.md). No Git-mutating commands were run.
 
@@ -45,6 +47,7 @@ These decisions are summarized here; formal ADRs are in [`decisions/`](decisions
 | `AGENTS.md` vs `SPEC.md` | Keep `AGENTS.md` unchanged as the authoritative specification; do not create `SPEC.md` unless explicitly requested. |
 | Initial dependency set | `serde`, `serde_json`, `thiserror`, and `clap` when the CLI phase begins; defer all other dependencies. |
 | Entity ID validation | Strict namespaced IDs with lowercase dot-separated segments, internal hyphens and entity-type-compatible prefixes. |
+| Source record storage | Full SourceRecord catalog with lightweight SourceRef values; Source IDs use lowercase dot-separated syntax. |
 | Fuzzy-search implementation | Small deterministic Levenshtein-based matcher in Atlas; no crate unless measurements justify one. |
 | ADR timing | Formal ADRs written in Phase 0, before implementation starts. |
 
@@ -121,8 +124,8 @@ Do not begin bulk ingestion before these criteria pass.
 - [x] Implement domain-specific entity variants without collapsing all entities into one generic record.
 - [x] Implement Serde serialization and deserialization.
 - [x] Define and enforce stable ID validation.
-- [ ] Define relationship types and cycle policy in code.
-- [ ] Define source records and verification statuses.
+- [x] Define relationship types and cycle policy in code.
+- [x] Define source records and verification statuses.
 - [ ] Define version metadata with opaque version strings.
 - [ ] Add versioned JSON Schemas for common, entity, function, mini-notation, package and recipe records.
 - [ ] Add valid fixtures.
@@ -135,7 +138,7 @@ Do not begin bulk ingestion before these criteria pass.
 - [x] Entity types are represented consistently.
 - [ ] Required metadata is validated.
 - [x] IDs are deterministic and stable.
-- [ ] Relationships are explicit.
+- [x] Relationships are explicit.
 - [x] Provenance is supported.
 - [x] Version metadata is supported.
 - [x] JSON can be consumed independently of Rust.
@@ -420,3 +423,5 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - 2026-11-30 — Phase 1 — shared metadata: added `EntityCommon`, strict canonical enums and minimal source/relationship references. `serde` was added with `derive`; `serde_json` was added as a dev-dependency for tests. `cargo fmt --check`, `cargo check` and `cargo test` passed; `cargo test` reported 4 unit tests and 0 doc tests.
 - 2026-12-01 — Phase 1 — domain records: reviewed existing uncommitted domain-specific entity work, added `src/model/domain.rs` records for function, method, mini-notation, package, audio, music theory, recipe, example and basic kinds, exposed them from `src/model/mod.rs`, promoted `serde_json` to a runtime dependency for parameter defaults, and added workflow Makefile documentation. `cargo fmt --check`, `cargo check` and `cargo test` passed; `cargo test` reported 13 unit tests and 0 doc tests.
 - 2026-12-01 — Phase 1 — entity IDs: approved the strict namespaced ID policy, added `src/model/id.rs` with a validated `EntityId` type and stable error codes, enforced prefix compatibility during `EntityCommon` deserialization, documented the policy in ADR-0010 and the data-model/validation docs, and updated the roadmap. The default linker failed because `ld.lld` could not load `libxml2.so.2`; verification succeeded with `RUSTFLAGS='-C link-arg=-fuse-ld=bfd'`. `cargo fmt --check`, `cargo check` and `cargo test` passed with that override; `cargo test` reported 21 unit tests and 0 doc tests.
+- 2026-12-01 — Phase 1 — relationships: encoded the accepted ADR-0006 cycle policy as `RelationshipType::allows_cycles()`, documented the implemented policy in `docs/relationships.md`, and updated the roadmap. Graph-level validation remains deferred to the validation engine. `cargo fmt --check`, `cargo check` and `cargo test` passed with `RUSTFLAGS='-C link-arg=-fuse-ld=bfd'`; `cargo test` reported 22 unit tests and 0 doc tests.
+- 2026-12-01 — Phase 1 — source records: moved source metadata to a `SourceRecord` catalog and lightweight `SourceRef`, added `SourceId`, `SourceType`, and `RetrievalInfo`, documented verification statuses, and updated provenance/data-model docs. `cargo fmt --check`, `cargo check` and `cargo test` passed with `RUSTFLAGS='-C link-arg=-fuse-ld=bfd'`; `cargo test` reported 28 unit tests and 0 doc tests.

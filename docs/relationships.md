@@ -37,7 +37,15 @@ Validation must detect:
 
 Do not prohibit cycles indiscriminately. Some knowledge relationships are naturally cyclic.
 
-Resolved decision: allow cycles only for `RelatedTo`, `Uses`, and `Requires`; prohibit cycles for identity, hierarchy and order relations. See [roadmap](roadmap.md#resolved-architecture-decisions).
+Resolved decision: allow cycles only for `RelatedTo`, `Uses`, and `Requires`; prohibit cycles for identity, hierarchy and order relations. See [roadmap](roadmap.md#resolved-architecture-decisions) and [ADR-0006](decisions/0006-relationship-cycle-policy.md).
+
+### Implemented relationship policy
+
+The canonical model represents relationship kinds with the strict snake_case `RelationshipType` enum. Unknown relationship values are rejected during deserialization.
+
+The accepted cycle policy is available in code through `RelationshipType::allows_cycles()`. It returns `true` for `related_to`, `uses` and `requires`, and `false` for every other relationship type. Adding a relationship type requires assigning it a cycle policy in that method.
+
+Graph-level validation, target resolution, duplicate detection, self-reference checks and contradictory replacement checks are not implemented yet; they remain validation-engine work.
 
 ## Relationship retrieval
 

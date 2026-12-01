@@ -32,7 +32,7 @@ Phase 1 implements a reusable `EntityCommon` Rust type for the required common f
 
 Unknown scalar metadata is represented explicitly with JSON `null`; missing common fields are rejected during deserialization. Empty arrays are used only when a collection is genuinely empty.
 
-`entity_type`, `verification`, source types and relationship types use strict snake_case Rust enums. Unknown enum values are rejected. Minimal source and relationship references support the common fields now; full records and validation are implemented in later roadmap items.
+`entity_type`, `verification`, source types and relationship types use strict snake_case Rust enums. Unknown enum values are rejected. `SourceRef` values point to full `SourceRecord` entries in the source catalog; relationship references remain minimal until the validation engine is implemented.
 
 ### Implemented domain-specific record set
 
