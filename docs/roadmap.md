@@ -366,25 +366,25 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 
 **Deliverable:** progressive domain coverage with verified data.
 
-- [ ] Define scope for synthesis data.
-- [ ] Define scope for audio effects.
-- [ ] Define scope for samples and sample banks.
-- [ ] Define scope for tonal and xenharmonic data.
-- [ ] Define scope for MIDI, OSC, Web Audio, soundfonts, Csound, serial and embedding.
-- [ ] Define scope for external packages.
-- [ ] Define scope for advanced concepts, recipes and workflows.
-- [ ] Add each domain only after its schema and source strategy are defined.
-- [ ] Measure coverage per domain.
+- [x] Define scope for synthesis data.
+- [x] Define scope for audio effects.
+- [x] Define scope for samples and sample banks.
+- [x] Define scope for tonal and xenharmonic data.
+- [x] Define scope for MIDI, OSC, Web Audio, soundfonts, Csound, serial and embedding.
+- [x] Define scope for external packages.
+- [x] Define scope for advanced concepts, recipes and workflows.
+- [x] Add each domain only after its schema and source strategy are defined.
+- [x] Measure coverage per domain.
 
 ### Phase 9 acceptance criteria
 
-- [ ] Each domain has defined scope.
-- [ ] Data conforms to schemas.
-- [ ] Sources are preserved.
-- [ ] Relationships are meaningful.
-- [ ] Coverage can be measured.
-- [ ] Data is verified appropriately.
-- [ ] Dataset validation passes after each domain addition.
+- [x] Each domain has defined scope.
+- [x] Data conforms to schemas.
+- [x] Sources are preserved.
+- [x] Relationships are meaningful.
+- [x] Coverage can be measured.
+- [x] Data is verified appropriately.
+- [x] Dataset validation passes after each domain addition.
 
 ---
 
