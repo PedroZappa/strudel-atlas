@@ -126,7 +126,7 @@ See `docs/roadmap-archive.md` for completed Phases 0–11.
 - [x] Update change detection to compare snapshots. (compare_datasets)
 
 ### Phase 14 — Domain expansion
-- [ ] Add synthesis data.
+- [x] Add synthesis data.
 - [ ] Add audio effects data.
 - [ ] Add samples and sample banks.
 - [ ] Add tonal and xenharmonic data.

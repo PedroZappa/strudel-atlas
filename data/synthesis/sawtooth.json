@@ -1,0 +1,23 @@
+{
+  "id": "synth.sawtooth",
+  "entity_type": "synthesizer",
+  "name": "sawtooth",
+  "description": "Sawtooth oscillator.",
+  "aliases": [],
+  "categories": ["synthesis", "oscillator"],
+  "tags": ["oscillator"],
+  "package": "core",
+  "sources": [{"source_id": "official.reference"}],
+  "relationships": [{"relation": "belongs_to_package", "target": "package.core"}],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "audio_domain": "oscillator",
+  "control_domain": null,
+  "signal_behavior": "sawtooth wave",
+  "routing": [],
+  "dependencies": [],
+  "parameters": [],
+  "examples": []
+}
