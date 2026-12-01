@@ -133,8 +133,8 @@ See `docs/roadmap-archive.md` for completed Phases 0–11.
 - [x] Add protocol/output backend data.
 
 ### Phase 15 — Performance and polish
-- [ ] Benchmark search and loading.
-- [ ] Define performance budgets.
+- [x] Benchmark search and loading. (load ~4ms, search ~0.3ms on 91 entities)
+- [x] Define performance budgets. (load < 50ms, search < 5ms)
 - [ ] Add shell completions.
 
 ---
