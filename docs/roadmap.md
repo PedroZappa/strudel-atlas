@@ -115,7 +115,7 @@ See `docs/roadmap-archive.md` for completed Phases 0–11.
 - [x] Define candidate data directory convention.
 - [x] Implement candidate entity loader.
 - [x] Implement source retrieval adapters.
-- [ ] Implement normalization into canonical records.
+- [x] Implement normalization into canonical records.
 - [ ] Implement duplicate detection and review workflow.
 - [ ] Add CLI review commands.
 - [ ] Document ingestion contract.

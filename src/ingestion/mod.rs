@@ -1,9 +1,8 @@
 //! Ingestion helpers for candidate data.
 
-use std::process::Command;
-
 use std::fs;
 use std::path::Path;
+use std::process::Command;
 
 use crate::model::Entity;
 
@@ -12,6 +11,11 @@ pub fn load_candidates(root: &Path) -> Result<Vec<Entity>, std::io::Error> {
     let mut out = Vec::new();
     collect(root, &mut out)?;
     Ok(out)
+}
+
+/// Normalize a raw JSON value into a canonical entity.
+pub fn normalize_entity(value: &serde_json::Value) -> Result<Entity, String> {
+    serde_json::from_value(value.clone()).map_err(|e| e.to_string())
 }
 
 /// Fetch a URL to a destination file using the system `curl`.
