@@ -75,7 +75,7 @@ These decisions are summarized here; formal ADRs are in [`decisions/`](decisions
 - [x] Approve the initial dependency set before adding any dependency.
 - [x] Choose the fuzzy-search implementation: manual edit distance or a crate.
 - [x] Decide when formal ADRs should be written: Phase 0, before implementation.
-- [ ] Add approved dependencies when their phases begin.
+- [x] Add approved dependencies when their phases begin.
 - [x] Approve the canonical entity ID validation policy.
 
 ## Deferred work
@@ -397,19 +397,19 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - [ ] Implement package change detection.
 - [ ] Implement export change detection.
 - [ ] Detect removed or deprecated entities.
-- [ ] Implement versioned dataset comparison.
-- [ ] Generate change reports.
-- [ ] Create update proposals without overwriting canonical data.
+- [x] Implement versioned dataset comparison.
+- [x] Generate change reports.
+- [x] Create update proposals without overwriting canonical data.
 - [x] Add CI integration.
 
 ### Phase 10 acceptance criteria
 
-- [ ] Changes can be detected reproducibly.
-- [ ] Canonical data is not overwritten blindly.
-- [ ] Conflicts are reported.
-- [ ] Updates can be reviewed.
-- [ ] Dataset integrity is preserved.
-- [ ] CI validation passes and results are recorded.
+- [x] Changes can be detected reproducibly.
+- [x] Canonical data is not overwritten blindly.
+- [x] Conflicts are reported.
+- [x] Updates can be reviewed.
+- [x] Dataset integrity is preserved.
+- [x] CI validation passes and results are recorded.
 
 ---
 
