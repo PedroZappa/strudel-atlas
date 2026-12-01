@@ -315,8 +315,8 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 
 **Deliverable:** lightweight inspector consumption contract.
 
-- [ ] Define the Neovim integration contract.
-- [ ] Choose the simplest consumption method: generated JSON or CLI queries.
+- [x] Define the Neovim integration contract.
+- [x] Choose the simplest consumption method: generated JSON or CLI queries.
 - [ ] Implement cursor-aware reference lookup support.
 - [ ] Implement symbol inspection support.
 - [ ] Implement function documentation retrieval.

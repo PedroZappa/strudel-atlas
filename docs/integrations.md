@@ -159,3 +159,22 @@ MCP support is a future integration, not an initial core requirement.
 If implemented later, it should expose Atlas queries rather than duplicate the knowledge model.
 
 Do not make the core library dependent on MCP.
+
+## Neovim integration contract
+
+### Consumption method
+Primary: generated JSON export at `generated/dataset.json` (offline, no daemon).
+Atlas remains editor-independent; Neovim owns UI/cursor tracking/keymaps.
+
+### Supported lookups
+- Entity by ID or alias: `Atlas::get` / `resolve_alias`.
+- Search: `Atlas::search` with filters.
+- Related entities: `Atlas::related`.
+- Package info: `by_package`.
+- Mini-Notation reference: entities with `entity_type` mini_notation_* and `symbol`.
+- Examples: entity `examples` arrays.
+
+### Query expectations
+- All queries are local and synchronous.
+- Missing entities return `None` (no panic).
+- Results are deterministic.
