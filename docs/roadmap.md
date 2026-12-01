@@ -112,7 +112,7 @@ Use this section for worthwhile improvements intentionally postponed.
 See `docs/roadmap-archive.md` for completed Phases 0–11.
 
 ### Phase 12 — Ingestion pipeline
-- [ ] Define candidate data directory convention.
+- [x] Define candidate data directory convention.
 - [ ] Implement candidate entity loader.
 - [ ] Implement source retrieval adapters.
 - [ ] Implement normalization into canonical records.
