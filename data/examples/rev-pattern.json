@@ -1,0 +1,32 @@
+{
+  "id": "example.rev-pattern",
+  "entity_type": "example",
+  "name": "Rev Pattern",
+  "description": "Reverse each cycle.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "function.rev"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "note(\"c d e g\").rev()",
+  "target": "function.rev",
+  "explanation": "Reverse each cycle."
+}

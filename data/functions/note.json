@@ -1,0 +1,56 @@
+{
+  "id": "function.note",
+  "entity_type": "function",
+  "name": "note",
+  "description": "Create a pattern of notes.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "core"
+  ],
+  "tags": [
+    "core"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "note(notes)",
+  "parameters": [
+    {
+      "name": "notes",
+      "parameter_type": "string",
+      "description": "Note names, MIDI numbers or a pattern of them.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "c3 e3 g3"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c3 e3 g3\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

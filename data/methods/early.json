@@ -1,0 +1,56 @@
+{
+  "id": "method.early",
+  "entity_type": "method",
+  "name": "early",
+  "description": "Nudge a pattern to start earlier.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "method"
+  ],
+  "tags": [
+    "pattern"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "early(cycles)",
+  "parameters": [
+    {
+      "name": "cycles",
+      "parameter_type": "number | pattern",
+      "description": "Number of cycles to nudge left.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        ".1"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "\"bd ~\".stack(\"hh ~\".early(.1)).s()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

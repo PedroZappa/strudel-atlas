@@ -1,0 +1,56 @@
+{
+  "id": "method.struct",
+  "entity_type": "method",
+  "name": "struct",
+  "description": "Apply a rhythmic structure to a pattern.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "method"
+  ],
+  "tags": [
+    "pattern"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "struct(pattern)",
+  "parameters": [
+    {
+      "name": "pattern",
+      "parameter_type": "string | pattern",
+      "description": "Structure pattern or mini notation.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "\"t(3,8)\""
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd\").struct(\"t(3,8)\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

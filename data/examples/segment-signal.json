@@ -1,0 +1,32 @@
+{
+  "id": "example.segment-signal",
+  "entity_type": "example",
+  "name": "Segment Signal",
+  "description": "Sample a continuous signal.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "function.segment"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "note(saw.range(40, 52).segment(24))",
+  "target": "function.segment",
+  "explanation": "Sample a continuous signal."
+}

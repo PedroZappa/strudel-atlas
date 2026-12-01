@@ -1,0 +1,32 @@
+{
+  "id": "example.sound-basic",
+  "entity_type": "example",
+  "name": "Sound Basic",
+  "description": "Play a bass drum sample.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "function.sound"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "sound(\"bd\")",
+  "target": "function.sound",
+  "explanation": "Play a bass drum sample."
+}

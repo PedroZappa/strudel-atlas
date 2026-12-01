@@ -1,0 +1,32 @@
+{
+  "id": "example.struct-rhythm",
+  "entity_type": "example",
+  "name": "Struct Rhythm",
+  "description": "Apply a rhythmic structure.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "function.struct"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "s(\"bd\").struct(\"t(3,8)\")",
+  "target": "function.struct",
+  "explanation": "Apply a rhythmic structure."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "operator.mini.parallel",
+  "entity_type": "mini_notation_operator",
+  "name": "Parallel",
+  "description": "Plays events simultaneously.",
+  "aliases": [],
+  "categories": [
+    "mini-notation"
+  ],
+  "tags": [
+    "mini-notation"
+  ],
+  "package": "mini",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.mini"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "symbol": ",",
+  "semantics": "Plays events simultaneously.",
+  "operand_rules": [
+    "comma-separated events form a chord or layer"
+  ],
+  "constraints": [],
+  "nesting_rules": null,
+  "precedence": null,
+  "associativity": null,
+  "parser_mappings": [],
+  "ast_mapping": null,
+  "examples": [
+    {
+      "name": null,
+      "code": "[g3,b3,e4]",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "method.segment",
+  "entity_type": "method",
+  "name": "segment",
+  "description": "Sample a continuous pattern at a rate.",
+  "aliases": [
+    "seg"
+  ],
+  "categories": [
+    "pattern",
+    "method"
+  ],
+  "tags": [
+    "pattern"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "segment(segments)",
+  "parameters": [
+    {
+      "name": "segments",
+      "parameter_type": "number",
+      "description": "Number of segments per cycle.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "8"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "note(saw.range(40, 52).segment(24))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

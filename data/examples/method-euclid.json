@@ -1,0 +1,32 @@
+{
+  "id": "example.method-euclid",
+  "entity_type": "example",
+  "name": "Method Euclid",
+  "description": "Create a Euclidean rhythm.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "method.euclid"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "s(\"bd\").euclid(3, 8)",
+  "target": "method.euclid",
+  "explanation": "Create a Euclidean rhythm."
+}

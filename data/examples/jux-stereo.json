@@ -1,0 +1,32 @@
+{
+  "id": "example.jux-stereo",
+  "entity_type": "example",
+  "name": "Jux Stereo",
+  "description": "Apply an effect in the right channel.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "function.jux"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "s(\"bd lt [~ ht] mt cp ~ bd hh\").jux(rev)",
+  "target": "function.jux",
+  "explanation": "Apply an effect in the right channel."
+}

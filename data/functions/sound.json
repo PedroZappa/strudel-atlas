@@ -1,0 +1,59 @@
+{
+  "id": "function.sound",
+  "entity_type": "function",
+  "name": "sound",
+  "description": "Play a named sound or synthesizer.",
+  "aliases": [
+    "s"
+  ],
+  "categories": [
+    "pattern",
+    "core"
+  ],
+  "tags": [
+    "core"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "sound(name)",
+  "parameters": [
+    {
+      "name": "name",
+      "parameter_type": "string",
+      "description": "Sound name or synthesizer name.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": false,
+      "units": null,
+      "examples": [
+        "bd",
+        "sawtooth"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "sound(\"bd\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

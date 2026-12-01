@@ -1,0 +1,26 @@
+{
+  "id": "concept.mini-notation",
+  "entity_type": "concept",
+  "name": "Mini-Notation",
+  "description": "Mini-notation is a compact string syntax for constructing patterns.",
+  "aliases": [],
+  "categories": [
+    "concepts"
+  ],
+  "tags": [
+    "concept"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "detail": "Mini-notation supports sequences, rests, groups, polymeters and Euclidean rhythms.",
+  "examples": []
+}

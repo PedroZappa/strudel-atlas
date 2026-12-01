@@ -1,0 +1,43 @@
+{
+  "id": "package.draw",
+  "entity_type": "package",
+  "name": "@strudel/draw",
+  "description": "Visualization and visual feedback helpers.",
+  "aliases": [],
+  "categories": [
+    "ecosystem",
+    "package"
+  ],
+  "tags": [
+    "strudel",
+    "npm"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "requires",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "package_id": "@strudel/draw",
+  "responsibility": "Visualization and visual feedback helpers.",
+  "repository": "https://codeberg.org/uzu/strudel",
+  "dependencies": [
+    "@strudel/core"
+  ],
+  "exports": [],
+  "documentation": [
+    "https://strudel.cc/technical-manual/packages/"
+  ],
+  "maintenance_status": "active",
+  "upstream_version": "1.2.6"
+}

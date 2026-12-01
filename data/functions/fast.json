@@ -1,0 +1,58 @@
+{
+  "id": "function.fast",
+  "entity_type": "function",
+  "name": "fast",
+  "description": "Speed up a pattern.",
+  "aliases": [
+    "density"
+  ],
+  "categories": [
+    "pattern",
+    "core"
+  ],
+  "tags": [
+    "core"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "fast(factor)",
+  "parameters": [
+    {
+      "name": "factor",
+      "parameter_type": "number | pattern",
+      "description": "Speed-up factor.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "2"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd hh sd hh\").fast(2)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

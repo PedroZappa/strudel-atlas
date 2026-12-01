@@ -1,0 +1,32 @@
+{
+  "id": "example.run-scale",
+  "entity_type": "example",
+  "name": "Run Scale",
+  "description": "Generate an ascending scale pattern.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "function.run"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "n(run(4)).scale(\"C4:pentatonic\")",
+  "target": "function.run",
+  "explanation": "Generate an ascending scale pattern."
+}

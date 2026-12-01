@@ -1,0 +1,32 @@
+{
+  "id": "example.stack-chord",
+  "entity_type": "example",
+  "name": "Stack Chord",
+  "description": "Layer patterns simultaneously.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "function.stack"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "stack(\"g3\", \"b3\", [\"e4\", \"d4\"]).note()",
+  "target": "function.stack",
+  "explanation": "Layer patterns simultaneously."
+}

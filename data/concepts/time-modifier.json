@@ -1,0 +1,26 @@
+{
+  "id": "concept.time-modifier",
+  "entity_type": "concept",
+  "name": "Time Modifier",
+  "description": "A time modifier changes when or how often pattern events occur.",
+  "aliases": [],
+  "categories": [
+    "concepts"
+  ],
+  "tags": [
+    "concept"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "detail": "Time modifiers include fast, slow, early and late.",
+  "examples": []
+}

@@ -1,0 +1,59 @@
+{
+  "id": "function.cat",
+  "entity_type": "function",
+  "name": "cat",
+  "description": "Concatenate patterns, one per cycle.",
+  "aliases": [
+    "slowcat"
+  ],
+  "categories": [
+    "pattern",
+    "core"
+  ],
+  "tags": [
+    "core"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "cat(...items)",
+  "parameters": [
+    {
+      "name": "items",
+      "parameter_type": "any",
+      "description": "Patterns or values to concatenate.",
+      "required": false,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "\"e5\"",
+        "\"b4\""
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "cat(\"e5\", \"b4\", [\"d5\", \"c5\"]).note()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

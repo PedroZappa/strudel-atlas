@@ -1,0 +1,26 @@
+{
+  "id": "concept.polyrhythm",
+  "entity_type": "concept",
+  "name": "Polyrhythm",
+  "description": "A polyrhythm layers patterns with different lengths at the same time.",
+  "aliases": [],
+  "categories": [
+    "concepts"
+  ],
+  "tags": [
+    "concept"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "detail": "Stacking patterns of different lengths creates interlocking rhythms.",
+  "examples": []
+}

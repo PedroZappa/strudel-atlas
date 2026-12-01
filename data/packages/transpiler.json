@@ -1,0 +1,48 @@
+{
+  "id": "package.transpiler",
+  "entity_type": "package",
+  "name": "@strudel/transpiler",
+  "description": "Transpiler for Strudel user code.",
+  "aliases": [],
+  "categories": [
+    "ecosystem",
+    "package"
+  ],
+  "tags": [
+    "strudel",
+    "npm"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "requires",
+      "target": "package.core"
+    },
+    {
+      "relation": "requires",
+      "target": "package.mini"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "package_id": "@strudel/transpiler",
+  "responsibility": "Transpiler for Strudel user code.",
+  "repository": "https://codeberg.org/uzu/strudel",
+  "dependencies": [
+    "@strudel/core",
+    "@strudel/mini"
+  ],
+  "exports": [],
+  "documentation": [
+    "https://strudel.cc/technical-manual/packages/"
+  ],
+  "maintenance_status": "active",
+  "upstream_version": "1.2.6"
+}

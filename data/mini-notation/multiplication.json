@@ -1,0 +1,48 @@
+{
+  "id": "operator.mini.multiplication",
+  "entity_type": "mini_notation_operator",
+  "name": "Multiplication",
+  "description": "Speeds up an event or group.",
+  "aliases": [],
+  "categories": [
+    "mini-notation"
+  ],
+  "tags": [
+    "mini-notation"
+  ],
+  "package": "mini",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.mini"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "symbol": "*",
+  "semantics": "Speeds up an event or group.",
+  "operand_rules": [
+    "factor may be integer or decimal"
+  ],
+  "constraints": [],
+  "nesting_rules": null,
+  "precedence": null,
+  "associativity": null,
+  "parser_mappings": [],
+  "ast_mapping": null,
+  "examples": [
+    {
+      "name": null,
+      "code": "[e5 b4 d5 c5]*2",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

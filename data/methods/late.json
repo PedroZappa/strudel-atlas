@@ -1,0 +1,56 @@
+{
+  "id": "method.late",
+  "entity_type": "method",
+  "name": "late",
+  "description": "Nudge a pattern to start later.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "method"
+  ],
+  "tags": [
+    "pattern"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "late(cycles)",
+  "parameters": [
+    {
+      "name": "cycles",
+      "parameter_type": "number | pattern",
+      "description": "Number of cycles to nudge right.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        ".1"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "\"bd ~\".stack(\"hh ~\".late(.1)).s()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "method.palindrome",
+  "entity_type": "method",
+  "name": "palindrome",
+  "description": "Alternate a pattern between forward and reversed forms.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "method"
+  ],
+  "tags": [
+    "pattern"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "palindrome()",
+  "parameters": [],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c d e g\").palindrome()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

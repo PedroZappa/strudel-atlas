@@ -1,0 +1,60 @@
+{
+  "id": "function.stack",
+  "entity_type": "function",
+  "name": "stack",
+  "description": "Play patterns simultaneously.",
+  "aliases": [
+    "polyrhythm",
+    "pr"
+  ],
+  "categories": [
+    "pattern",
+    "core"
+  ],
+  "tags": [
+    "core"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "stack(...items)",
+  "parameters": [
+    {
+      "name": "items",
+      "parameter_type": "any",
+      "description": "Patterns or values to layer.",
+      "required": false,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "\"g3\"",
+        "\"b3\""
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "stack(\"g3\", \"b3\", [\"e4\", \"d4\"]).note()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

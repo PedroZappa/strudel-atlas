@@ -1,0 +1,49 @@
+{
+  "id": "operator.mini.sequence",
+  "entity_type": "mini_notation_operator",
+  "name": "Sequence",
+  "description": "Separates events within one cycle.",
+  "aliases": [],
+  "categories": [
+    "mini-notation"
+  ],
+  "tags": [
+    "mini-notation"
+  ],
+  "package": "mini",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.mini"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "symbol": " ",
+  "semantics": "Separates events within one cycle.",
+  "operand_rules": [
+    "space-separated events",
+    "events are distributed evenly across the cycle"
+  ],
+  "constraints": [],
+  "nesting_rules": null,
+  "precedence": null,
+  "associativity": null,
+  "parser_mappings": [],
+  "ast_mapping": null,
+  "examples": [
+    {
+      "name": null,
+      "code": "c e g b",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

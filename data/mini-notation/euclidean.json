@@ -1,0 +1,50 @@
+{
+  "id": "operator.mini.euclidean",
+  "entity_type": "mini_notation_operator",
+  "name": "Euclidean rhythm",
+  "description": "Expands an event into a Euclidean rhythm.",
+  "aliases": [],
+  "categories": [
+    "mini-notation"
+  ],
+  "tags": [
+    "mini-notation"
+  ],
+  "package": "mini",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.mini"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "symbol": "(pulses,steps)",
+  "semantics": "Expands an event into a Euclidean rhythm.",
+  "operand_rules": [
+    "pulses",
+    "steps",
+    "optional rotation"
+  ],
+  "constraints": [],
+  "nesting_rules": null,
+  "precedence": null,
+  "associativity": null,
+  "parser_mappings": [],
+  "ast_mapping": null,
+  "examples": [
+    {
+      "name": null,
+      "code": "bd(3,8)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

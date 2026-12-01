@@ -1,0 +1,26 @@
+{
+  "id": "concept.cycle",
+  "entity_type": "concept",
+  "name": "Cycle",
+  "description": "A cycle is the repeating time window into which pattern events are distributed.",
+  "aliases": [],
+  "categories": [
+    "concepts"
+  ],
+  "tags": [
+    "concept"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "detail": "Events in a cycle are squashed or subdivided to fit the cycle duration.",
+  "examples": []
+}

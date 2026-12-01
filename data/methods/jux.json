@@ -1,0 +1,56 @@
+{
+  "id": "method.jux",
+  "entity_type": "method",
+  "name": "jux",
+  "description": "Apply a function only in the right channel.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "method"
+  ],
+  "tags": [
+    "pattern"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "jux(function)",
+  "parameters": [
+    {
+      "name": "function",
+      "parameter_type": "function",
+      "description": "Function to apply to the right channel.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": false,
+      "units": null,
+      "examples": [
+        "rev"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd lt [~ ht] mt cp ~ bd hh\").jux(rev)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

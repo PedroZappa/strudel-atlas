@@ -1,0 +1,32 @@
+{
+  "id": "example.note-chord",
+  "entity_type": "example",
+  "name": "Note Chord",
+  "description": "Play a sequence of notes.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "function.note"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "note(\"c3 e3 g3\")",
+  "target": "function.note",
+  "explanation": "Play a sequence of notes."
+}

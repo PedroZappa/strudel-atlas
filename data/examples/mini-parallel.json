@@ -1,0 +1,32 @@
+{
+  "id": "example.mini-parallel",
+  "entity_type": "example",
+  "name": "Mini Parallel",
+  "description": "Play a chord.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "operator.mini.parallel"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "note(\"[g3,b3,e4]\")",
+  "target": "operator.mini.parallel",
+  "explanation": "Play a chord."
+}

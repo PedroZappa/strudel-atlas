@@ -10,6 +10,10 @@
       "path": "data/functions"
     },
     {
+      "name": "methods",
+      "path": "data/methods"
+    },
+    {
       "name": "mini_notation",
       "path": "data/mini-notation"
     },

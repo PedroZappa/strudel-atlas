@@ -1,0 +1,56 @@
+{
+  "id": "method.striate",
+  "entity_type": "method",
+  "name": "striate",
+  "description": "Striate each sample into interleaved slices.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "method"
+  ],
+  "tags": [
+    "pattern"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "striate(slices)",
+  "parameters": [
+    {
+      "name": "slices",
+      "parameter_type": "number",
+      "description": "Number of slices.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "4"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd\").striate(4)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

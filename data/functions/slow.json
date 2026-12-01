@@ -1,0 +1,58 @@
+{
+  "id": "function.slow",
+  "entity_type": "function",
+  "name": "slow",
+  "description": "Slow down a pattern.",
+  "aliases": [
+    "sparsity"
+  ],
+  "categories": [
+    "pattern",
+    "core"
+  ],
+  "tags": [
+    "core"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "slow(factor)",
+  "parameters": [
+    {
+      "name": "factor",
+      "parameter_type": "number | pattern",
+      "description": "Slow-down factor.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "2"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd hh sd hh\").slow(2)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

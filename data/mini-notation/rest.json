@@ -1,0 +1,50 @@
+{
+  "id": "operator.mini.rest",
+  "entity_type": "mini_notation_operator",
+  "name": "Rest",
+  "description": "Creates silence for an event slot.",
+  "aliases": [
+    "-"
+  ],
+  "categories": [
+    "mini-notation"
+  ],
+  "tags": [
+    "mini-notation"
+  ],
+  "package": "mini",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.mini"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "symbol": "~",
+  "semantics": "Creates silence for an event slot.",
+  "operand_rules": [
+    "~ or - represent a rest"
+  ],
+  "constraints": [],
+  "nesting_rules": null,
+  "precedence": null,
+  "associativity": null,
+  "parser_mappings": [],
+  "ast_mapping": null,
+  "examples": [
+    {
+      "name": null,
+      "code": "[b4 [~ c5] d5 e5]",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

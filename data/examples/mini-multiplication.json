@@ -1,0 +1,32 @@
+{
+  "id": "example.mini-multiplication",
+  "entity_type": "example",
+  "name": "Mini Multiplication",
+  "description": "Repeat a sequence within one cycle.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "operator.mini.multiplication"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "note(\"[e5 b4 d5 c5]*2\")",
+  "target": "operator.mini.multiplication",
+  "explanation": "Repeat a sequence within one cycle."
+}

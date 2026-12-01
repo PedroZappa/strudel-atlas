@@ -1,0 +1,56 @@
+{
+  "id": "function.n",
+  "entity_type": "function",
+  "name": "n",
+  "description": "Select an index into a scale, chord or sample map.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "core"
+  ],
+  "tags": [
+    "core"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "n(index)",
+  "parameters": [
+    {
+      "name": "index",
+      "parameter_type": "string | number",
+      "description": "Index or pattern of indices.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "0 2 4"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "n(\"0 2 4\").scale(\"C:major\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

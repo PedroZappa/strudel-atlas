@@ -1,0 +1,56 @@
+{
+  "id": "method.chop",
+  "entity_type": "method",
+  "name": "chop",
+  "description": "Chop each sample into slices.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "method"
+  ],
+  "tags": [
+    "pattern"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "chop(slices)",
+  "parameters": [
+    {
+      "name": "slices",
+      "parameter_type": "number",
+      "description": "Number of slices.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "8"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"breaks165\").chop(8)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

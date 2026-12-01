@@ -1,0 +1,32 @@
+{
+  "id": "example.fast-pattern",
+  "entity_type": "example",
+  "name": "Fast Pattern",
+  "description": "Speed up a pattern.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "function.fast"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "s(\"bd hh sd hh\").fast(2)",
+  "target": "function.fast",
+  "explanation": "Speed up a pattern."
+}

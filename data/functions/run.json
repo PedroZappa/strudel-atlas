@@ -1,0 +1,56 @@
+{
+  "id": "function.run",
+  "entity_type": "function",
+  "name": "run",
+  "description": "Create a pattern of numbers from 0 to n-1.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "core"
+  ],
+  "tags": [
+    "core"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "run(n)",
+  "parameters": [
+    {
+      "name": "n",
+      "parameter_type": "number",
+      "description": "Number of values.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "4"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "n(run(4)).scale(\"C4:pentatonic\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

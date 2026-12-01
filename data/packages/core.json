@@ -1,0 +1,36 @@
+{
+  "id": "package.core",
+  "entity_type": "package",
+  "name": "@strudel/core",
+  "description": "Port of Tidal Cycles to JavaScript; core pattern engine with Hap/TimeSpan system.",
+  "aliases": [],
+  "categories": [
+    "ecosystem",
+    "package"
+  ],
+  "tags": [
+    "strudel",
+    "npm"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "package_id": "@strudel/core",
+  "responsibility": "Port of Tidal Cycles to JavaScript; core pattern engine with Hap/TimeSpan system.",
+  "repository": "https://codeberg.org/uzu/strudel",
+  "dependencies": [],
+  "exports": [],
+  "documentation": [
+    "https://strudel.cc/technical-manual/packages/"
+  ],
+  "maintenance_status": "active",
+  "upstream_version": "1.2.6"
+}

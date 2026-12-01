@@ -1,0 +1,43 @@
+{
+  "id": "package.embed",
+  "entity_type": "package",
+  "name": "@strudel/embed",
+  "description": "Embeddable Strudel REPL web component.",
+  "aliases": [],
+  "categories": [
+    "ecosystem",
+    "package"
+  ],
+  "tags": [
+    "strudel",
+    "npm"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "requires",
+      "target": "package.repl"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "package_id": "@strudel/embed",
+  "responsibility": "Embeddable Strudel REPL web component.",
+  "repository": "https://codeberg.org/uzu/strudel",
+  "dependencies": [
+    "@strudel/repl"
+  ],
+  "exports": [],
+  "documentation": [
+    "https://strudel.cc/technical-manual/packages/"
+  ],
+  "maintenance_status": "active",
+  "upstream_version": "1.1.2"
+}

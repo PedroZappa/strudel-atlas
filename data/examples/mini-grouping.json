@@ -1,0 +1,32 @@
+{
+  "id": "example.mini-grouping",
+  "entity_type": "example",
+  "name": "Mini Grouping",
+  "description": "Subdivide an event slot.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "operator.mini.grouping"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "note(\"e5 [b4 c5] d5 [c5 b4]\")",
+  "target": "operator.mini.grouping",
+  "explanation": "Subdivide an event slot."
+}

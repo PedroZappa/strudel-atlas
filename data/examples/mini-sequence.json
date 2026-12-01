@@ -1,0 +1,32 @@
+{
+  "id": "example.mini-sequence",
+  "entity_type": "example",
+  "name": "Mini Sequence",
+  "description": "Sequence events in mini notation.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "operator.mini.sequence"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "note(\"c e g b\")",
+  "target": "operator.mini.sequence",
+  "explanation": "Sequence events in mini notation."
+}

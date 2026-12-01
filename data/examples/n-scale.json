@@ -1,0 +1,32 @@
+{
+  "id": "example.n-scale",
+  "entity_type": "example",
+  "name": "N Scale",
+  "description": "Select scale degrees.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "function.n"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "n(\"0 2 4\").scale(\"C:major\")",
+  "target": "function.n",
+  "explanation": "Select scale degrees."
+}

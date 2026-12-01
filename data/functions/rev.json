@@ -1,0 +1,43 @@
+{
+  "id": "function.rev",
+  "entity_type": "function",
+  "name": "rev",
+  "description": "Reverse each cycle of a pattern.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "core"
+  ],
+  "tags": [
+    "core"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "rev()",
+  "parameters": [],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c d e g\").rev()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

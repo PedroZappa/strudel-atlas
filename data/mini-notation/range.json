@@ -1,0 +1,48 @@
+{
+  "id": "operator.mini.range",
+  "entity_type": "mini_notation_operator",
+  "name": "Range",
+  "description": "Creates an inclusive numeric range.",
+  "aliases": [],
+  "categories": [
+    "mini-notation"
+  ],
+  "tags": [
+    "mini-notation"
+  ],
+  "package": "mini",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.mini"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "symbol": "..",
+  "semantics": "Creates an inclusive numeric range.",
+  "operand_rules": [
+    "start and end values"
+  ],
+  "constraints": [],
+  "nesting_rules": null,
+  "precedence": null,
+  "associativity": null,
+  "parser_mappings": [],
+  "ast_mapping": null,
+  "examples": [
+    {
+      "name": null,
+      "code": "0..7",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "example.mini-rest",
+  "entity_type": "example",
+  "name": "Mini Rest",
+  "description": "Insert a rest.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "operator.mini.rest"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "note(\"[b4 [~ c5] d5 e5]\")",
+  "target": "operator.mini.rest",
+  "explanation": "Insert a rest."
+}

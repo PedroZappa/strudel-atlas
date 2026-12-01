@@ -1,0 +1,32 @@
+{
+  "id": "example.method-fast",
+  "entity_type": "example",
+  "name": "Method Fast",
+  "description": "Speed up a pattern using a method.",
+  "aliases": [],
+  "categories": [
+    "examples"
+  ],
+  "tags": [
+    "example"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "example_of",
+      "target": "method.fast"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "code": "s(\"bd hh sd hh\").fast(2)",
+  "target": "method.fast",
+  "explanation": "Speed up a pattern using a method."
+}

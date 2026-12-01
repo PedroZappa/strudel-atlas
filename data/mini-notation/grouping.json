@@ -1,0 +1,49 @@
+{
+  "id": "operator.mini.grouping",
+  "entity_type": "mini_notation_operator",
+  "name": "Grouping",
+  "description": "Subdivides one event slot into nested events.",
+  "aliases": [],
+  "categories": [
+    "mini-notation"
+  ],
+  "tags": [
+    "mini-notation"
+  ],
+  "package": "mini",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.mini"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "symbol": "[]",
+  "semantics": "Subdivides one event slot into nested events.",
+  "operand_rules": [
+    "events inside brackets share one outer slot",
+    "nesting is recursive"
+  ],
+  "constraints": [],
+  "nesting_rules": null,
+  "precedence": null,
+  "associativity": null,
+  "parser_mappings": [],
+  "ast_mapping": null,
+  "examples": [
+    {
+      "name": null,
+      "code": "e5 [b4 c5] d5 [c5 b4]",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

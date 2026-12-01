@@ -1,0 +1,56 @@
+{
+  "id": "method.ply",
+  "entity_type": "method",
+  "name": "ply",
+  "description": "Repeat each event the given number of times.",
+  "aliases": [],
+  "categories": [
+    "pattern",
+    "method"
+  ],
+  "tags": [
+    "pattern"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.reference"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "ply(count)",
+  "parameters": [
+    {
+      "name": "count",
+      "parameter_type": "number | pattern",
+      "description": "Repeat count.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": true,
+      "units": null,
+      "examples": [
+        "2"
+      ]
+    }
+  ],
+  "returns": "pattern",
+  "constraints": [],
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd ~ sd cp\").ply(\"<1 2 3>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
+}

@@ -37,8 +37,18 @@ This is the active implementation roadmap for Strudel Atlas. The authoritative s
 - [x] Phase 1 data model and schema documentation written.
 - [x] Phase 2 dataset manifest created.
 - [x] Phase 2 source catalog created.
+- [x] Phase 2 official package catalog added.
+- [x] Phase 2 core functions added.
+- [x] Phase 2 pattern methods added.
+- [x] Phase 2 Mini-Notation entities added.
+- [x] Phase 2 aliases added.
+- [x] Phase 2 API examples added.
+- [x] Phase 2 concepts added.
+- [x] Phase 2 entity relationships added.
+- [x] Phase 2 source metadata attached.
+- [x] Phase 2 embedded parameters added.
 
-No schemas, canonical data or generated artifacts exist yet. Approved Phase 1 dependencies are `serde` 1 with `derive` and `serde_json` 1 (promoted to runtime for domain parameter defaults). Version selections are recorded in [ADR-0008](decisions/0008-initial-dependency-set.md). No Git-mutating commands were run.
+Phase 1 is complete. Phase 2 now contains canonical data under `data/`, `sources/sources.json`, JSON Schemas under `schemas/`, fixtures under `tests/fixtures/`, and Rust model/schema tests. Approved Phase 1 dependencies remain `serde` 1 with `derive` and `serde_json` 1 (promoted to runtime for domain parameter defaults). Version selections are recorded in [ADR-0008](decisions/0008-initial-dependency-set.md). Git commits have been created for completed work; uncommitted changes may exist while the next roadmap item is in progress.
 
 ## Resolved architecture decisions
 
@@ -160,16 +170,16 @@ Do not begin bulk ingestion before these criteria pass.
 
 - [x] Create `data/manifest.json`.
 - [x] Create `sources/sources.json`.
-- [ ] Add the official package catalog.
-- [ ] Add core functions.
-- [ ] Add pattern methods.
-- [ ] Add Mini-Notation entities.
-- [ ] Add parameters.
-- [ ] Add aliases.
-- [ ] Add API examples.
-- [ ] Add concepts.
-- [ ] Attach source metadata to sourced records.
-- [ ] Add entity relationships.
+- [x] Add the official package catalog.
+- [x] Add core functions.
+- [x] Add pattern methods.
+- [x] Add Mini-Notation entities.
+- [x] Add parameters.
+- [x] Add aliases.
+- [x] Add API examples.
+- [x] Add concepts.
+- [x] Attach source metadata to sourced records.
+- [x] Add entity relationships.
 - [ ] Set honest verification statuses.
 
 ### Phase 2 acceptance criteria
@@ -441,3 +451,13 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - 2026-12-01 — Phase 1 — data model documentation: documented the implemented common metadata, identifiers, source references, relationships, version metadata, function/method, Mini-Notation, package, audio/music/basic records and JSON Schema contracts in `docs/data-model.md`. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
 - 2026-12-01 — Phase 2 — manifest: created `data/manifest.json` with a deterministic minimal dataset manifest listing the canonical data root, schema version and planned domain directories. The manifest parsed successfully as JSON. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
 - 2026-12-01 — Phase 2 — sources: created `sources/sources.json` as a JSON array of `SourceRecord` values, initially containing the `official.reference` source with honest nulls for unknown metadata. The catalog parsed successfully as JSON and deserialized as `Vec<SourceRecord>`. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — packages: added 18 official package records under `data/packages/` from Strudel's documented current package set, using npm-derived versions where verified and null for unpublished/unknown versions. A temporary Rust deserialization check parsed all records as `PackageEntity`; it was removed after verification. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — core functions: added 14 curated core function records under `data/functions/` from official Strudel documentation, including signatures, parameters, aliases, examples and package ownership. A temporary Rust deserialization check parsed all records as `FunctionEntity`; it was removed after verification. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — pattern methods: added 14 curated pattern method records under `data/methods/` from official Strudel documentation, including signatures, parameters, aliases, examples and package ownership. The manifest was updated to include the methods domain. A temporary Rust deserialization check parsed all records as `MethodEntity`; it was removed after verification. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — Mini-Notation: added 12 curated Mini-Notation records under `data/mini-notation/` from official Strudel documentation, including symbols, semantics, operand rules and examples. A temporary Rust deserialization check parsed all records as `MiniNotationEntity`; it was removed after verification. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — parameters: kept parameters as embedded definitions in function and method records, consistent with the approved model; no standalone Parameter entities or new schema were added. Existing function and method records include parameter names, types, required status, defaults, units, examples and pattern compatibility where documented. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — aliases: added documented aliases to function, method and Mini-Notation records, including `s`, `slowcat`, `fastcat`, `polyrhythm`, `pr`, `density`, `sparsity`, `seg` and `-`. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — API examples: added 20 curated Example records under `data/examples/` demonstrating core functions, methods and Mini-Notation constructs, with `example_of` relationships to their targets. A temporary Rust deserialization check parsed all records as `ExampleEntity`; it was removed after verification. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — concepts: added 8 curated Concept records under `data/concepts/` for foundational Strudel concepts. A temporary Rust deserialization check parsed all records as `BasicEntity`; it was removed after verification. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — source metadata: verified that all 86 canonical entity records under `data/` reference `official.reference` through `SourceRef`; only `data/manifest.json` is not an entity record. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — relationships: added package dependency relationships and verified that all 86 canonical records have unique IDs, no duplicate relationships and only resolvable relationship targets. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
