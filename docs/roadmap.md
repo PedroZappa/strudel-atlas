@@ -135,6 +135,6 @@ See `docs/roadmap-archive.md` for completed Phases 0–11.
 ### Phase 15 — Performance and polish
 - [x] Benchmark search and loading. (load ~4ms, search ~0.3ms on 91 entities)
 - [x] Define performance budgets. (load < 50ms, search < 5ms)
-- [ ] Add shell completions.
+- [x] Add shell completions.
 
 ---

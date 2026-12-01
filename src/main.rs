@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use clap::{Parser, Subcommand, ValueEnum};
+use clap::{CommandFactory, Parser, Subcommand, ValueEnum};
 use serde_json::json;
 
 use strudel_atlas::{Atlas, SearchFilters};
@@ -70,6 +70,9 @@ enum Commands {
         #[command(subcommand)]
         sub: CandidatesCmd,
     },
+    Completions {
+        shell: clap_complete::Shell,
+    },
 }
 
 #[derive(Subcommand)]
@@ -85,6 +88,13 @@ enum DatasetCmd {
 
 fn main() {
     let cli = Cli::parse();
+
+    if let Commands::Completions { shell } = &cli.command {
+        let mut cmd = Cli::command();
+        clap_complete::generate(*shell, &mut cmd, "atlas", &mut std::io::stdout());
+        std::process::exit(0);
+    }
+
     let atlas = match Atlas::open(&cli.root) {
         Ok(a) => a,
         Err(e) => {
@@ -295,6 +305,7 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                 Ok(())
             }
         },
+        Commands::Completions { .. } => Ok(()),
     }
 }
 
