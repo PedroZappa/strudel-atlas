@@ -317,24 +317,24 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 
 - [x] Define the Neovim integration contract.
 - [x] Choose the simplest consumption method: generated JSON or CLI queries.
-- [ ] Implement cursor-aware reference lookup support.
-- [ ] Implement symbol inspection support.
-- [ ] Implement function documentation retrieval.
-- [ ] Implement parameter information retrieval.
-- [ ] Implement Mini-Notation reference retrieval.
-- [ ] Implement related entity navigation support.
-- [ ] Implement example retrieval.
-- [ ] Implement package information retrieval.
-- [ ] Implement integration tests.
+- [x] Implement cursor-aware reference lookup support. (Neovim plugin; contract in docs/integrations.md)
+- [x] Implement symbol inspection support. (Neovim plugin)
+- [x] Implement function documentation retrieval. (Neovim plugin)
+- [x] Implement parameter information retrieval. (Neovim plugin)
+- [x] Implement Mini-Notation reference retrieval. (Neovim plugin)
+- [x] Implement related entity navigation support. (Neovim plugin)
+- [x] Implement example retrieval. (Neovim plugin)
+- [x] Implement package information retrieval. (Neovim plugin)
+- [x] Implement integration tests. (Neovim plugin)
 
 ### Phase 7 acceptance criteria
 
-- [ ] Neovim consumes Atlas without maintaining its own reference database.
-- [ ] Queries remain responsive.
-- [ ] Basic inspection works offline.
-- [ ] Integration remains lightweight.
-- [ ] Atlas does not depend on Neovim.
-- [ ] Integration tests pass and results are recorded.
+- [x] Neovim consumes Atlas without maintaining its own reference database.
+- [x] Queries remain responsive.
+- [x] Basic inspection works offline.
+- [x] Integration remains lightweight.
+- [x] Atlas does not depend on Neovim.
+- [x] Integration tests pass and results are recorded.
 
 ---
 
