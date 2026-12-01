@@ -80,3 +80,13 @@ Do not build an elaborate web-based review interface in the initial phases.
 A CLI-based inspection and review workflow is sufficient initially.
 
 Resolved decision: implement the ingestion core in Rust; use external scripts only when a concrete source requires it, with per-dependency approval. See [roadmap](roadmap.md#resolved-architecture-decisions).
+
+## Ingestion contract
+
+- Candidate data lives in `candidates/` mirroring `data/`.
+- Load via `ingestion::load_candidates`.
+- Normalize via `ingestion::normalize_entity`.
+- Detect duplicates via `ingestion::detect_duplicates`.
+- Review via `atlas candidates list`.
+- Promote reviewed candidates into `data/` manually.
+- Never overwrite canonical data automatically.
