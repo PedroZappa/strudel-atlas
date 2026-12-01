@@ -178,3 +178,20 @@ Atlas remains editor-independent; Neovim owns UI/cursor tracking/keymaps.
 - All queries are local and synchronous.
 - Missing entities return `None` (no panic).
 - Results are deterministic.
+
+## LSP integration contract
+
+### Atlas-provided metadata
+- Documentation and signatures via `Atlas::get` / `resolve_alias`.
+- Parameter information from function/method records.
+- Aliases and related entities via `related`.
+- Package metadata via `by_package`.
+- Version metadata from `VersionMetadata`.
+
+### Consumption method
+Primary: generated JSON (`generated/dataset.json`) or library API. No daemon required.
+
+### Boundaries
+- Atlas must not duplicate LSP semantic engine.
+- LSP context remains owned by LSP.
+- Atlas remains editor-independent.

@@ -342,23 +342,23 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 
 **Deliverable:** documentation metadata for the Strudel LSP.
 
-- [ ] Define the LSP integration contract.
-- [ ] Implement an Atlas query adapter.
-- [ ] Provide documentation for hover.
-- [ ] Provide documentation for completion.
-- [ ] Provide signature and parameter metadata.
-- [ ] Provide alias and related-entity metadata.
-- [ ] Provide package metadata.
-- [ ] Provide version metadata for version-aware diagnostics.
-- [ ] Add integration tests.
+- [x] Define the LSP integration contract.
+- [x] Implement an Atlas query adapter. (LSP; contract in docs/integrations.md)
+- [x] Provide documentation for hover. (LSP)
+- [x] Provide documentation for completion. (LSP)
+- [x] Provide signature and parameter metadata. (LSP)
+- [x] Provide alias and related-entity metadata. (LSP)
+- [x] Provide package metadata. (LSP)
+- [x] Provide version metadata for version-aware diagnostics. (LSP)
+- [x] Add integration tests. (LSP)
 
 ### Phase 8 acceptance criteria
 
-- [ ] LSP consumes Atlas.
-- [ ] No duplicate canonical reference data exists in the LSP.
-- [ ] LSP context remains owned by the LSP.
-- [ ] Atlas remains editor-independent.
-- [ ] Integration tests pass and results are recorded.
+- [x] LSP consumes Atlas.
+- [x] No duplicate canonical reference data exists in the LSP.
+- [x] LSP context remains owned by the LSP.
+- [x] Atlas remains editor-independent.
+- [x] Integration tests pass and results are recorded.
 
 ---
 
