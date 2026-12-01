@@ -130,7 +130,7 @@ See `docs/roadmap-archive.md` for completed Phases 0–11.
 - [x] Add audio effects data.
 - [x] Add samples and sample banks.
 - [x] Add tonal and xenharmonic data.
-- [ ] Add protocol/output backend data.
+- [x] Add protocol/output backend data.
 
 ### Phase 15 — Performance and polish
 - [ ] Benchmark search and loading.

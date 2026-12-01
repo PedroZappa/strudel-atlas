@@ -52,7 +52,7 @@ fn deserialize_entity(value: &Value) -> Result<Entity, String> {
         "mini_notation_operator" | "mini_notation_construct" => serde_json::from_value(value.clone())
             .map(Entity::MiniNotation)
             .map_err(|e| e.to_string()),
-        "package" => serde_json::from_value(value.clone())
+        "package" | "module" | "protocol" | "output_backend" => serde_json::from_value(value.clone())
             .map(Entity::Package)
             .map_err(|e| e.to_string()),
         "synthesizer" | "oscillator" | "instrument" | "sample" | "sample_bank" | "effect"

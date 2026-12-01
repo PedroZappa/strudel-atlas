@@ -4531,6 +4531,46 @@
     "maintenance_status": "active"
   },
   {
+    "id": "protocol.midi",
+    "entity_type": "protocol",
+    "name": "midi",
+    "description": "MIDI output protocol.",
+    "aliases": [],
+    "categories": [
+      "protocol",
+      "output"
+    ],
+    "tags": [
+      "midi"
+    ],
+    "package": null,
+    "sources": [
+      {
+        "source_id": "official.reference"
+      }
+    ],
+    "relationships": [],
+    "verification": "documentation_derived",
+    "version": null,
+    "version_metadata": {
+      "introduced_in": null,
+      "deprecated_in": null,
+      "removed_in": null,
+      "signature_changes": [],
+      "behavior_changes": [],
+      "compatibility": [],
+      "examples": []
+    },
+    "schema_version": "1",
+    "package_id": "midi",
+    "responsibility": "MIDI output",
+    "repository": null,
+    "dependencies": [],
+    "exports": [],
+    "documentation": [],
+    "maintenance_status": "unknown"
+  },
+  {
     "id": "sample.kick",
     "entity_type": "sample",
     "name": "kick",

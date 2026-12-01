@@ -1,0 +1,23 @@
+{
+  "id": "protocol.midi",
+  "entity_type": "protocol",
+  "name": "midi",
+  "description": "MIDI output protocol.",
+  "aliases": [],
+  "categories": ["protocol", "output"],
+  "tags": ["midi"],
+  "package": null,
+  "sources": [{"source_id": "official.reference"}],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "package_id": "midi",
+  "responsibility": "MIDI output",
+  "repository": null,
+  "dependencies": [],
+  "exports": [],
+  "documentation": [],
+  "maintenance_status": "unknown"
+}

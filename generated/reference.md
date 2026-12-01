@@ -346,6 +346,10 @@ Web Audio helpers and default audio output.
 
 Xenharmonic and microtonal tuning functions.
 
+# midi
+
+MIDI output protocol.
+
 # kick
 
 Kick drum sample.

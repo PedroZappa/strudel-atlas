@@ -68,9 +68,11 @@ impl<'de> Deserialize<'de> for Entity {
             "mini_notation_construct" => serde_json::from_value(value)
                 .map(Self::MiniNotationConstruct)
                 .map_err(D::Error::custom),
-            "package" => serde_json::from_value(value)
-                .map(Self::Package)
-                .map_err(D::Error::custom),
+            "package" | "module" | "protocol" | "output_backend" => {
+                serde_json::from_value(value)
+                    .map(Self::Package)
+                    .map_err(D::Error::custom)
+            }
             "synthesizer" | "oscillator" | "instrument" | "sample" | "sample_bank" | "effect"
             | "filter" | "envelope" | "modulator" => serde_json::from_value(value)
                 .map(Self::Audio)
