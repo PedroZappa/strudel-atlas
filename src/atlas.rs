@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use serde_json::Value;
 use thiserror::Error;
 
-use crate::model::{Entity, RelationshipRef, SourceRecord};
+use crate::model::{Entity, EntityType, RelationshipRef, SourceRecord, VerificationStatus};
 use crate::search::{search_entities, SearchFilters, SearchResult};
 
 /// Errors that can occur while loading a local Atlas dataset.
@@ -31,6 +31,7 @@ pub struct Atlas {
     sources: Vec<SourceRecord>,
     entities: BTreeMap<String, Entity>,
     alias_index: BTreeMap<String, Vec<String>>,
+    domain_index: BTreeMap<String, Vec<String>>,
 }
 
 impl Atlas {
@@ -57,13 +58,21 @@ impl Atlas {
         let sources: Vec<SourceRecord> = serde_json::from_str(&sources_text)?;
 
         let mut entities = BTreeMap::new();
+        let mut domain_index: BTreeMap<String, Vec<String>> = BTreeMap::new();
         for file in collect_json_files(&data_root) {
             if file.file_name().and_then(|s| s.to_str()) == Some("manifest.json") {
                 continue;
             }
             let text = fs::read_to_string(&file)?;
             let entity: Entity = serde_json::from_str(&text)?;
-            entities.insert(entity.id().to_string(), entity);
+            let id = entity.id().to_string();
+            // Domain is the first path component under data_root.
+            if let Ok(relative) = file.strip_prefix(&data_root) {
+                if let Some(domain) = relative.components().next().and_then(|c| c.as_os_str().to_str()) {
+                    domain_index.entry(domain.to_string()).or_default().push(id.clone());
+                }
+            }
+            entities.insert(id, entity);
         }
 
         let mut alias_index: BTreeMap<String, Vec<String>> = BTreeMap::new();
@@ -79,6 +88,7 @@ impl Atlas {
             sources,
             entities,
             alias_index,
+            domain_index,
         })
     }
 
@@ -169,6 +179,46 @@ impl Atlas {
         self.get(id)
     }
 
+    /// Filter entities by entity type.
+    pub fn by_type(&self, entity_type: EntityType) -> Vec<&Entity> {
+        self.entities
+            .values()
+            .filter(|entity| entity.common().entity_type == entity_type)
+            .collect()
+    }
+
+    /// Filter entities containing the given tag.
+    pub fn by_tag(&self, tag: &str) -> Vec<&Entity> {
+        self.entities
+            .values()
+            .filter(|entity| entity.common().tags.iter().any(|t| t == tag))
+            .collect()
+    }
+
+    /// Filter entities by verification status.
+    pub fn by_verification(&self, status: VerificationStatus) -> Vec<&Entity> {
+        self.entities
+            .values()
+            .filter(|entity| entity.common().verification == status)
+            .collect()
+    }
+
+    /// Filter entities by manifest domain.
+    pub fn by_domain(&self, domain: &str) -> Vec<&Entity> {
+        self.domain_index
+            .get(domain)
+            .map(|ids| ids.iter().filter_map(|id| self.entities.get(id)).collect())
+            .unwrap_or_default()
+    }
+
+    /// Filter entities by version string.
+    pub fn by_version(&self, version: &str) -> Vec<&Entity> {
+        self.entities
+            .values()
+            .filter(|entity| entity.common().version.as_deref() == Some(version))
+            .collect()
+    }
+
     /// Exact lookup by entity name.
     pub fn find_by_name(&self, name: &str) -> Vec<&Entity> {
         self.entities
@@ -187,6 +237,24 @@ impl Atlas {
                 common.id.as_str().to_lowercase().starts_with(&needle)
                     || common.name.to_lowercase().starts_with(&needle)
                     || common.aliases.iter().any(|alias| alias.to_lowercase().starts_with(&needle))
+            })
+            .collect()
+    }
+
+    /// Fuzzy search using Levenshtein distance (max 2) over IDs, names, and aliases.
+    pub fn fuzzy_search(&self, query: &str) -> Vec<&Entity> {
+        const MAX_DISTANCE: usize = 2;
+        let needle = query.to_lowercase();
+        self.entities
+            .values()
+            .filter(|entity| {
+                let common = entity.common();
+                levenshtein(&common.id.as_str().to_lowercase(), &needle) <= MAX_DISTANCE
+                    || levenshtein(&common.name.to_lowercase(), &needle) <= MAX_DISTANCE
+                    || common
+                        .aliases
+                        .iter()
+                        .any(|alias| levenshtein(&alias.to_lowercase(), &needle) <= MAX_DISTANCE)
             })
             .collect()
     }
@@ -210,6 +278,30 @@ impl Atlas {
     pub fn is_empty(&self) -> bool {
         self.entities.is_empty()
     }
+}
+
+fn levenshtein(a: &str, b: &str) -> usize {
+    if a.is_empty() {
+        return b.chars().count();
+    }
+    if b.is_empty() {
+        return a.chars().count();
+    }
+    let b_chars: Vec<char> = b.chars().collect();
+    let mut prev: Vec<usize> = (0..=b_chars.len()).collect();
+    let mut curr = vec![0; b_chars.len() + 1];
+
+    for (i, ca) in a.chars().enumerate() {
+        curr[0] = i + 1;
+        for (j, cb) in b_chars.iter().enumerate() {
+            let cost = if ca == *cb { 0 } else { 1 };
+            curr[j + 1] = (prev[j + 1] + 1)
+                .min(curr[j] + 1)
+                .min(prev[j] + cost);
+        }
+        std::mem::swap(&mut prev, &mut curr);
+    }
+    prev[b_chars.len()]
 }
 
 fn collect_json_files(root: &Path) -> Vec<PathBuf> {

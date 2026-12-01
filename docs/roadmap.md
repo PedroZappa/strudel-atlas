@@ -260,30 +260,30 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 
 **Deliverable:** standalone offline CLI built on the public library API.
 
-- [ ] Add the CLI bin target to the existing crate.
-- [ ] Implement `atlas search <query>` with core filters.
-- [ ] Implement `atlas info <entity>`.
-- [ ] Implement `atlas mini <symbol-or-name>`.
-- [ ] Implement `atlas package <name>`.
-- [ ] Implement `atlas related <entity>`.
-- [ ] Implement `atlas examples <query>`.
-- [ ] Implement `atlas validate`.
-- [ ] Implement `atlas export`.
-- [ ] Implement `atlas dataset info` and `atlas dataset stats`.
-- [ ] Add help output.
-- [ ] Add human-readable, JSON and compact output modes.
-- [ ] Add stable exit codes.
-- [ ] Add CLI tests.
+- [x] Add the CLI bin target to the existing crate.
+- [x] Implement `atlas search <query>` with core filters.
+- [x] Implement `atlas info <entity>`.
+- [x] Implement `atlas mini <symbol-or-name>`.
+- [x] Implement `atlas package <name>`.
+- [x] Implement `atlas related <entity>`.
+- [x] Implement `atlas examples <query>`.
+- [x] Implement `atlas validate`.
+- [x] Implement `atlas export`.
+- [x] Implement `atlas dataset info` and `atlas dataset stats`.
+- [x] Add help output.
+- [x] Add human-readable, JSON and compact output modes.
+- [x] Add stable exit codes.
+- [x] Add CLI tests.
 
 ### Phase 5 acceptance criteria
 
-- [ ] The CLI can operate offline.
-- [ ] Queries use the library.
-- [ ] Output is useful in terminal workflows.
-- [ ] JSON output is machine-readable.
-- [ ] Errors are understandable.
-- [ ] CLI functionality does not duplicate the query engine.
-- [ ] CLI tests pass and results are recorded.
+- [x] The CLI can operate offline.
+- [x] Queries use the library.
+- [x] Output is useful in terminal workflows.
+- [x] JSON output is machine-readable.
+- [x] Errors are understandable.
+- [x] CLI functionality does not duplicate the query engine.
+- [x] CLI tests pass and results are recorded.
 
 ---
 

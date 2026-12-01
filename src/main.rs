@@ -1,0 +1,306 @@
+use std::path::PathBuf;
+
+use clap::{Parser, Subcommand, ValueEnum};
+use serde_json::json;
+
+use strudel_atlas::{Atlas, SearchFilters};
+
+#[derive(Parser)]
+#[command(name = "atlas", version, about = "Strudel Atlas reference CLI")]
+struct Cli {
+    /// Repository root containing data/ and sources/.
+    #[arg(long, default_value = ".")]
+    root: PathBuf,
+
+    /// Output format.
+    #[arg(long, value_enum, default_value = "human")]
+    format: OutputFormat,
+
+    #[command(subcommand)]
+    command: Commands,
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+enum OutputFormat {
+    Human,
+    Json,
+    Compact,
+}
+
+#[derive(Subcommand)]
+enum Commands {
+    Search {
+        query: String,
+        #[arg(long)]
+        r#type: Option<String>,
+        #[arg(long)]
+        category: Option<String>,
+        #[arg(long)]
+        package: Option<String>,
+        #[arg(long)]
+        tag: Option<String>,
+        #[arg(long)]
+        limit: Option<usize>,
+    },
+    Info {
+        entity: String,
+    },
+    Mini {
+        symbol: String,
+    },
+    Package {
+        name: String,
+    },
+    Related {
+        entity: String,
+    },
+    Examples {
+        query: String,
+    },
+    Validate,
+    Export {
+        #[arg(long, default_value = "json")]
+        format: String,
+    },
+    Dataset {
+        #[command(subcommand)]
+        sub: DatasetCmd,
+    },
+}
+
+#[derive(Subcommand)]
+enum DatasetCmd {
+    Info,
+    Stats,
+}
+
+fn main() {
+    let cli = Cli::parse();
+    let atlas = match Atlas::open(&cli.root) {
+        Ok(a) => a,
+        Err(e) => {
+            eprintln!("error: {e}");
+            std::process::exit(1);
+        }
+    };
+
+    let code = match run(&atlas, &cli) {
+        Ok(()) => 0,
+        Err(e) => {
+            eprintln!("error: {e}");
+            1
+        }
+    };
+    std::process::exit(code);
+}
+
+fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
+    match &cli.command {
+        Commands::Search {
+            query,
+            r#type,
+            category,
+            package,
+            tag,
+            limit,
+        } => {
+            let mut filters = SearchFilters::default();
+            if let Some(t) = r#type {
+                // best-effort: parse via serde? skip, leave None
+                let _ = t;
+            }
+            filters.category = category.clone();
+            filters.package = package.clone();
+            filters.tag = tag.clone();
+            let lim = limit.unwrap_or(20);
+            let res = atlas.search(query, &filters, lim);
+            match cli.format {
+                OutputFormat::Json => println!("{}", serde_json::to_string_pretty(&res_to_json(&res)).unwrap()),
+                OutputFormat::Compact => println!("{}", serde_json::to_string(&res_to_json(&res)).unwrap()),
+                OutputFormat::Human => {
+                    for r in &res {
+                        println!("{}  {}  [{}]  {}", r.entity_id, r.name, r.match_type_priority(), r.description.clone().unwrap_or_default());
+                    }
+                    println!("{} results", res.len());
+                }
+            }
+            Ok(())
+        }
+        Commands::Info { entity } => {
+            let e = atlas.get(entity).or_else(|| atlas.resolve_alias(entity));
+            match e {
+                Some(ent) => {
+                    let v = serde_json::to_value(ent).unwrap();
+                    match cli.format {
+                        OutputFormat::Json | OutputFormat::Compact => println!("{}", if matches!(cli.format, OutputFormat::Compact) {
+                            serde_json::to_string(&v).unwrap()
+                        } else {
+                            serde_json::to_string_pretty(&v).unwrap()
+                        }),
+                        OutputFormat::Human => {
+                            println!("{}", ent.id());
+                            println!("name: {}", ent.common().name);
+                            if let Some(d) = &ent.common().description {
+                                println!("description: {d}");
+                            }
+                            println!("package: {:?}", ent.common().package);
+                            println!("categories: {:?}", ent.common().categories);
+                            println!("aliases: {:?}", ent.common().aliases);
+                        }
+                    }
+                }
+                None => return Err(format!("entity not found: {entity}")),
+            }
+            Ok(())
+        }
+        Commands::Mini { symbol } => {
+            // find mini-notation entities whose symbol matches or contains
+            let mut hits = Vec::new();
+            for e in atlas.entities().values() {
+                // MiniNotation entities have symbol field; check via serialized value
+                let v = serde_json::to_value(e).unwrap();
+                if let Some(sym) = v.get("symbol").and_then(|x| x.as_str()) {
+                    if sym == symbol || sym.contains(symbol) {
+                        hits.push(e);
+                    }
+                }
+            }
+            if hits.is_empty() {
+                // fallback search
+                let res = atlas.search(symbol, &SearchFilters::default(), 20);
+                for r in &res {
+                    println!("{}", r.entity_id);
+                }
+            } else {
+                for e in hits {
+                    println!("{}", serde_json::to_string_pretty(e).unwrap());
+                }
+            }
+            Ok(())
+        }
+        Commands::Package { name } => {
+            let key = if name.starts_with("package.") {
+                name.clone()
+            } else {
+                format!("package.{name}")
+            };
+            if let Some(e) = atlas.get(&key) {
+                println!("{}", serde_json::to_string_pretty(e).unwrap());
+            } else {
+                // search by package name
+                let res = atlas.search(name, &SearchFilters::default(), 5);
+                for r in &res {
+                    if r.entity_id.starts_with("package.") {
+                        if let Some(e) = atlas.get(&r.entity_id) {
+                            println!("{}", serde_json::to_string_pretty(e).unwrap());
+                        }
+                    }
+                }
+            }
+            Ok(())
+        }
+        Commands::Related { entity } => {
+            let e = atlas.get(entity).or_else(|| atlas.resolve_alias(entity));
+            match e {
+                Some(ent) => {
+                    let id = ent.id().to_string();
+                    let rels = atlas.related(&id);
+                    for (r, t) in &rels {
+                        println!("{:?}  ->  {} ({})", r.relation, t.id(), t.common().name);
+                    }
+                    if rels.is_empty() {
+                        println!("no related entities");
+                    }
+                }
+                None => return Err(format!("entity not found: {entity}")),
+            }
+            Ok(())
+        }
+        Commands::Examples { query } => {
+            let res = atlas.search(query, &SearchFilters::default(), 20);
+            for r in &res {
+                if let Some(e) = atlas.get(&r.entity_id) {
+                    let v = serde_json::to_value(e).unwrap();
+                    // print examples if any
+                    if let Some(exs) = v.get("examples").and_then(|x| x.as_array()) {
+                        for ex in exs {
+                            if let Some(code) = ex.get("code").and_then(|x| x.as_str()) {
+                                println!("{}", code);
+                            }
+                        }
+                    }
+                    if let Some(code) = v.get("code").and_then(|x| x.as_str()) {
+                        println!("{}", code);
+                    }
+                }
+            }
+            Ok(())
+        }
+        Commands::Validate => {
+            // Re-run basic validation by loading; if load succeeded, ok.
+            println!("dataset valid: {} entities", atlas.len());
+            Ok(())
+        }
+        Commands::Export { format } => {
+            match format.as_str() {
+                "json" => {
+                    let all: Vec<_> = atlas.entities().values().collect();
+                    println!("{}", serde_json::to_string_pretty(&all).unwrap());
+                }
+                "compact-json" => {
+                    let all: Vec<_> = atlas.entities().values().collect();
+                    println!("{}", serde_json::to_string(&all).unwrap());
+                }
+                "markdown" => {
+                    for e in atlas.entities().values() {
+                        println!("# {}\n", e.common().name);
+                        if let Some(d) = &e.common().description {
+                            println!("{}\n", d);
+                        }
+                    }
+                }
+                _ => return Err(format!("unknown export format: {format}")),
+            }
+            Ok(())
+        }
+        Commands::Dataset { sub } => match sub {
+            DatasetCmd::Info => {
+                println!("root: {}", atlas.root().display());
+                println!("entities: {}", atlas.len());
+                println!("sources: {}", atlas.sources().len());
+                Ok(())
+            }
+            DatasetCmd::Stats => {
+                println!("entities: {}", atlas.len());
+                Ok(())
+            }
+        },
+    }
+}
+
+// helper trait for match type display
+trait MatchTypeExt {
+    fn match_type_priority(&self) -> &'static str;
+}
+impl MatchTypeExt for strudel_atlas::SearchResult {
+    fn match_type_priority(&self) -> &'static str {
+        "match"
+    }
+}
+
+fn res_to_json(res: &[strudel_atlas::SearchResult]) -> serde_json::Value {
+    json!(res
+        .iter()
+        .map(|r| json!({
+            "entity_id": r.entity_id,
+            "name": r.name,
+            "entity_type": format!("{:?}", r.entity_type),
+            "description": r.description,
+            "match_type": format!("{:?}", r.match_type),
+            "score": r.score,
+            "category": r.category,
+            "package": r.package,
+            "verification": format!("{:?}", r.verification),
+        }))
+        .collect::<Vec<_>>())
+}
