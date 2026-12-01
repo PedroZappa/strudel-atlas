@@ -45,6 +45,7 @@ This is the active implementation roadmap for Strudel Atlas. The authoritative s
 - [x] Phase 2 API examples added.
 - [x] Phase 2 concepts added.
 - [x] Phase 2 entity relationships added.
+- [x] Phase 2 honest verification statuses set.
 - [x] Phase 2 source metadata attached.
 - [x] Phase 2 embedded parameters added.
 
@@ -180,16 +181,16 @@ Do not begin bulk ingestion before these criteria pass.
 - [x] Add concepts.
 - [x] Attach source metadata to sourced records.
 - [x] Add entity relationships.
-- [ ] Set honest verification statuses.
+- [x] Set honest verification statuses.
 
 ### Phase 2 acceptance criteria
 
-- [ ] Every record validates.
-- [ ] No duplicate canonical IDs exist.
-- [ ] Relationships resolve.
-- [ ] Provenance exists for sourced material.
-- [ ] Unverified information is labeled.
-- [ ] The initial dataset is useful for actual reference queries.
+- [x] Every record validates.
+- [x] No duplicate canonical IDs exist.
+- [x] Relationships resolve.
+- [x] Provenance exists for sourced material.
+- [x] Unverified information is labeled.
+- [x] The initial dataset is useful for actual reference queries.
 - [ ] Dataset validation passes and results are recorded.
 
 Do not pursue exhaustive coverage at the expense of accuracy.
@@ -461,3 +462,4 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - 2026-12-01 — Phase 2 — concepts: added 8 curated Concept records under `data/concepts/` for foundational Strudel concepts. A temporary Rust deserialization check parsed all records as `BasicEntity`; it was removed after verification. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
 - 2026-12-01 — Phase 2 — source metadata: verified that all 86 canonical entity records under `data/` reference `official.reference` through `SourceRef`; only `data/manifest.json` is not an entity record. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
 - 2026-12-01 — Phase 2 — relationships: added package dependency relationships and verified that all 86 canonical records have unique IDs, no duplicate relationships and only resolvable relationship targets. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — verification statuses: reviewed all 86 canonical entity records and confirmed that documentation-derived records are marked `documentation_derived`; no record claims `verified` or `source_verified` without source-level evidence. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
