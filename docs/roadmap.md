@@ -26,6 +26,7 @@ This is the active implementation roadmap for Strudel Atlas. The authoritative s
 - [x] Phase 0 Rust project skeleton created.
 - [x] Phase 1 shared entity metadata model created.
 - [x] Phase 1 domain-specific entity record types created.
+- [x] Phase 1 stable entity ID validation implemented.
 
 No schemas, canonical data or generated artifacts exist yet. Approved Phase 1 dependencies are `serde` 1 with `derive` and `serde_json` 1 (promoted to runtime for domain parameter defaults). Version selections are recorded in [ADR-0008](decisions/0008-initial-dependency-set.md). No Git-mutating commands were run.
 
@@ -43,6 +44,7 @@ These decisions are summarized here; formal ADRs are in [`decisions/`](decisions
 | Relationship cycles | Allow cycles only for `RelatedTo`, `Uses`, and `Requires`; prohibit cycles for all identity, hierarchy and order relations. |
 | `AGENTS.md` vs `SPEC.md` | Keep `AGENTS.md` unchanged as the authoritative specification; do not create `SPEC.md` unless explicitly requested. |
 | Initial dependency set | `serde`, `serde_json`, `thiserror`, and `clap` when the CLI phase begins; defer all other dependencies. |
+| Entity ID validation | Strict namespaced IDs with lowercase dot-separated segments, internal hyphens and entity-type-compatible prefixes. |
 | Fuzzy-search implementation | Small deterministic Levenshtein-based matcher in Atlas; no crate unless measurements justify one. |
 | ADR timing | Formal ADRs written in Phase 0, before implementation starts. |
 
@@ -52,6 +54,7 @@ These decisions are summarized here; formal ADRs are in [`decisions/`](decisions
 - [x] Choose the fuzzy-search implementation: manual edit distance or a crate.
 - [x] Decide when formal ADRs should be written: Phase 0, before implementation.
 - [ ] Add approved dependencies when their phases begin.
+- [x] Approve the canonical entity ID validation policy.
 
 ## Deferred work
 
@@ -117,7 +120,7 @@ Do not begin bulk ingestion before these criteria pass.
 - [x] Implement canonical entity models with shared common metadata.
 - [x] Implement domain-specific entity variants without collapsing all entities into one generic record.
 - [x] Implement Serde serialization and deserialization.
-- [ ] Define and enforce stable ID validation.
+- [x] Define and enforce stable ID validation.
 - [ ] Define relationship types and cycle policy in code.
 - [ ] Define source records and verification statuses.
 - [ ] Define version metadata with opaque version strings.
@@ -131,7 +134,7 @@ Do not begin bulk ingestion before these criteria pass.
 
 - [x] Entity types are represented consistently.
 - [ ] Required metadata is validated.
-- [ ] IDs are deterministic and stable.
+- [x] IDs are deterministic and stable.
 - [ ] Relationships are explicit.
 - [x] Provenance is supported.
 - [x] Version metadata is supported.
@@ -416,3 +419,4 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - 2026-11-30 — Phase 0 — Rust skeleton: added `Cargo.toml`, `src/lib.rs` and `Cargo.lock` for a dependency-free library crate using Rust edition 2024. `cargo check` and `cargo test` passed; `cargo test` reported 0 unit tests and 0 doc tests.
 - 2026-11-30 — Phase 1 — shared metadata: added `EntityCommon`, strict canonical enums and minimal source/relationship references. `serde` was added with `derive`; `serde_json` was added as a dev-dependency for tests. `cargo fmt --check`, `cargo check` and `cargo test` passed; `cargo test` reported 4 unit tests and 0 doc tests.
 - 2026-12-01 — Phase 1 — domain records: reviewed existing uncommitted domain-specific entity work, added `src/model/domain.rs` records for function, method, mini-notation, package, audio, music theory, recipe, example and basic kinds, exposed them from `src/model/mod.rs`, promoted `serde_json` to a runtime dependency for parameter defaults, and added workflow Makefile documentation. `cargo fmt --check`, `cargo check` and `cargo test` passed; `cargo test` reported 13 unit tests and 0 doc tests.
+- 2026-12-01 — Phase 1 — entity IDs: approved the strict namespaced ID policy, added `src/model/id.rs` with a validated `EntityId` type and stable error codes, enforced prefix compatibility during `EntityCommon` deserialization, documented the policy in ADR-0010 and the data-model/validation docs, and updated the roadmap. The default linker failed because `ld.lld` could not load `libxml2.so.2`; verification succeeded with `RUSTFLAGS='-C link-arg=-fuse-ld=bfd'`. `cargo fmt --check`, `cargo check` and `cargo test` passed with that override; `cargo test` reported 21 unit tests and 0 doc tests.

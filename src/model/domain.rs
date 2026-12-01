@@ -244,12 +244,15 @@ pub struct BasicEntity {
 
 #[cfg(test)]
 mod tests {
+    use super::super::{EntityId, EntityType};
     use super::*;
     use serde_json::{Map, Value, json};
 
     fn common_json(entity_type: &str) -> Value {
+        let parsed_type: EntityType =
+            serde_json::from_value(json!(entity_type)).expect("valid entity type");
         json!({
-            "id": format!("entity.{entity_type}"),
+            "id": format!("{}.test-entity", EntityId::prefix_for(parsed_type)),
             "entity_type": entity_type,
             "name": "Test entity",
             "description": null,

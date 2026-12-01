@@ -15,5 +15,6 @@ Each ADR follows the required structure: Context, Decision, Alternatives, Ration
 - [0007 — Specification source of truth](0007-specification-source-of-truth.md)
 - [0008 — Initial dependency set](0008-initial-dependency-set.md)
 - [0009 — Fuzzy search implementation](0009-fuzzy-search-implementation.md)
+- [0010 — Entity identifier policy](0010-entity-identifier-policy.md)
 
-All ADRs above were accepted on 2026-11-30.
+ADRs 0001–0009 were accepted on 2026-11-30. ADR 0010 was accepted on 2026-12-01.

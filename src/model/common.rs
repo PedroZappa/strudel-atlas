@@ -1,5 +1,7 @@
 use serde::{Deserialize, Deserializer, Serialize};
 
+use super::id::EntityId;
+
 /// Entity kinds supported by the initial Atlas model.
 ///
 /// The JSON representation is strict snake_case. Unknown values are rejected
@@ -118,12 +120,15 @@ pub struct RelationshipRef {
 
 /// Metadata shared by every canonical entity.
 ///
+/// Deserialization validates the canonical ID syntax and rejects IDs whose
+/// namespace conflicts with the declared entity type.
+///
 /// These fields are flattened into each entity's canonical JSON object. Scalar
 /// values that are unknown are represented explicitly as `null`; missing fields
 /// are rejected during deserialization.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct EntityCommon {
-    pub id: String,
+    pub id: EntityId,
     pub entity_type: EntityType,
     pub name: String,
     #[serde(deserialize_with = "deserialize_required_option")]
@@ -139,6 +144,53 @@ pub struct EntityCommon {
     #[serde(deserialize_with = "deserialize_required_option")]
     pub version: Option<String>,
     pub schema_version: String,
+}
+
+impl<'de> Deserialize<'de> for EntityCommon {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        #[derive(Deserialize)]
+        struct EntityCommonFields {
+            id: EntityId,
+            entity_type: EntityType,
+            name: String,
+            #[serde(deserialize_with = "deserialize_required_option")]
+            description: Option<String>,
+            aliases: Vec<String>,
+            categories: Vec<String>,
+            tags: Vec<String>,
+            #[serde(deserialize_with = "deserialize_required_option")]
+            package: Option<String>,
+            sources: Vec<SourceRef>,
+            relationships: Vec<RelationshipRef>,
+            verification: VerificationStatus,
+            #[serde(deserialize_with = "deserialize_required_option")]
+            version: Option<String>,
+            schema_version: String,
+        }
+
+        let fields = EntityCommonFields::deserialize(deserializer)?;
+        EntityId::validate_with_type(fields.id.as_str(), fields.entity_type)
+            .map_err(serde::de::Error::custom)?;
+
+        Ok(Self {
+            id: fields.id,
+            entity_type: fields.entity_type,
+            name: fields.name,
+            description: fields.description,
+            aliases: fields.aliases,
+            categories: fields.categories,
+            tags: fields.tags,
+            package: fields.package,
+            sources: fields.sources,
+            relationships: fields.relationships,
+            verification: fields.verification,
+            version: fields.version,
+            schema_version: fields.schema_version,
+        })
+    }
 }
 
 /// Requires an `Option` field to be present while still accepting JSON `null`.
@@ -192,7 +244,7 @@ mod tests {
         let common: EntityCommon =
             serde_json::from_value(entity_json()).expect("valid common metadata");
 
-        assert_eq!(common.id, "function.jux");
+        assert_eq!(common.id.as_str(), "function.jux");
         assert_eq!(common.entity_type, EntityType::Function);
         assert_eq!(
             common.verification,
@@ -232,5 +284,32 @@ mod tests {
         value.as_object_mut().expect("object").remove("version");
 
         assert!(serde_json::from_value::<EntityCommon>(value).is_err());
+    }
+
+    #[test]
+    fn rejects_invalid_id_syntax() {
+        let mut value = entity_json();
+        value["id"] = json!("function.jux!");
+
+        assert!(serde_json::from_value::<EntityCommon>(value).is_err());
+    }
+
+    #[test]
+    fn rejects_id_prefix_that_conflicts_with_entity_type() {
+        let mut value = entity_json();
+        value["entity_type"] = json!("method");
+
+        assert!(serde_json::from_value::<EntityCommon>(value).is_err());
+    }
+
+    #[test]
+    fn accepts_domain_specific_mini_notation_id() {
+        let mut value = entity_json();
+        value["id"] = json!("operator.mini.euclidean");
+        value["entity_type"] = json!("mini_notation_operator");
+
+        let common: EntityCommon =
+            serde_json::from_value(value).expect("valid mini-notation metadata");
+        assert_eq!(common.id.as_str(), "operator.mini.euclidean");
     }
 }

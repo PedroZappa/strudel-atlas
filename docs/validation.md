@@ -4,6 +4,8 @@
 
 The validation engine must verify canonical knowledge before publication.
 
+Entity IDs are already validated during canonical model deserialization: syntax is enforced by `EntityId`, and `EntityCommon` checks that the ID prefix is compatible with `entity_type`. Dataset-level checks such as ID uniqueness are implemented with the dataset validation engine.
+
 ## Schema validation
 
 Validate:

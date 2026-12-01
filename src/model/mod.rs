@@ -5,6 +5,7 @@
 
 mod common;
 mod domain;
+mod id;
 
 pub use common::{
     EntityCommon, EntityType, RelationshipRef, RelationshipType, SourceRef, SourceType,
@@ -15,3 +16,4 @@ pub use domain::{
     FunctionEntity, InvocationKind, MaintenanceStatus, MethodEntity, MiniNotationEntity,
     MusicTheoryEntity, PackageEntity, Parameter, ParserMapping, RecipeEntity,
 };
+pub use id::{EntityId, EntityIdError};

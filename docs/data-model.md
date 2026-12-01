@@ -134,7 +134,15 @@ Examples:
 
 These examples establish a naming convention only.
 
-The exact identifier policy must be documented and enforced.
+The exact identifier policy is documented in [ADR-0010](decisions/0010-entity-identifier-policy.md) and enforced by the model.
+
+### Implemented identifier policy
+
+Canonical IDs are lowercase, dot-separated ASCII identifiers. Each segment starts with a lowercase letter and may contain lowercase letters, digits and internal hyphens. Leading, trailing and consecutive dots and hyphens are rejected. Every ID must contain at least two segments: an entity-type-compatible prefix followed by a local name.
+
+Representative prefixes are `function`, `method`, `operator.mini`, `construct.mini`, `package`, `effect`, `concept`, `recipe` and `sample.bank`; the complete mapping is in ADR-0010. For example, `function.jux` is valid for a function, `operator.mini.euclidean` for a Mini-Notation operator, and `recipe.generative-bassline` for a recipe. `function.jux` is rejected for a method because its prefix conflicts with the declared entity type.
+
+The `EntityId` type validates ID syntax and serializes as a plain JSON string. `EntityCommon` deserialization validates the relationship between the ID prefix and `entity_type`. Dataset-wide uniqueness remains a later validation concern.
 
 Requirements:
 
