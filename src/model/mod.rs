@@ -5,11 +5,13 @@
 
 mod common;
 mod domain;
+mod entity;
 mod id;
 mod source;
 mod version;
 
 pub use common::{EntityCommon, EntityType, RelationshipRef, RelationshipType, VerificationStatus};
+pub use entity::Entity;
 pub use domain::{
     Associativity, AudioEntity, BasicEntity, Complexity, Example, ExampleEntity, FunctionDetails,
     FunctionEntity, InvocationKind, MaintenanceStatus, MethodEntity, MiniNotationEntity,

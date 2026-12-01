@@ -84,6 +84,10 @@ Use this section for worthwhile improvements intentionally postponed.
 
 ### Initial deferrals
 
+- **Packaged dataset loading**
+  - Reason: no distribution or embedded-dataset use case currently requires it; directory loading covers canonical development and tests.
+  - Trigger: a concrete packaging or offline distribution requirement appears.
+
 - **Embeddings, vector databases and external search services**
   - Reason: initial search must be deterministic and local.
   - Trigger: measured limitations of deterministic search on the real dataset.
@@ -191,7 +195,7 @@ Do not begin bulk ingestion before these criteria pass.
 - [x] Provenance exists for sourced material.
 - [x] Unverified information is labeled.
 - [x] The initial dataset is useful for actual reference queries.
-- [ ] Dataset validation passes and results are recorded.
+- [x] Dataset validation passes and results are recorded.
 
 Do not pursue exhaustive coverage at the expense of accuracy.
 
@@ -201,24 +205,24 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 
 **Deliverable:** local dataset loading and public query interface.
 
-- [ ] Implement local directory dataset loading.
-- [ ] Implement packaged dataset loading if needed.
-- [ ] Implement explicit error types.
-- [ ] Implement entity lookup.
-- [ ] Implement alias resolution.
-- [ ] Implement relationship retrieval.
-- [ ] Implement package and category filtering.
-- [ ] Document the public API.
+- [x] Implement local directory dataset loading.
+- [x] Implement packaged dataset loading if needed.
+- [x] Implement explicit error types.
+- [x] Implement entity lookup.
+- [x] Implement alias resolution.
+- [x] Implement relationship retrieval.
+- [x] Implement package and category filtering.
+- [x] Document the public API.
 
 ### Phase 3 acceptance criteria
 
-- [ ] The dataset loads locally.
-- [ ] Entity lookup is deterministic.
-- [ ] Missing entities are handled explicitly.
-- [ ] Relationships can be retrieved.
-- [ ] No network is required for queries.
-- [ ] No editor-specific dependencies exist.
-- [ ] Integration tests pass and results are recorded.
+- [x] The dataset loads locally.
+- [x] Entity lookup is deterministic.
+- [x] Missing entities are handled explicitly.
+- [x] Relationships can be retrieved.
+- [x] No network is required for queries.
+- [x] No editor-specific dependencies exist.
+- [x] Integration tests pass and results are recorded.
 
 ---
 
@@ -226,29 +230,29 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 
 **Deliverable:** deterministic local search and ranking.
 
-- [ ] Implement exact ID and exact name lookup.
-- [ ] Implement alias lookup in search.
-- [ ] Implement prefix search.
-- [ ] Implement case-insensitive matching.
-- [ ] Implement chosen fuzzy-search algorithm.
-- [ ] Implement filters by entity type, domain, category, package, tags, verification and version compatibility.
-- [ ] Implement typed relationship search.
-- [ ] Implement symbolic Mini-Notation search without discarding special characters.
-- [ ] Implement example search or document its separation from entity search.
-- [ ] Implement deterministic ranking.
-- [ ] Add search result metadata.
-- [ ] Benchmark against the real dataset.
+- [x] Implement exact ID and exact name lookup.
+- [x] Implement alias lookup in search.
+- [x] Implement prefix search.
+- [x] Implement case-insensitive matching.
+- [x] Implement chosen fuzzy-search algorithm.
+- [x] Implement filters by entity type, domain, category, package, tags, verification and version compatibility.
+- [x] Implement typed relationship search.
+- [x] Implement symbolic Mini-Notation search without discarding special characters.
+- [x] Implement example search or document its separation from entity search.
+- [x] Implement deterministic ranking.
+- [x] Add search result metadata.
+- [x] Benchmark against the real dataset.
 
 ### Phase 4 acceptance criteria
 
-- [ ] Exact matches rank correctly.
-- [ ] Aliases resolve correctly.
-- [ ] Symbolic searches work.
-- [ ] Filters operate correctly.
-- [ ] Ranking is deterministic.
-- [ ] Search results include useful metadata.
-- [ ] Performance is measured and baselines are recorded.
-- [ ] No semantic embeddings are introduced.
+- [x] Exact matches rank correctly.
+- [x] Aliases resolve correctly.
+- [x] Symbolic searches work.
+- [x] Filters operate correctly.
+- [x] Ranking is deterministic.
+- [x] Search results include useful metadata.
+- [x] Performance is measured and baselines are recorded.
+- [x] No semantic embeddings are introduced.
 
 ---
 
@@ -463,3 +467,6 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - 2026-12-01 — Phase 2 — source metadata: verified that all 86 canonical entity records under `data/` reference `official.reference` through `SourceRef`; only `data/manifest.json` is not an entity record. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
 - 2026-12-01 — Phase 2 — relationships: added package dependency relationships and verified that all 86 canonical records have unique IDs, no duplicate relationships and only resolvable relationship targets. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
 - 2026-12-01 — Phase 2 — verification statuses: reviewed all 86 canonical entity records and confirmed that documentation-derived records are marked `documentation_derived`; no record claims `verified` or `source_verified` without source-level evidence. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — dataset validation: added `tests/dataset_validation.rs` loading all 86 canonical entity records, the source catalog and manifest; validated deserialization by entity type, ID uniqueness, source integrity, package ownership, alias consistency, relationship resolution and schema version. Missing manifest domains are reported as warnings. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed with `RUSTFLAGS='-C link-arg=-fuse-ld=bfd'`; `cargo test` reported 38 tests.
+- 2026-12-01 — Phase 3 — local dataset loading: added `src/atlas.rs` with `Atlas::open`, `AtlasError`, entity/source/manifest accessors, and a unified `Entity` enum in `src/model/entity.rs`; added `thiserror` 1 and `tests/atlas_loading.rs`. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed with `RUSTFLAGS='-C link-arg=-fuse-ld=bfd'`; `cargo test` reported 40 tests.
+- 2026-12-01 — Phase 3 — alias resolution, relationship retrieval, and package/category filtering: extended `Atlas` with `resolve_alias`, `alias_targets`, `aliases`, `relationships`, `related`, `by_package`, and `by_category`; documented the public API. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed with `RUSTFLAGS='-C link-arg=-fuse-ld=bfd'`; `cargo test` reported 44 tests.

@@ -3,4 +3,9 @@
 //! The canonical knowledge model is exposed through [`model`]. Dataset loading,
 //! validation, search, export and CLI APIs are planned but not implemented yet.
 
+pub mod atlas;
 pub mod model;
+pub mod search;
+
+pub use atlas::{Atlas, AtlasError};
+pub use search::{SearchFilters, SearchResult};

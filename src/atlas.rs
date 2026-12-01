@@ -1,0 +1,228 @@
+//! Local dataset loading for Strudel Atlas.
+
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use serde_json::Value;
+use thiserror::Error;
+
+use crate::model::{Entity, RelationshipRef, SourceRecord};
+use crate::search::{search_entities, SearchFilters, SearchResult};
+
+/// Errors that can occur while loading a local Atlas dataset.
+#[derive(Debug, Error)]
+pub enum AtlasError {
+    #[error("dataset not found: {path}")]
+    DatasetNotFound { path: PathBuf },
+    #[error("i/o error: {0}")]
+    Io(#[from] std::io::Error),
+    #[error("json error: {0}")]
+    Json(#[from] serde_json::Error),
+    #[error("invalid manifest: {message}")]
+    InvalidManifest { message: String },
+}
+
+/// A loaded, read-only Atlas dataset.
+#[derive(Debug)]
+pub struct Atlas {
+    root: PathBuf,
+    manifest: Value,
+    sources: Vec<SourceRecord>,
+    entities: BTreeMap<String, Entity>,
+    alias_index: BTreeMap<String, Vec<String>>,
+}
+
+impl Atlas {
+    /// Open a dataset from a repository root containing `data/` and `sources/`.
+    pub fn open(root: impl AsRef<Path>) -> Result<Self, AtlasError> {
+        let root = root.as_ref().to_path_buf();
+        let data_root = root.join("data");
+        let sources_path = root.join("sources").join("sources.json");
+        let manifest_path = data_root.join("manifest.json");
+
+        if !data_root.is_dir() {
+            return Err(AtlasError::DatasetNotFound { path: root });
+        }
+
+        let manifest_text = fs::read_to_string(&manifest_path)?;
+        let manifest: Value = serde_json::from_str(&manifest_text)?;
+        if !manifest.is_object() {
+            return Err(AtlasError::InvalidManifest {
+                message: "manifest must be a JSON object".to_string(),
+            });
+        }
+
+        let sources_text = fs::read_to_string(&sources_path)?;
+        let sources: Vec<SourceRecord> = serde_json::from_str(&sources_text)?;
+
+        let mut entities = BTreeMap::new();
+        for file in collect_json_files(&data_root) {
+            if file.file_name().and_then(|s| s.to_str()) == Some("manifest.json") {
+                continue;
+            }
+            let text = fs::read_to_string(&file)?;
+            let entity: Entity = serde_json::from_str(&text)?;
+            entities.insert(entity.id().to_string(), entity);
+        }
+
+        let mut alias_index: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        for (id, entity) in &entities {
+            for alias in &entity.common().aliases {
+                alias_index.entry(alias.clone()).or_default().push(id.clone());
+            }
+        }
+
+        Ok(Self {
+            root,
+            manifest,
+            sources,
+            entities,
+            alias_index,
+        })
+    }
+
+    /// Repository root used to open this dataset.
+    pub fn root(&self) -> &Path {
+        &self.root
+    }
+
+    /// Parsed manifest value.
+    pub fn manifest(&self) -> &Value {
+        &self.manifest
+    }
+
+    /// Source catalog.
+    pub fn sources(&self) -> &[SourceRecord] {
+        &self.sources
+    }
+
+    /// All entities keyed by canonical ID.
+    pub fn entities(&self) -> &BTreeMap<String, Entity> {
+        &self.entities
+    }
+
+    /// Look up one entity by canonical ID.
+    pub fn get(&self, id: &str) -> Option<&Entity> {
+        self.entities.get(id)
+    }
+
+    /// Resolve an alias to its first matching entity.
+    pub fn resolve_alias(&self, alias: &str) -> Option<&Entity> {
+        self.alias_index
+            .get(alias)
+            .and_then(|ids| ids.first())
+            .and_then(|id| self.entities.get(id))
+    }
+
+    /// All entity IDs associated with an alias.
+    pub fn alias_targets(&self, alias: &str) -> &[String] {
+        self.alias_index
+            .get(alias)
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+    }
+
+    /// The alias index.
+    pub fn aliases(&self) -> &BTreeMap<String, Vec<String>> {
+        &self.alias_index
+    }
+
+    /// Relationship references for an entity.
+    pub fn relationships(&self, id: &str) -> Option<&[RelationshipRef]> {
+        self.get(id)
+            .map(|entity| entity.common().relationships.as_slice())
+    }
+
+    /// Resolved relationship targets for an entity.
+    pub fn related(&self, id: &str) -> Vec<(&RelationshipRef, &Entity)> {
+        self.get(id)
+            .map(|entity| {
+                entity
+                    .common()
+                    .relationships
+                    .iter()
+                    .filter_map(|rel| self.get(&rel.target).map(|target| (rel, target)))
+                    .collect()
+            })
+            .unwrap_or_default()
+    }
+
+    /// Entities whose package owner matches the given package key.
+    pub fn by_package(&self, package: &str) -> Vec<&Entity> {
+        self.entities
+            .values()
+            .filter(|entity| entity.common().package.as_deref() == Some(package))
+            .collect()
+    }
+
+    /// Entities containing the given category.
+    pub fn by_category(&self, category: &str) -> Vec<&Entity> {
+        self.entities
+            .values()
+            .filter(|entity| entity.common().categories.iter().any(|c| c == category))
+            .collect()
+    }
+
+    /// Exact lookup by canonical ID.
+    pub fn find_by_id(&self, id: &str) -> Option<&Entity> {
+        self.get(id)
+    }
+
+    /// Exact lookup by entity name.
+    pub fn find_by_name(&self, name: &str) -> Vec<&Entity> {
+        self.entities
+            .values()
+            .filter(|entity| entity.common().name == name)
+            .collect()
+    }
+
+    /// Case-insensitive prefix search over IDs, names, and aliases.
+    pub fn prefix_search(&self, prefix: &str) -> Vec<&Entity> {
+        let needle = prefix.to_lowercase();
+        self.entities
+            .values()
+            .filter(|entity| {
+                let common = entity.common();
+                common.id.as_str().to_lowercase().starts_with(&needle)
+                    || common.name.to_lowercase().starts_with(&needle)
+                    || common.aliases.iter().any(|alias| alias.to_lowercase().starts_with(&needle))
+            })
+            .collect()
+    }
+
+    /// Search entities using a deterministic ranked query.
+    pub fn search(
+        &self,
+        query: &str,
+        filters: &SearchFilters,
+        limit: usize,
+    ) -> Vec<SearchResult> {
+        search_entities(self.entities.values(), query, filters, limit)
+    }
+
+    /// Number of loaded entities.
+    pub fn len(&self) -> usize {
+        self.entities.len()
+    }
+
+    /// Whether the dataset contains no entities.
+    pub fn is_empty(&self) -> bool {
+        self.entities.is_empty()
+    }
+}
+
+fn collect_json_files(root: &Path) -> Vec<PathBuf> {
+    let mut files = Vec::new();
+    if let Ok(entries) = fs::read_dir(root) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                files.extend(collect_json_files(&path));
+            } else if path.extension().and_then(|s| s.to_str()) == Some("json") {
+                files.push(path);
+            }
+        }
+    }
+    files
+}
