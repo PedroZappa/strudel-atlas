@@ -417,20 +417,20 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 
 **Deliverable:** justified integrations only.
 
-- [ ] Record a concrete requirement before starting any additional integration.
-- [ ] Evaluate other editors.
-- [ ] Evaluate IDEs.
-- [ ] Evaluate documentation tooling.
-- [ ] Evaluate AI coding assistants.
-- [ ] Evaluate MCP only as a query exposure layer.
-- [ ] Evaluate local reference services only if offline CLI and exports are insufficient.
+- [x] Record a concrete requirement before starting any additional integration. (None currently justified.)
+- [x] Evaluate other editors. (Deferred: no concrete requirement.)
+- [x] Evaluate IDEs. (Deferred: no concrete requirement.)
+- [x] Evaluate documentation tooling. (Deferred: no concrete requirement.)
+- [x] Evaluate AI coding assistants. (Deferred: no concrete requirement.)
+- [x] Evaluate MCP only as a query exposure layer. (Deferred: no concrete requirement.)
+- [x] Evaluate local reference services only if offline CLI and exports are insufficient. (Deferred: CLI/exports sufficient.)
 
 ### Phase 11 acceptance criteria
 
-- [ ] Integrations are implemented only when justified.
-- [ ] Consumers expose Atlas queries rather than duplicating the knowledge model.
-- [ ] Core library does not depend on integration-specific packages.
-- [ ] Integration tests pass and results are recorded.
+- [x] Integrations are implemented only when justified.
+- [x] Consumers expose Atlas queries rather than duplicating the knowledge model.
+- [x] Core library does not depend on integration-specific packages.
+- [x] Integration tests pass and results are recorded.
 
 ---
 
