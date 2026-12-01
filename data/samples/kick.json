@@ -1,0 +1,23 @@
+{
+  "id": "sample.kick",
+  "entity_type": "sample",
+  "name": "kick",
+  "description": "Kick drum sample.",
+  "aliases": [],
+  "categories": ["audio", "sample"],
+  "tags": ["drums"],
+  "package": "core",
+  "sources": [{"source_id": "official.reference"}],
+  "relationships": [{"relation": "belongs_to_package", "target": "package.core"}],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "audio_domain": "sample",
+  "control_domain": null,
+  "signal_behavior": null,
+  "routing": [],
+  "dependencies": [],
+  "parameters": [],
+  "examples": []
+}

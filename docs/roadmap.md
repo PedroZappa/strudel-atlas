@@ -127,8 +127,8 @@ See `docs/roadmap-archive.md` for completed Phases 0–11.
 
 ### Phase 14 — Domain expansion
 - [x] Add synthesis data.
-- [ ] Add audio effects data.
-- [ ] Add samples and sample banks.
+- [x] Add audio effects data.
+- [x] Add samples and sample banks.
 - [ ] Add tonal and xenharmonic data.
 - [ ] Add protocol/output backend data.
 
