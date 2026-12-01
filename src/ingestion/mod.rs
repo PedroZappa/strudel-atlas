@@ -1,5 +1,7 @@
 //! Ingestion helpers for candidate data.
 
+use std::process::Command;
+
 use std::fs;
 use std::path::Path;
 
@@ -10,6 +12,23 @@ pub fn load_candidates(root: &Path) -> Result<Vec<Entity>, std::io::Error> {
     let mut out = Vec::new();
     collect(root, &mut out)?;
     Ok(out)
+}
+
+/// Fetch a URL to a destination file using the system `curl`.
+/// Returns an error if curl is unavailable or the request fails.
+pub fn fetch_url(url: &str, dest: &std::path::Path) -> Result<(), std::io::Error> {
+    let status = Command::new("curl")
+        .args(["-fsSL", url, "-o"])
+        .arg(dest)
+        .status()?;
+    if status.success() {
+        Ok(())
+    } else {
+        Err(std::io::Error::new(
+            std::io::ErrorKind::Other,
+            format!("curl failed for {url}"),
+        ))
+    }
 }
 
 fn collect(dir: &Path, out: &mut Vec<Entity>) -> Result<(), std::io::Error> {

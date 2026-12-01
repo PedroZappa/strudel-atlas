@@ -114,7 +114,7 @@ See `docs/roadmap-archive.md` for completed Phases 0–11.
 ### Phase 12 — Ingestion pipeline
 - [x] Define candidate data directory convention.
 - [x] Implement candidate entity loader.
-- [ ] Implement source retrieval adapters.
+- [x] Implement source retrieval adapters.
 - [ ] Implement normalization into canonical records.
 - [ ] Implement duplicate detection and review workflow.
 - [ ] Add CLI review commands.
