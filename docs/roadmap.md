@@ -35,6 +35,8 @@ This is the active implementation roadmap for Strudel Atlas. The authoritative s
 - [x] Phase 1 invalid fixtures added.
 - [x] Phase 1 schema and model tests added.
 - [x] Phase 1 data model and schema documentation written.
+- [x] Phase 2 dataset manifest created.
+- [x] Phase 2 source catalog created.
 
 No schemas, canonical data or generated artifacts exist yet. Approved Phase 1 dependencies are `serde` 1 with `derive` and `serde_json` 1 (promoted to runtime for domain parameter defaults). Version selections are recorded in [ADR-0008](decisions/0008-initial-dependency-set.md). No Git-mutating commands were run.
 
@@ -156,8 +158,8 @@ Do not begin bulk ingestion before these criteria pass.
 
 **Deliverable:** first verified canonical dataset.
 
-- [ ] Create `data/manifest.json`.
-- [ ] Create `sources/sources.json`.
+- [x] Create `data/manifest.json`.
+- [x] Create `sources/sources.json`.
 - [ ] Add the official package catalog.
 - [ ] Add core functions.
 - [ ] Add pattern methods.
@@ -437,3 +439,5 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - 2026-12-01 — Phase 1 — invalid fixtures: added twelve invalid JSON fixtures under `tests/fixtures/invalid/` covering missing fields, invalid enums, invalid IDs, prefix conflicts, unknown source fields, missing domain fields and invalid version metadata. A temporary Rust deserialization check rejected every fixture; it was removed after verification. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
 - 2026-12-01 — Phase 1 — schema and model tests: added `tests/model_fixtures.rs` and `tests/schema_files.rs`, plus version model unit tests. Valid and invalid fixtures now have persistent deserialization/schema-file tests. `cargo fmt --check`, `cargo check`, `cargo test` (32 unit tests plus 5 integration tests) and `git diff --check` passed.
 - 2026-12-01 — Phase 1 — data model documentation: documented the implemented common metadata, identifiers, source references, relationships, version metadata, function/method, Mini-Notation, package, audio/music/basic records and JSON Schema contracts in `docs/data-model.md`. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — manifest: created `data/manifest.json` with a deterministic minimal dataset manifest listing the canonical data root, schema version and planned domain directories. The manifest parsed successfully as JSON. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.
+- 2026-12-01 — Phase 2 — sources: created `sources/sources.json` as a JSON array of `SourceRecord` values, initially containing the `official.reference` source with honest nulls for unknown metadata. The catalog parsed successfully as JSON and deserialized as `Vec<SourceRecord>`. `cargo fmt --check`, `cargo check`, `cargo test` and `git diff --check` passed.

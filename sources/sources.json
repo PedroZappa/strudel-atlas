@@ -1,0 +1,15 @@
+[
+  {
+    "source_id": "official.reference",
+    "name": "Official Strudel reference",
+    "url": null,
+    "source_type": "official_reference",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": null,
+    "license": null,
+    "attribution": null,
+    "schema_version": "1"
+  }
+]

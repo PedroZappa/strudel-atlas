@@ -1,0 +1,53 @@
+{
+  "name": "strudel-atlas",
+  "dataset_version": "0.1.0",
+  "schema_version": "1",
+  "data_root": "data",
+  "entity_file_pattern": "*.json",
+  "domains": [
+    {
+      "name": "functions",
+      "path": "data/functions"
+    },
+    {
+      "name": "mini_notation",
+      "path": "data/mini-notation"
+    },
+    {
+      "name": "packages",
+      "path": "data/packages"
+    },
+    {
+      "name": "concepts",
+      "path": "data/concepts"
+    },
+    {
+      "name": "synthesis",
+      "path": "data/synthesis"
+    },
+    {
+      "name": "effects",
+      "path": "data/effects"
+    },
+    {
+      "name": "tonal",
+      "path": "data/tonal"
+    },
+    {
+      "name": "samples",
+      "path": "data/samples"
+    },
+    {
+      "name": "protocols",
+      "path": "data/protocols"
+    },
+    {
+      "name": "recipes",
+      "path": "data/recipes"
+    },
+    {
+      "name": "examples",
+      "path": "data/examples"
+    }
+  ]
+}
