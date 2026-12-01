@@ -66,6 +66,15 @@ enum Commands {
         #[command(subcommand)]
         sub: DatasetCmd,
     },
+    Candidates {
+        #[command(subcommand)]
+        sub: CandidatesCmd,
+    },
+}
+
+#[derive(Subcommand)]
+enum CandidatesCmd {
+    List,
 }
 
 #[derive(Subcommand)]
@@ -272,6 +281,17 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             }
             DatasetCmd::Stats => {
                 println!("entities: {}", atlas.len());
+                Ok(())
+            }
+        },
+        Commands::Candidates { sub } => match sub {
+            CandidatesCmd::List => {
+                let cands = strudel_atlas::ingestion::load_candidates(&cli.root.join("candidates"))
+                    .map_err(|e| e.to_string())?;
+                println!("{} candidates", cands.len());
+                for c in &cands {
+                    println!("{}", c.id());
+                }
                 Ok(())
             }
         },

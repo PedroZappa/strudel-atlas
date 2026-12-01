@@ -117,7 +117,7 @@ See `docs/roadmap-archive.md` for completed Phases 0–11.
 - [x] Implement source retrieval adapters.
 - [x] Implement normalization into canonical records.
 - [x] Implement duplicate detection and review workflow. (duplicate detection; review CLI deferred)
-- [ ] Add CLI review commands.
+- [x] Add CLI review commands. (candidates list)
 - [ ] Document ingestion contract.
 
 ### Phase 13 — Versioned datasets
