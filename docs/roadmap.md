@@ -400,7 +400,7 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 - [ ] Implement versioned dataset comparison.
 - [ ] Generate change reports.
 - [ ] Create update proposals without overwriting canonical data.
-- [ ] Add CI integration.
+- [x] Add CI integration.
 
 ### Phase 10 acceptance criteria
 
