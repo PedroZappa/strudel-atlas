@@ -2,7 +2,7 @@ use serde::de::Error as DeError;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::Value;
 
-use super::common::EntityCommon;
+use super::common::{EntityCommon, EntityType};
 use super::domain::{
     AudioEntity, BasicEntity, ExampleEntity, FunctionEntity, MethodEntity, MiniNotationEntity,
     MusicTheoryEntity, PackageEntity,
@@ -23,6 +23,51 @@ pub enum Entity {
     MusicTheory(MusicTheoryEntity),
     Concept(BasicEntity),
     Example(ExampleEntity),
+    /// Declared entity type without a dedicated domain-specific variant.
+    Generic(GenericEntity),
+}
+
+/// Fallback record for a declared entity type that has no dedicated variant.
+///
+/// The shared metadata is parsed and validated; all fields, including
+/// domain-specific ones, are retained verbatim so no information is lost.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GenericEntity {
+    common: EntityCommon,
+    raw: Value,
+}
+
+impl GenericEntity {
+    /// Shared metadata parsed from the raw record.
+    pub fn common(&self) -> &EntityCommon {
+        &self.common
+    }
+
+    /// Original record, including fields unknown to the current model.
+    pub fn raw(&self) -> &Value {
+        &self.raw
+    }
+}
+
+impl Serialize for GenericEntity {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        self.raw.serialize(serializer)
+    }
+}
+
+impl<'de> Deserialize<'de> for GenericEntity {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        let value = Value::deserialize(deserializer)?;
+        let common: EntityCommon =
+            serde_json::from_value(value.clone()).map_err(D::Error::custom)?;
+        Ok(Self { common, raw: value })
+    }
 }
 
 impl Serialize for Entity {
@@ -40,6 +85,7 @@ impl Serialize for Entity {
             Self::MusicTheory(e) => e.serialize(serializer),
             Self::Concept(e) => e.serialize(serializer),
             Self::Example(e) => e.serialize(serializer),
+            Self::Generic(e) => e.serialize(serializer),
         }
     }
 }
@@ -86,9 +132,15 @@ impl<'de> Deserialize<'de> for Entity {
             "example" => serde_json::from_value(value)
                 .map(Self::Example)
                 .map_err(D::Error::custom),
-            other => Err(D::Error::custom(format!(
-                "unsupported entity_type: {other}"
-            ))),
+            other => {
+                // Only declared kinds get the generic fallback. Unknown strings
+                // remain invalid so typos are not silently accepted.
+                serde_json::from_value::<EntityType>(Value::String(other.to_string()))
+                    .map_err(D::Error::custom)?;
+                serde_json::from_value(value)
+                    .map(Self::Generic)
+                    .map_err(D::Error::custom)
+            }
         }
     }
 }
@@ -106,6 +158,7 @@ impl Entity {
             Self::MusicTheory(e) => &e.common,
             Self::Concept(e) => &e.common,
             Self::Example(e) => &e.common,
+            Self::Generic(e) => e.common(),
         }
     }
 

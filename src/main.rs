@@ -192,10 +192,10 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             for e in atlas.entities().values() {
                 // MiniNotation entities have symbol field; check via serialized value
                 let v = serde_json::to_value(e).unwrap();
-                if let Some(sym) = v.get("symbol").and_then(|x| x.as_str()) {
-                    if sym == symbol || sym.contains(symbol) {
-                        hits.push(e);
-                    }
+                if let Some(sym) = v.get("symbol").and_then(|x| x.as_str())
+                    && (sym == symbol || sym.contains(symbol))
+                {
+                    hits.push(e);
                 }
             }
             if hits.is_empty() {
@@ -223,10 +223,10 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                 // search by package name
                 let res = atlas.search(name, &SearchFilters::default(), 5);
                 for r in &res {
-                    if r.entity_id.starts_with("package.") {
-                        if let Some(e) = atlas.get(&r.entity_id) {
-                            println!("{}", serde_json::to_string_pretty(e).unwrap());
-                        }
+                    if r.entity_id.starts_with("package.")
+                        && let Some(e) = atlas.get(&r.entity_id)
+                    {
+                        println!("{}", serde_json::to_string_pretty(e).unwrap());
                     }
                 }
             }

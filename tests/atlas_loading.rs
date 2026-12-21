@@ -102,3 +102,17 @@ fn from_json_rejects_non_dataset_payloads() {
     assert!(Atlas::from_json("{}").is_err());
     assert!(Atlas::from_json("[]not-json").is_err());
 }
+
+#[test]
+fn mixed_dataset_with_unmapped_type_loads() {
+    let recipe: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/valid/recipe.json")).unwrap();
+    let concept: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/valid/common.json")).unwrap();
+    let payload = serde_json::json!([recipe, concept]).to_string();
+
+    let atlas = Atlas::from_json(&payload).expect("mixed dataset should load");
+    assert_eq!(atlas.len(), 2);
+    assert!(atlas.get(recipe["id"].as_str().unwrap()).is_some());
+    assert!(atlas.get(concept["id"].as_str().unwrap()).is_some());
+}

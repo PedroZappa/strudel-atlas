@@ -91,34 +91,33 @@ fn lower(s: &str) -> String {
 }
 
 fn passes_filters(common: &EntityCommon, filters: &SearchFilters) -> bool {
-    if let Some(t) = filters.entity_type {
-        if common.entity_type != t {
-            return false;
-        }
+    if let Some(t) = filters.entity_type
+        && common.entity_type != t
+    {
+        return false;
     }
-    if let Some(cat) = &filters.category {
-        if !common
+    if let Some(cat) = &filters.category
+        && !common
             .categories
             .iter()
             .any(|c| c.eq_ignore_ascii_case(cat))
-        {
-            return false;
-        }
+    {
+        return false;
     }
-    if let Some(pkg) = &filters.package {
-        if common.package.as_deref() != Some(pkg.as_str()) {
-            return false;
-        }
+    if let Some(pkg) = &filters.package
+        && common.package.as_deref() != Some(pkg.as_str())
+    {
+        return false;
     }
-    if let Some(tag) = &filters.tag {
-        if !common.tags.iter().any(|t| t.eq_ignore_ascii_case(tag)) {
-            return false;
-        }
+    if let Some(tag) = &filters.tag
+        && !common.tags.iter().any(|t| t.eq_ignore_ascii_case(tag))
+    {
+        return false;
     }
-    if let Some(v) = filters.verification {
-        if common.verification != v {
-            return false;
-        }
+    if let Some(v) = filters.verification
+        && common.verification != v
+    {
+        return false;
     }
     true
 }
@@ -177,23 +176,23 @@ pub fn search_entities<'a>(
         }
 
         // Symbol (mini-notation)
-        if let Some(sym) = entity_symbol(entity) {
-            if lower(sym) == q {
-                let cand = (MatchType::Symbol, 950);
+        if let Some(sym) = entity_symbol(entity)
+            && lower(sym) == q
+        {
+            let cand = (MatchType::Symbol, 950);
+            if best
+                .as_ref()
+                .map(|b| cand.0.priority() <= b.0.priority())
+                .unwrap_or(true)
+                && best.as_ref().map(|b| cand.1 > b.1).unwrap_or(true)
+            {
+                // prefer symbol exact over exact name? keep exact id priority
                 if best
                     .as_ref()
-                    .map(|b| cand.0.priority() <= b.0.priority())
+                    .map(|b| b.0.priority() > cand.0.priority())
                     .unwrap_or(true)
-                    && best.as_ref().map(|b| cand.1 > b.1).unwrap_or(true)
                 {
-                    // prefer symbol exact over exact name? keep exact id priority
-                    if best
-                        .as_ref()
-                        .map(|b| b.0.priority() > cand.0.priority())
-                        .unwrap_or(true)
-                    {
-                        best = Some(cand);
-                    }
+                    best = Some(cand);
                 }
             }
         }
@@ -217,7 +216,7 @@ pub fn search_entities<'a>(
         let threshold = if q.chars().count() <= 4 {
             1
         } else {
-            (q.chars().count() / 3).max(1).min(3)
+            (q.chars().count() / 3).clamp(1, 3)
         };
         if dist > 0 && dist <= threshold {
             let score = 700 - (dist as i32 * 50);

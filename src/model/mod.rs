@@ -16,7 +16,7 @@ pub use domain::{
     FunctionEntity, InvocationKind, MaintenanceStatus, MethodEntity, MiniNotationEntity,
     MusicTheoryEntity, PackageEntity, Parameter, ParserMapping, RecipeEntity,
 };
-pub use entity::Entity;
+pub use entity::{Entity, GenericEntity};
 pub use id::{EntityId, EntityIdError};
 pub use source::{RetrievalInfo, SourceId, SourceIdError, SourceRecord, SourceRef, SourceType};
 pub use version::{

@@ -34,8 +34,10 @@ fn fuzzy_search() {
 #[test]
 fn filters_by_package() {
     let atlas = Atlas::open(Path::new(env!("CARGO_MANIFEST_DIR"))).expect("open");
-    let mut f = SearchFilters::default();
-    f.package = Some("core".to_string());
+    let f = SearchFilters {
+        package: Some("core".to_string()),
+        ..Default::default()
+    };
     let res = atlas.search("a", &f, 50);
     for r in &res {
         assert_eq!(r.package.as_deref(), Some("core"));

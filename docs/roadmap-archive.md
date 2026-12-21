@@ -309,3 +309,85 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 
 ---
 
+## Phase 12 — Ingestion pipeline
+
+**Deliverable:** candidate ingestion and review workflow. Closed 2026-12-21.
+
+- [x] Candidate directory convention under `candidates/`.
+- [x] Candidate loader, normalization and duplicate detection in `src/ingestion`.
+- [x] Explicit source retrieval helper; external content is never executed.
+- [x] CLI inspection via `atlas candidates list`; full review workflow deferred.
+- [x] Ingestion contract documented in `docs/ingestion.md`.
+
+### Phase 12 acceptance criteria
+
+- [x] Candidates are validated before promotion.
+- [x] Provenance is preserved and conflicts are detectable.
+- [x] Canonical data is not overwritten by ingestion.
+
+---
+
+## Phase 13 — Versioned datasets
+
+**Deliverable:** dataset version metadata and snapshot comparison. Closed 2026-12-21, except the explicitly deferred query support.
+
+- [x] `dataset_version` recorded in `data/manifest.json`.
+- [x] Snapshot comparison via `maintenance::compare_datasets`.
+- [ ] Version-aware query support remains deferred; version strings are opaque metadata.
+
+### Phase 13 acceptance criteria
+
+- [x] Snapshots can be compared reproducibly.
+- [x] No version introduction or removal is inferred from ingestion.
+
+---
+
+## Phase 14 — Domain expansion
+
+**Deliverable:** initial coverage of additional domains. Closed 2026-12-21.
+
+- [x] Synthesis, effects and sample records.
+- [x] Tonal and xenharmonic records.
+- [x] Protocol and output-backend records.
+
+### Phase 14 acceptance criteria
+
+- [x] New domains conform to schemas and carry provenance.
+- [x] Dataset validation passes after each addition.
+
+---
+
+## Phase 15 — Performance and polish
+
+**Deliverable:** measured baselines and CLI completion support. Closed 2026-12-21.
+
+- [x] Loading and search benchmarks on the 91-entity dataset.
+- [x] Performance budgets recorded in `docs/roadmap-archive.md` and tests.
+- [x] Shell completion generation via `atlas completions <shell>`.
+
+### Phase 15 acceptance criteria
+
+- [x] Baselines measured before budgets were set.
+- [x] Deterministic search retained; no embeddings introduced.
+
+---
+
+## Phase 16 — Consumer readiness
+
+**Deliverable:** stable, attributable artifacts for external consumers. Closed 2026-12-21.
+
+- [x] AGPL-3.0-only `LICENSE`, Cargo license metadata and README (`91075fa`).
+- [x] 14 verified source records with URLs, versions, licenses and attribution (`0967b9f`).
+- [x] Package `upstream_version` preserved through model, schema and exports.
+- [x] Deterministic export metadata and source-catalog sidecars; `make generate` (`37397e8`).
+- [x] In-memory Atlas constructors `from_json` and `from_entities`.
+- [x] All Clippy lints cleared; full `make verify` gate passes.
+
+### Phase 16 acceptance criteria
+
+- [x] Exports are reproducible and version-stamped.
+- [x] Consumers can query without a runtime data root.
+- [x] Formatting, lint, type-check and all tests pass locally.
+
+---
+

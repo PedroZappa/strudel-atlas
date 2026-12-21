@@ -1,5 +1,6 @@
 use strudel_atlas::model::{
-    EntityCommon, FunctionEntity, MiniNotationEntity, PackageEntity, RecipeEntity, SourceRecord,
+    Entity, EntityCommon, FunctionEntity, MiniNotationEntity, PackageEntity, RecipeEntity,
+    SourceRecord,
 };
 
 #[test]
@@ -64,5 +65,35 @@ fn invalid_domain_fixtures_fail() {
     assert!(
         serde_json::from_str::<SourceRecord>(include_str!("fixtures/invalid/source-invalid.json"))
             .is_err()
+    );
+}
+
+#[test]
+fn declared_unmapped_types_use_generic_fallback() {
+    let value: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/valid/recipe.json")).unwrap();
+    let entity: Entity = serde_json::from_value(value.clone()).unwrap();
+
+    match &entity {
+        Entity::Generic(generic) => {
+            assert_eq!(entity.id(), value["id"].as_str().unwrap());
+            assert_eq!(generic.raw()["code"], value["code"]);
+            assert_eq!(
+                generic.common().entity_type,
+                strudel_atlas::model::EntityType::Recipe
+            );
+        }
+        _ => panic!("recipe has no dedicated Entity variant"),
+    }
+    assert_eq!(serde_json::to_value(&entity).unwrap(), value);
+}
+
+#[test]
+fn unknown_entity_types_are_still_rejected() {
+    assert!(
+        serde_json::from_str::<Entity>(include_str!(
+            "fixtures/invalid/common-invalid-entity-type.json"
+        ))
+        .is_err()
     );
 }

@@ -51,7 +51,9 @@ Phase 1 implements separate typed records for major domains:
 - `ExampleEntity`.
 - `BasicEntity` for simple remaining kinds that do not need domain-specific fields.
 
-These records flatten `EntityCommon` into top-level canonical JSON fields. A union `Entity` type is deferred until the dataset loader or public API requires one. Domain fields use optional values where upstream information may be unknown; validation of domain/entity-type consistency is planned for later Phase 1 items.
+These records flatten `EntityCommon` into top-level canonical JSON fields. The `Entity` union selects a variant from `entity_type` and is used by the dataset loader and public API. Domain fields use optional values where upstream information may be unknown; validation of domain/entity-type consistency is planned for later Phase 1 items.
+
+Declared `entity_type` values without a dedicated variant (for example `recipe`, `syntax_construct` or `workflow`) load as `Entity::Generic(GenericEntity)`. Shared metadata is parsed and validated; the full original record, including unknown domain fields, is preserved verbatim and re-emitted on serialization. Undeclared type strings are still rejected. The generic fallback keeps a dataset loadable as its model grows, but it does not enforce domain-specific schemas — use the versioned JSON Schema files for that.
 
 ### Implemented source references
 

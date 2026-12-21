@@ -41,10 +41,7 @@ pub fn fetch_url(url: &str, dest: &std::path::Path) -> Result<(), std::io::Error
     if status.success() {
         Ok(())
     } else {
-        Err(std::io::Error::new(
-            std::io::ErrorKind::Other,
-            format!("curl failed for {url}"),
-        ))
+        Err(std::io::Error::other(format!("curl failed for {url}")))
     }
 }
 

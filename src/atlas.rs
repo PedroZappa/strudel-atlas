@@ -67,17 +67,16 @@ impl Atlas {
             let entity: Entity = serde_json::from_str(&text)?;
             let id = entity.id().to_string();
             // Domain is the first path component under data_root.
-            if let Ok(relative) = file.strip_prefix(&data_root) {
-                if let Some(domain) = relative
+            if let Ok(relative) = file.strip_prefix(&data_root)
+                && let Some(domain) = relative
                     .components()
                     .next()
                     .and_then(|c| c.as_os_str().to_str())
-                {
-                    domain_index
-                        .entry(domain.to_string())
-                        .or_default()
-                        .push(id.clone());
-                }
+            {
+                domain_index
+                    .entry(domain.to_string())
+                    .or_default()
+                    .push(id.clone());
             }
             entities.push(entity);
         }

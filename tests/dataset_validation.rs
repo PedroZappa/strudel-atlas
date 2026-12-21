@@ -4,78 +4,10 @@ use std::path::{Path, PathBuf};
 
 use serde_json::Value;
 
-use strudel_atlas::model::{
-    AudioEntity, BasicEntity, EntityCommon, ExampleEntity, FunctionEntity, MethodEntity,
-    MiniNotationEntity, MusicTheoryEntity, PackageEntity, SourceRecord,
-};
-
-#[derive(Debug)]
-enum Entity {
-    Function(FunctionEntity),
-    Method(MethodEntity),
-    MiniNotation(MiniNotationEntity),
-    Package(PackageEntity),
-    Audio(AudioEntity),
-    MusicTheory(MusicTheoryEntity),
-    Concept(BasicEntity),
-    Example(ExampleEntity),
-}
-
-impl Entity {
-    fn common(&self) -> &EntityCommon {
-        match self {
-            Self::Function(e) => &e.common,
-            Self::Method(e) => &e.common,
-            Self::MiniNotation(e) => &e.common,
-            Self::Package(e) => &e.common,
-            Self::Audio(e) => &e.common,
-            Self::MusicTheory(e) => &e.common,
-            Self::Concept(e) => &e.common,
-            Self::Example(e) => &e.common,
-        }
-    }
-}
+use strudel_atlas::model::{Entity, SourceRecord};
 
 fn deserialize_entity(value: &Value) -> Result<Entity, String> {
-    let entity_type = value
-        .get("entity_type")
-        .and_then(Value::as_str)
-        .ok_or_else(|| "missing entity_type".to_string())?;
-
-    match entity_type {
-        "function" => serde_json::from_value(value.clone())
-            .map(Entity::Function)
-            .map_err(|e| e.to_string()),
-        "method" => serde_json::from_value(value.clone())
-            .map(Entity::Method)
-            .map_err(|e| e.to_string()),
-        "mini_notation_operator" | "mini_notation_construct" => {
-            serde_json::from_value(value.clone())
-                .map(Entity::MiniNotation)
-                .map_err(|e| e.to_string())
-        }
-        "package" | "module" | "protocol" | "output_backend" => {
-            serde_json::from_value(value.clone())
-                .map(Entity::Package)
-                .map_err(|e| e.to_string())
-        }
-        "synthesizer" | "oscillator" | "instrument" | "sample" | "sample_bank" | "effect"
-        | "filter" | "envelope" | "modulator" => serde_json::from_value(value.clone())
-            .map(Entity::Audio)
-            .map_err(|e| e.to_string()),
-        "note" | "scale" | "chord" | "interval" | "voicing" | "tuning_system" => {
-            serde_json::from_value(value.clone())
-                .map(Entity::MusicTheory)
-                .map_err(|e| e.to_string())
-        }
-        "concept" => serde_json::from_value(value.clone())
-            .map(Entity::Concept)
-            .map_err(|e| e.to_string()),
-        "example" => serde_json::from_value(value.clone())
-            .map(Entity::Example)
-            .map_err(|e| e.to_string()),
-        other => Err(format!("unsupported entity_type: {other}")),
-    }
+    serde_json::from_value(value.clone()).map_err(|e| e.to_string())
 }
 
 fn collect_json_files(root: &Path) -> Vec<PathBuf> {
@@ -208,10 +140,10 @@ fn dataset_validates() {
         })
         .collect();
     for (file, entity) in &entities {
-        if let Some(pkg) = &entity.common().package {
-            if !package_keys.contains(pkg) {
-                errors.push(format!("{}: unknown package owner {}", file.display(), pkg));
-            }
+        if let Some(pkg) = &entity.common().package
+            && !package_keys.contains(pkg)
+        {
+            errors.push(format!("{}: unknown package owner {}", file.display(), pkg));
         }
     }
 
