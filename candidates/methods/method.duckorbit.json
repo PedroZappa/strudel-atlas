@@ -1,0 +1,55 @@
+{
+  "id": "method.duckorbit",
+  "entity_type": "method",
+  "name": "duckorbit",
+  "description": "Strudel pattern method `duckorbit` from the core package with documented parameters.",
+  "aliases": [
+    "duck"
+  ],
+  "categories": [
+    "amplitude",
+    "orbit",
+    "superdough"
+  ],
+  "tags": [
+    "amplitude",
+    "orbit",
+    "superdough"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "duckorbit(orbit)",
+  "parameters": [
+    {
+      "name": "orbit",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

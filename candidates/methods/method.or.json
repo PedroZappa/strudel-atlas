@@ -1,0 +1,59 @@
+{
+  "id": "method.or",
+  "entity_type": "method",
+  "name": "or",
+  "description": "Strudel pattern method `or` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "math"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "or(a, b)",
+  "parameters": [
+    {
+      "name": "a",
+      "parameter_type": "any",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "b",
+      "parameter_type": "any",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

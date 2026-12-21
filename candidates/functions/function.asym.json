@@ -1,0 +1,61 @@
+{
+  "id": "function.asym",
+  "entity_type": "function",
+  "name": "asym",
+  "description": "Strudel function `asym` from the core package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "distortion",
+    "superdough"
+  ],
+  "tags": [
+    "distortion",
+    "superdough"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "asym(distortion, volume)",
+  "parameters": [
+    {
+      "name": "distortion",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "volume",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

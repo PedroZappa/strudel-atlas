@@ -1,0 +1,67 @@
+{
+  "id": "function.unionwithobj",
+  "entity_type": "function",
+  "name": "unionWithObj",
+  "description": "Strudel function `unionWithObj` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "api"
+  ],
+  "tags": [],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "unionWithObj(a, b, func)",
+  "parameters": [
+    {
+      "name": "a",
+      "parameter_type": "object",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "b",
+      "parameter_type": "object",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "func",
+      "parameter_type": "function",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "object",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "function.randl",
+  "entity_type": "function",
+  "name": "randL",
+  "description": "Strudel function `randL` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "generators"
+  ],
+  "tags": [
+    "generators"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "randL(n)",
+  "parameters": [
+    {
+      "name": "n",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

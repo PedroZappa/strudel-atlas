@@ -1,0 +1,55 @@
+{
+  "id": "method.wtrelease",
+  "entity_type": "method",
+  "name": "wtrelease",
+  "description": "Strudel pattern method `wtrelease` from the core package with documented parameters.",
+  "aliases": [
+    "wtrel"
+  ],
+  "categories": [
+    "wavetable",
+    "envelope",
+    "superdough"
+  ],
+  "tags": [
+    "wavetable",
+    "envelope",
+    "superdough"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "wtrelease(time)",
+  "parameters": [
+    {
+      "name": "time",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

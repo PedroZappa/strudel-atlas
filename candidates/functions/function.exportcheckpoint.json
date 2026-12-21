@@ -1,0 +1,36 @@
+{
+  "id": "function.exportcheckpoint",
+  "entity_type": "function",
+  "name": "ExportCheckpoint",
+  "description": "Strudel function `ExportCheckpoint` from the webaudio package.",
+  "aliases": [],
+  "categories": [
+    "api"
+  ],
+  "tags": [],
+  "package": "webaudio",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "ExportCheckpoint()",
+  "parameters": [],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

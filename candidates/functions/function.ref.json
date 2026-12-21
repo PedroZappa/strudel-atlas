@@ -1,0 +1,49 @@
+{
+  "id": "function.ref",
+  "entity_type": "function",
+  "name": "ref",
+  "description": "Strudel function `ref` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "internals"
+  ],
+  "tags": [
+    "internals"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "ref(accessor)",
+  "parameters": [
+    {
+      "name": "accessor",
+      "parameter_type": "function",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

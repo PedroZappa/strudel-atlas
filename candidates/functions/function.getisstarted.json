@@ -1,0 +1,36 @@
+{
+  "id": "function.getisstarted",
+  "entity_type": "function",
+  "name": "getIsStarted",
+  "description": "Strudel function `getIsStarted` from the core package.",
+  "aliases": [],
+  "categories": [
+    "api"
+  ],
+  "tags": [],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "getIsStarted()",
+  "parameters": [],
+  "returns": "boolean",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,47 @@
+{
+  "id": "function.parsenumeral",
+  "entity_type": "function",
+  "name": "parseNumeral",
+  "description": "Strudel function `parseNumeral` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "api"
+  ],
+  "tags": [],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "parseNumeral(numOrString)",
+  "parameters": [
+    {
+      "name": "numOrString",
+      "parameter_type": "number | string",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "number",
+  "constraints": [],
+  "examples": []
+}

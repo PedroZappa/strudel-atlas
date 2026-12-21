@@ -1,0 +1,36 @@
+{
+  "id": "function.getpattern",
+  "entity_type": "function",
+  "name": "getPattern",
+  "description": "Strudel function `getPattern` from the core package.",
+  "aliases": [],
+  "categories": [
+    "api"
+  ],
+  "tags": [],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "getPattern()",
+  "parameters": [],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,59 @@
+{
+  "id": "function.chooseinwith",
+  "entity_type": "function",
+  "name": "chooseInWith",
+  "description": "Strudel function `chooseInWith` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "temporal"
+  ],
+  "tags": [
+    "temporal"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "chooseInWith(pat, xs)",
+  "parameters": [
+    {
+      "name": "pat",
+      "parameter_type": "Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "xs",
+      "parameter_type": "*",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,94 @@
+{
+  "id": "method.chunk",
+  "entity_type": "method",
+  "name": "chunk",
+  "description": "Strudel pattern method `chunk` from the pattern package with documented parameters.",
+  "aliases": [
+    "slowChunk",
+    "slowchunk"
+  ],
+  "categories": [
+    "temporal",
+    "functional"
+  ],
+  "tags": [
+    "temporal",
+    "functional"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "chunk(n, func, pat, back, fast)",
+  "parameters": [
+    {
+      "name": "n",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "func",
+      "parameter_type": "function",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "pat",
+      "parameter_type": "Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "back",
+      "parameter_type": "boolean",
+      "description": null,
+      "required": false,
+      "default": false,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "fast",
+      "parameter_type": "boolean",
+      "description": null,
+      "required": false,
+      "default": false,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

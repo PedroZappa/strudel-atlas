@@ -1,5 +1,11 @@
 //! Ingestion helpers for candidate data.
 
+mod live_docs;
+
+pub use live_docs::{
+    IngestReport, IngestResult, IngestionError, ingest_live_docs, write_candidates,
+};
+
 use std::fs;
 use std::path::Path;
 use std::process::Command;

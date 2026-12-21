@@ -1,0 +1,117 @@
+{
+  "id": "function.createclock",
+  "entity_type": "function",
+  "name": "createClock",
+  "description": "Strudel function `createClock` from the core package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "api"
+  ],
+  "tags": [],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "createClock(getTime, callback, duration, interval, overlap, setInterval, clearInterval, round)",
+  "parameters": [
+    {
+      "name": "getTime",
+      "parameter_type": "function",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "callback",
+      "parameter_type": "function",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "duration",
+      "parameter_type": "number",
+      "description": null,
+      "required": false,
+      "default": 0.05,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "interval",
+      "parameter_type": "number",
+      "description": null,
+      "required": false,
+      "default": 0.1,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "overlap",
+      "parameter_type": "number",
+      "description": null,
+      "required": false,
+      "default": 0.1,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "setInterval",
+      "parameter_type": "function",
+      "description": null,
+      "required": false,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "clearInterval",
+      "parameter_type": "function",
+      "description": null,
+      "required": false,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "round",
+      "parameter_type": "boolean",
+      "description": null,
+      "required": true,
+      "default": true,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "object",
+  "constraints": [],
+  "examples": []
+}

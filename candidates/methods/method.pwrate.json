@@ -1,0 +1,53 @@
+{
+  "id": "method.pwrate",
+  "entity_type": "method",
+  "name": "pwrate",
+  "description": "Strudel pattern method `pwrate` from the core package with documented parameters.",
+  "aliases": [
+    "pwr"
+  ],
+  "categories": [
+    "superdough",
+    "lfo"
+  ],
+  "tags": [
+    "superdough",
+    "lfo"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "pwrate(rate)",
+  "parameters": [
+    {
+      "name": "rate",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

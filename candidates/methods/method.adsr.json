@@ -1,0 +1,81 @@
+{
+  "id": "method.adsr",
+  "entity_type": "method",
+  "name": "adsr",
+  "description": "Strudel pattern method `adsr` from the core package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "envelope",
+    "amplitude"
+  ],
+  "tags": [
+    "envelope",
+    "amplitude"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "adsr(time, time, gain, time)",
+  "parameters": [
+    {
+      "name": "time",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "time",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "gain",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "time",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

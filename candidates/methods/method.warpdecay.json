@@ -1,0 +1,55 @@
+{
+  "id": "method.warpdecay",
+  "entity_type": "method",
+  "name": "warpdecay",
+  "description": "Strudel pattern method `warpdecay` from the core package with documented parameters.",
+  "aliases": [
+    "warpdec"
+  ],
+  "categories": [
+    "wavetable",
+    "envelope",
+    "superdough"
+  ],
+  "tags": [
+    "wavetable",
+    "envelope",
+    "superdough"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "warpdecay(time)",
+  "parameters": [
+    {
+      "name": "time",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

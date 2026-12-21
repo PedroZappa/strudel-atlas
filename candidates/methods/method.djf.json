@@ -1,0 +1,51 @@
+{
+  "id": "method.djf",
+  "entity_type": "method",
+  "name": "djf",
+  "description": "Strudel pattern method `djf` from the core package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "filter",
+    "superdough"
+  ],
+  "tags": [
+    "filter",
+    "superdough"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "djf(cutoff)",
+  "parameters": [
+    {
+      "name": "cutoff",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

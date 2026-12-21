@@ -37,6 +37,7 @@ cargo run -- validate
 cargo run -- export --format json
 cargo run -- export --format meta       # version and counts for the generated artifacts
 cargo run -- export --format sources    # source catalog with licenses and attribution
+cargo run -- ingest /path/to/live-docs.json --out candidates
 ```
 
 The binary is named `atlas`. Two global options can be set before the subcommand:
@@ -48,7 +49,7 @@ cargo run -- --format json search fast --limit 5
 
 `search` also accepts `--type`, `--category`, `--package`, `--tag` and `--limit`. Shell completion scripts are generated with `atlas completions <shell>` (see `atlas completions --help` for supported shells).
 
-CLI command families: `search`, `info`, `mini`, `package`, `related`, `examples`, `validate`, `export`, `dataset info|stats`, `candidates list`, and `completions`. See [docs/cli.md](docs/cli.md) for the intended command surface.
+CLI command families: `search`, `info`, `mini`, `package`, `related`, `examples`, `validate`, `export`, `dataset info|stats`, `candidates list`, `ingest`, and `completions`. See [docs/cli.md](docs/cli.md) for the intended command surface.
 
 ## Using the library
 
@@ -85,7 +86,7 @@ For consumers that embed the generated dataset instead of shipping a data direct
 | `sources/sources.json` | Source catalog referenced by entity `sources` fields. |
 | `schemas/` | Versioned JSON Schemas for common metadata and entity types. |
 | `src/` | Library modules (`model`, `atlas`, `search`, `export`, `ingestion`, `maintenance`) and the `atlas` binary. |
-| `candidates/` | Unreviewed ingestion candidates; not part of the published dataset. `atlas candidates list` lists them. |
+| `candidates/` | Unreviewed ingestion candidates; not part of the published dataset. `atlas ingest` writes them and `atlas candidates list` lists them. |
 | `generated/` | Reproducible, generated exports: `dataset.json`, `dataset.compact.json`, `reference.md`, `dataset.meta.json` (version and counts) and `sources.json` (licenses and attribution). Do not edit by hand. |
 | `tests/` | Unit-style fixture tests plus integration tests for loading, validation, search, CLI, exports, maintenance and performance. |
 | `docs/` | Topic documentation, the [implementation roadmap](docs/roadmap.md), and [architecture decision records](docs/decisions/README.md). |
@@ -107,7 +108,7 @@ make verify      # fmt-check, lint, check, test
 make doc         # build Rust API docs
 ```
 
-Ingestion treats upstream content as untrusted: candidates are normalized and validated before promotion, provenance is preserved, and examples are never executed. Verification values are recorded honestly (for example, `documentation_derived` is not presented as independently verified). See [docs/ingestion.md](docs/ingestion.md), [docs/provenance.md](docs/provenance.md) and [docs/validation.md](docs/validation.md).
+Ingestion treats upstream content as untrusted: candidates are normalized and validated before promotion, provenance is preserved, and examples are never executed. Verification values are recorded honestly (for example, `documentation_derived` is not presented as independently verified). An opt-in `atlas-review` wizard supports human review of candidates and emits a verdict log plus a promotion proposal; it never modifies canonical data. See [docs/ingestion.md](docs/ingestion.md), [docs/candidate-review_MANUAL.md](docs/candidate-review_MANUAL.md), [docs/provenance.md](docs/provenance.md) and [docs/validation.md](docs/validation.md).
 
 ## Known limitations
 

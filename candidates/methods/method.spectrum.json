@@ -1,0 +1,89 @@
+{
+  "id": "method.spectrum",
+  "entity_type": "method",
+  "name": "spectrum",
+  "description": "Strudel pattern method `spectrum` from the webaudio package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "visualization"
+  ],
+  "tags": [
+    "visualization"
+  ],
+  "package": "webaudio",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "spectrum(config, thickness, speed, min, max)",
+  "parameters": [
+    {
+      "name": "config",
+      "parameter_type": "object",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "thickness",
+      "parameter_type": "number",
+      "description": null,
+      "required": false,
+      "default": 3,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "speed",
+      "parameter_type": "number",
+      "description": null,
+      "required": false,
+      "default": 1,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "min",
+      "parameter_type": "number",
+      "description": null,
+      "required": false,
+      "default": -80,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "max",
+      "parameter_type": "number",
+      "description": null,
+      "required": false,
+      "default": 0,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

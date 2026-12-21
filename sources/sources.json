@@ -144,6 +144,22 @@
     "schema_version": "1"
   },
   {
+    "source_id": "official.live-docs",
+    "name": "Strudel REPL live documentation extract (1.2.5)",
+    "url": "https://strudel.cc/_astro/index.NVpmcEpu.js",
+    "source_type": "official_reference",
+    "publisher_or_project": "strudel",
+    "upstream_package": "@strudel/reference",
+    "upstream_version": "1.2.5",
+    "retrieval": {
+      "retrieved_at": "2026-12-13",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; extracted from the public REPL documentation bundle. The content-hashed bundle URL may have rotated; see strdl-nvim PROVENANCE.md",
+    "schema_version": "1"
+  },
+  {
     "source_id": "upstream.repository",
     "name": "Strudel upstream monorepo",
     "url": "https://codeberg.org/uzu/strudel",

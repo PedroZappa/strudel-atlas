@@ -1,0 +1,70 @@
+[
+  {
+    "name": "testglobal",
+    "longname": "testglobal",
+    "kind": "function",
+    "scope": "global",
+    "description": "<p>UPSTREAM_PROSE_SENTINEL must never be copied.</p>",
+    "synonyms": ["tg", "testalias"],
+    "tags": ["pattern", "core"],
+    "params": [
+      {
+        "name": "value",
+        "type": { "names": ["number", "Pattern"] },
+        "optional": false,
+        "description": "<p>UPSTREAM_PARAM_SENTINEL</p>"
+      },
+      {
+        "name": "min",
+        "type": { "names": ["number"] },
+        "optional": true,
+        "defaultvalue": 0
+      }
+    ],
+    "returns": [{ "type": { "names": ["Pattern"] } }],
+    "examples": ["UPSTREAM_EXAMPLE_SENTINEL()"],
+    "meta": { "filename": "controls.mjs", "path": "/workspace/uzu/strudel/packages/core" }
+  },
+  {
+    "name": "testMethod",
+    "longname": "Pattern#testMethod",
+    "kind": "member",
+    "scope": "instance",
+    "memberof": "Pattern",
+    "description": "<p>UPSTREAM_METHOD_SENTINEL.</p>",
+    "tags": ["pattern"],
+    "params": [{ "name": "n", "type": { "names": ["number"] }, "optional": false }],
+    "returns": [{ "type": { "names": ["Pattern"] } }],
+    "examples": ["UPSTREAM_METHOD_EXAMPLE_SENTINEL()"],
+    "meta": { "filename": "pattern.mjs", "path": "/workspace/uzu/strudel/packages/core" }
+  },
+  {
+    "name": "widgetOnly",
+    "kind": "member",
+    "scope": "global",
+    "description": "<p>Editor widget.</p>",
+    "meta": { "filename": "pianoroll.mjs", "path": "/workspace/uzu/strudel/packages/codemirror" }
+  },
+  {
+    "name": "sdOnly",
+    "kind": "function",
+    "scope": "global",
+    "tags": ["superdirtOnly"],
+    "description": "<p>Superdirt control.</p>",
+    "meta": { "filename": "controls.mjs", "path": "/workspace/uzu/strudel/packages/core" }
+  },
+  {
+    "name": "print",
+    "kind": "function",
+    "scope": "global",
+    "description": "<p>Debug helper.</p>",
+    "meta": { "filename": "pattern.mjs", "path": "/workspace/uzu/strudel/packages/core" }
+  },
+  {
+    "name": "jux",
+    "kind": "function",
+    "scope": "global",
+    "description": "<p>Existing function.</p>",
+    "meta": { "filename": "pattern.mjs", "path": "/workspace/uzu/strudel/packages/core" }
+  }
+]

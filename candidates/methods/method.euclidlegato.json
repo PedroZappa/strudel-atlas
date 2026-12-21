@@ -1,0 +1,79 @@
+{
+  "id": "method.euclidlegato",
+  "entity_type": "method",
+  "name": "euclidLegato",
+  "description": "Strudel pattern method `euclidLegato` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "temporal"
+  ],
+  "tags": [
+    "temporal"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "euclidLegato(pulses, steps, rotation, pat)",
+  "parameters": [
+    {
+      "name": "pulses",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "steps",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "rotation",
+      "parameter_type": "any",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "pat",
+      "parameter_type": "any",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

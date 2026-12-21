@@ -14,20 +14,20 @@ Short index of active and blocked work. The authoritative specification is [`../
 
 Phases 0–10 and 12–16 are complete; see the [archive](roadmap-archive.md). Phase 11 (external integrations) was intentionally deferred: integrations are owned by consumer projects, not Atlas core.
 
-The dataset has 91 entities across 11 domains from 14 recorded sources, all marked `documentation_derived`. The crate can be consumed offline through the library, the `atlas` CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. With the current changes, `make verify` passes (formatting, Clippy, type-check and 69 tests).
+The canonical dataset has 91 entities across 11 domains from 15 recorded sources, all marked `documentation_derived`. `atlas ingest` has produced 514 unreviewed candidates from the pinned 616-entry JSDoc extract without modifying `data/`. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy, type-check and 79 tests).
 
 ## Active work
 
-### A-02 — Bulk ingestion from pinned sources
+### A-03 — Candidate review and promotion
 
 - [ ] Status: Proposed (P1).
-- Outcome: reviewed candidate pipeline from pinned `@strudel/reference@1.2.2` and the 616-entry JSDoc extract, with honest verification status.
-- Blocked on: owner decision on redistributing upstream prose and examples.
+- Outcome: a reviewed selection of the 514 generated candidates promoted into `data/` after schema and relationship validation.
+- Blocked on: review of generated descriptions and scope; canonical data must not be promoted automatically.
+- Tooling: opt-in `atlas-review` wizard with tiered cases, JSONL verdicts and a proposal-only handoff ([manual](candidate-review_MANUAL.md)).
 
 ## Blocked / awaiting owner
 
 - [ ] Release choice for external consumers: publish Atlas or vendor it (MCP D-03).
-- [ ] Legal review for redistribution of bulk upstream text.
 
 ## Deferred work
 
@@ -47,3 +47,4 @@ The dataset has 91 entities across 11 domains from 14 recorded sources, all mark
 | 12–15 | 2026-12-21 | [roadmap-archive.md](roadmap-archive.md) |
 | 16 — consumer readiness | 2026-12-21 | [roadmap-archive.md](roadmap-archive.md) |
 | A-01 — forward-compatible loading | 2026-12-21 | model fixtures and mixed-dataset loading tests; [data-model.md](data-model.md) |
+| A-02 — pinned-source ingestion | 2026-12-21 | `tests/ingestion.rs`, 514 generated candidates; [ingestion.md](ingestion.md) |

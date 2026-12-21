@@ -1,0 +1,38 @@
+{
+  "id": "function.chyx",
+  "entity_type": "function",
+  "name": "Chyx",
+  "description": "Strudel function `Chyx` from the superdough package.",
+  "aliases": [],
+  "categories": [
+    "internals"
+  ],
+  "tags": [
+    "internals"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "Chyx()",
+  "parameters": [],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

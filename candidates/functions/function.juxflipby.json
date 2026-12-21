@@ -1,0 +1,40 @@
+{
+  "id": "function.juxflipby",
+  "entity_type": "function",
+  "name": "juxFlipBy",
+  "description": "Strudel function `juxFlipBy` from the core package.",
+  "aliases": [
+    "juxflipby",
+    "fluxBy",
+    "fluxby"
+  ],
+  "categories": [
+    "api"
+  ],
+  "tags": [],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "juxFlipBy()",
+  "parameters": [],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

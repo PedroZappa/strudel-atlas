@@ -1,0 +1,111 @@
+{
+  "id": "method.scope",
+  "entity_type": "method",
+  "name": "scope",
+  "description": "Strudel pattern method `scope` from the webaudio package with documented parameters.",
+  "aliases": [
+    "tscope"
+  ],
+  "categories": [
+    "visualization"
+  ],
+  "tags": [
+    "visualization"
+  ],
+  "package": "webaudio",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "scope(config, align, color, thickness, scale, pos, trigger)",
+  "parameters": [
+    {
+      "name": "config",
+      "parameter_type": "object",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "align",
+      "parameter_type": "boolean",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "color",
+      "parameter_type": "string",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "thickness",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "scale",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "pos",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "trigger",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "function.replicate",
+  "entity_type": "function",
+  "name": "replicate",
+  "description": "Strudel function `replicate` from the pattern package.",
+  "aliases": [],
+  "categories": [
+    "stepwise"
+  ],
+  "tags": [
+    "stepwise"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "replicate()",
+  "parameters": [],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

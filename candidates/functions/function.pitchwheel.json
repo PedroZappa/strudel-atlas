@@ -1,0 +1,119 @@
+{
+  "id": "function.pitchwheel",
+  "entity_type": "function",
+  "name": "pitchwheel",
+  "description": "Strudel function `pitchwheel` from the draw package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "visualization"
+  ],
+  "tags": [
+    "visualization"
+  ],
+  "package": "draw",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "pitchwheel(options, options.hapcircles, options.circle, options.edo, options.root, options.thickness, options.hapRadius, options.mode)",
+  "parameters": [
+    {
+      "name": "options",
+      "parameter_type": "object",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.hapcircles",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.circle",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.edo",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.root",
+      "parameter_type": "string",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.thickness",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.hapRadius",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.mode",
+      "parameter_type": "string",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

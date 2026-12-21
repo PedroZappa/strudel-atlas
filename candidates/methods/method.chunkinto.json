@@ -1,0 +1,40 @@
+{
+  "id": "method.chunkinto",
+  "entity_type": "method",
+  "name": "chunkInto",
+  "description": "Strudel pattern method `chunkInto` from the pattern package.",
+  "aliases": [
+    "chunkinto"
+  ],
+  "categories": [
+    "temporal"
+  ],
+  "tags": [
+    "temporal"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "chunkInto()",
+  "parameters": [],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

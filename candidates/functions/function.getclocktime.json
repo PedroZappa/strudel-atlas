@@ -1,0 +1,38 @@
+{
+  "id": "function.getclocktime",
+  "entity_type": "function",
+  "name": "getClockTime",
+  "description": "Strudel function `getClockTime` from the core package.",
+  "aliases": [],
+  "categories": [
+    "internals"
+  ],
+  "tags": [
+    "internals"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "getClockTime()",
+  "parameters": [],
+  "returns": "number",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "method.repeatcycles",
+  "entity_type": "method",
+  "name": "repeatCycles",
+  "description": "Strudel pattern method `repeatCycles` from the pattern package.",
+  "aliases": [],
+  "categories": [
+    "temporal"
+  ],
+  "tags": [
+    "temporal"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "repeatCycles()",
+  "parameters": [],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

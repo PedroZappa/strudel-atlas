@@ -70,6 +70,14 @@ enum Commands {
         #[command(subcommand)]
         sub: CandidatesCmd,
     },
+    Ingest {
+        /// Pinned live-docs JSON file, relative to --root or absolute.
+        source: PathBuf,
+        #[arg(long, default_value = "official.live-docs")]
+        source_id: String,
+        #[arg(long, default_value = "candidates")]
+        out: PathBuf,
+    },
     Completions {
         shell: clap_complete::Shell,
     },
@@ -328,6 +336,55 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                 Ok(())
             }
         },
+        Commands::Ingest {
+            source,
+            source_id,
+            out,
+        } => {
+            let resolve = |path: &PathBuf| {
+                if path.is_absolute() {
+                    path.clone()
+                } else {
+                    cli.root.join(path)
+                }
+            };
+            let source_path = resolve(source);
+            let out_path = resolve(out);
+            let result = strudel_atlas::ingestion::ingest_live_docs(&source_path, source_id, atlas)
+                .map_err(|error| error.to_string())?;
+            let (written, skipped_files) =
+                strudel_atlas::ingestion::write_candidates(&result.candidates, &out_path)
+                    .map_err(|error| error.to_string())?;
+            let report = &result.report;
+            match cli.format {
+                OutputFormat::Json | OutputFormat::Compact => {
+                    let mut value =
+                        serde_json::to_value(report).map_err(|error| error.to_string())?;
+                    value["written"] = json!(written);
+                    value["skipped_files"] = json!(skipped_files);
+                    println!(
+                        "{}",
+                        if matches!(cli.format, OutputFormat::Compact) {
+                            serde_json::to_string(&value).unwrap()
+                        } else {
+                            serde_json::to_string_pretty(&value).unwrap()
+                        }
+                    );
+                }
+                OutputFormat::Human => {
+                    println!("input entries: {}", report.input_entries);
+                    println!("candidates: {}", report.candidates);
+                    println!("written: {written}");
+                    println!("skipped existing: {}", report.skipped_existing);
+                    println!("skipped unsupported: {}", report.skipped_unsupported);
+                    println!("skipped files: {skipped_files}");
+                    for rejection in &report.rejected {
+                        println!("rejected: {rejection}");
+                    }
+                }
+            }
+            Ok(())
+        }
         Commands::Completions { .. } => Ok(()),
     }
 }

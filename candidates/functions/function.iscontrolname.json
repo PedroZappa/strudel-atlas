@@ -1,0 +1,47 @@
+{
+  "id": "function.iscontrolname",
+  "entity_type": "function",
+  "name": "isControlName",
+  "description": "Strudel function `isControlName` from the core package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "api"
+  ],
+  "tags": [],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "isControlName(name)",
+  "parameters": [
+    {
+      "name": "name",
+      "parameter_type": "string",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "boolean",
+  "constraints": [],
+  "examples": []
+}

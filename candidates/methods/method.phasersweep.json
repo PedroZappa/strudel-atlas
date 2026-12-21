@@ -1,0 +1,53 @@
+{
+  "id": "method.phasersweep",
+  "entity_type": "method",
+  "name": "phasersweep",
+  "description": "Strudel pattern method `phasersweep` from the core package with documented parameters.",
+  "aliases": [
+    "phs"
+  ],
+  "categories": [
+    "superdough",
+    "lfo"
+  ],
+  "tags": [
+    "superdough",
+    "lfo"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "phasersweep(phasersweep)",
+  "parameters": [
+    {
+      "name": "phasersweep",
+      "parameter_type": "number | Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "function.stepalt",
+  "entity_type": "function",
+  "name": "stepalt",
+  "description": "Strudel function `stepalt` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "stepwise"
+  ],
+  "tags": [
+    "stepwise"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "stepalt(groups)",
+  "parameters": [
+    {
+      "name": "groups",
+      "parameter_type": "any",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

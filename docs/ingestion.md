@@ -90,3 +90,11 @@ Resolved decision: implement the ingestion core in Rust; use external scripts on
 - Review via `atlas candidates list`.
 - Promote reviewed candidates into `data/` manually.
 - Never overwrite canonical data automatically.
+
+### Implemented first pass
+
+`atlas ingest <live-docs.json> --source-id <id> [--out candidates]` reads a pinned JSDoc JSON array and writes new candidates under `<out>/<domain>/<id>.json`. Relative paths resolve under `--root`. The pinned input is `official.live-docs`: the 616-entry Strudel 1.2.5 extract fetched 2026-12-13 from the public REPL bundle, recorded in `sources/sources.json` with its AGPL-3.0-or-later license and attribution.
+
+Upstream prose and code examples are **not** copied. Descriptions are Atlas-authored from structured fields; aliases, parameter names/types, defaults and return types are factual JSDoc metadata. Generated records are `documentation_derived`, not automatically `source_verified`.
+
+Ingestion skips entities already present by canonical ID or alias, unsupported packages/tags/names, and candidate files that already exist. It never writes to `data/`. The first pass produced 514 candidates (357 methods, 157 functions): 21 skipped as existing, 81 unsupported, 0 rejected. Candidates remain unreviewed until promoted manually after validation.

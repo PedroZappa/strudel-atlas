@@ -1,0 +1,121 @@
+{
+  "id": "function.pianoroll",
+  "entity_type": "function",
+  "name": "pianoroll",
+  "description": "Strudel function `pianoroll` from the draw package with documented parameters.",
+  "aliases": [
+    "punchcard"
+  ],
+  "categories": [
+    "visualization"
+  ],
+  "tags": [
+    "visualization"
+  ],
+  "package": "draw",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "pianoroll(options, options.cycles, options.playhead, options.vertical, options.labels, options.flipTime, options.flipValues, options.overscan)",
+  "parameters": [
+    {
+      "name": "options",
+      "parameter_type": "object",
+      "description": null,
+      "required": false,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.cycles",
+      "parameter_type": "number",
+      "description": null,
+      "required": false,
+      "default": 4,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.playhead",
+      "parameter_type": "number",
+      "description": null,
+      "required": false,
+      "default": 0.5,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.vertical",
+      "parameter_type": "boolean",
+      "description": null,
+      "required": false,
+      "default": 0,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.labels",
+      "parameter_type": "boolean",
+      "description": null,
+      "required": false,
+      "default": 0,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.flipTime",
+      "parameter_type": "boolean",
+      "description": null,
+      "required": false,
+      "default": 0,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.flipValues",
+      "parameter_type": "boolean",
+      "description": null,
+      "required": false,
+      "default": 0,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "options.overscan",
+      "parameter_type": "number",
+      "description": null,
+      "required": false,
+      "default": 1,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

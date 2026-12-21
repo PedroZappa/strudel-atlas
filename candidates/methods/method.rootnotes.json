@@ -1,0 +1,49 @@
+{
+  "id": "method.rootnotes",
+  "entity_type": "method",
+  "name": "rootNotes",
+  "description": "Strudel pattern method `rootNotes` from the tonal package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "tonal"
+  ],
+  "tags": [
+    "tonal"
+  ],
+  "package": "tonal",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "rootNotes(octave)",
+  "parameters": [
+    {
+      "name": "octave",
+      "parameter_type": "octave",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "method.scrub",
+  "entity_type": "method",
+  "name": "scrub",
+  "description": "Strudel pattern method `scrub` from the core package.",
+  "aliases": [],
+  "categories": [
+    "samples"
+  ],
+  "tags": [
+    "samples"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "scrub()",
+  "parameters": [],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,77 @@
+{
+  "id": "function.schedulehapschunk",
+  "entity_type": "function",
+  "name": "scheduleHapsChunk",
+  "description": "Strudel function `scheduleHapsChunk` from the webaudio package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "api"
+  ],
+  "tags": [],
+  "package": "webaudio",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "scheduleHapsChunk(pattern, chunkStartTime, checkpointA, checkpointB)",
+  "parameters": [
+    {
+      "name": "pattern",
+      "parameter_type": "Pattern",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "chunkStartTime",
+      "parameter_type": "number",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "checkpointA",
+      "parameter_type": "ExportCheckpoint",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "checkpointB",
+      "parameter_type": "ExportCheckpoint",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "number",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,69 @@
+{
+  "id": "method.addvoicings",
+  "entity_type": "method",
+  "name": "addVoicings",
+  "description": "Strudel pattern method `addVoicings` from the tonal package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "tonal"
+  ],
+  "tags": [
+    "tonal"
+  ],
+  "package": "tonal",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "addVoicings(name, dictionary, range)",
+  "parameters": [
+    {
+      "name": "name",
+      "parameter_type": "string",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "dictionary",
+      "parameter_type": "object",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "range",
+      "parameter_type": "Array",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

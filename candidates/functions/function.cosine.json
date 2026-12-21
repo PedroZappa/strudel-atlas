@@ -1,0 +1,38 @@
+{
+  "id": "function.cosine",
+  "entity_type": "function",
+  "name": "cosine",
+  "description": "Strudel function `cosine` from the pattern package.",
+  "aliases": [],
+  "categories": [
+    "generators"
+  ],
+  "tags": [
+    "generators"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "cosine()",
+  "parameters": [],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

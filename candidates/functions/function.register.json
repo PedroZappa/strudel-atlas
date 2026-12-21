@@ -1,0 +1,89 @@
+{
+  "id": "function.register",
+  "entity_type": "function",
+  "name": "register",
+  "description": "Strudel function `register` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "functional"
+  ],
+  "tags": [
+    "functional"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "register(name, func, patternify, preserveSteps, join)",
+  "parameters": [
+    {
+      "name": "name",
+      "parameter_type": "string | Array.<string>",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "func",
+      "parameter_type": "function",
+      "description": null,
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "patternify",
+      "parameter_type": "boolean",
+      "description": null,
+      "required": false,
+      "default": false,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "preserveSteps",
+      "parameter_type": "boolean",
+      "description": null,
+      "required": false,
+      "default": false,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "join",
+      "parameter_type": "function",
+      "description": null,
+      "required": false,
+      "default": "(x) => x.innerJoin()",
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "object",
+  "constraints": [],
+  "examples": []
+}
