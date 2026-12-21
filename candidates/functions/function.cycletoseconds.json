@@ -33,7 +33,7 @@
     {
       "name": "cycle",
       "parameter_type": "number",
-      "description": null,
+      "description": "`cycle` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -43,7 +43,7 @@
     {
       "name": "cps",
       "parameter_type": "number",
-      "description": null,
+      "description": "`cps` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

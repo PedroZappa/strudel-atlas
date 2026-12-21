@@ -37,7 +37,7 @@
     {
       "name": "args",
       "parameter_type": "any",
-      "description": null,
+      "description": "`args` accepts any.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

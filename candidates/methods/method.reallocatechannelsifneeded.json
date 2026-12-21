@@ -35,7 +35,7 @@
     {
       "name": "inputs",
       "parameter_type": "*",
-      "description": null,
+      "description": "`inputs` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "outputs",
       "parameter_type": "*",
-      "description": null,
+      "description": "`outputs` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

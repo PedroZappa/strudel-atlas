@@ -35,7 +35,7 @@
     {
       "name": "input",
       "parameter_type": "Array.<number>",
-      "description": null,
+      "description": "`input` accepts Array.<number>.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

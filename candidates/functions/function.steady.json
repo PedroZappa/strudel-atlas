@@ -33,7 +33,7 @@
     {
       "name": "value",
       "parameter_type": "*",
-      "description": null,
+      "description": "`value` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

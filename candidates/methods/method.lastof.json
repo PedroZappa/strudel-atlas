@@ -35,7 +35,7 @@
     {
       "name": "n",
       "parameter_type": "number",
-      "description": null,
+      "description": "`n` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": null,
+      "description": "`func` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

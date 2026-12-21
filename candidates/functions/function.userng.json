@@ -37,7 +37,7 @@
     {
       "name": "mode",
       "parameter_type": "string",
-      "description": null,
+      "description": "`mode` accepts string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -33,7 +33,7 @@
     {
       "name": "value",
       "parameter_type": "*",
-      "description": null,
+      "description": "`value` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -43,7 +43,7 @@
     {
       "name": "compact",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`compact` accepts boolean.",
       "required": false,
       "default": false,
       "pattern_compatible": null,

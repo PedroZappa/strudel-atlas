@@ -14,7 +14,7 @@ Short index of active and blocked work. The authoritative specification is [`../
 
 Phases 0–10 and 12–16 are complete; see the [archive](roadmap-archive.md). Phase 11 (external integrations) was intentionally deferred: integrations are owned by consumer projects, not Atlas core.
 
-The canonical dataset has 91 entities across 11 domains from 15 recorded sources, all marked `documentation_derived`. `atlas ingest` has produced 514 unreviewed candidates from the pinned 616-entry JSDoc extract without modifying `data/`. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy, type-check and 79 tests).
+The canonical dataset has 91 entities across 11 domains from 15 recorded sources, all marked `documentation_derived`. `atlas ingest` has produced 514 unreviewed candidates from the pinned 616-entry JSDoc extract without modifying `data/`. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy, type-check and 75 tests).
 
 ## Active work
 

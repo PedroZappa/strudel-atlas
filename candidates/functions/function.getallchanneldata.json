@@ -33,7 +33,7 @@
     {
       "name": "buffer",
       "parameter_type": "AudioBuffer",
-      "description": null,
+      "description": "`buffer` accepts AudioBuffer.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

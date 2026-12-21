@@ -35,7 +35,7 @@
     {
       "name": "source",
       "parameter_type": "object",
-      "description": null,
+      "description": "`source` accepts object.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "map",
       "parameter_type": "*",
-      "description": null,
+      "description": "`map` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

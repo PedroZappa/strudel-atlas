@@ -35,7 +35,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": null,
+      "description": "`pat` accepts Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "lookup",
       "parameter_type": "Pattern",
-      "description": null,
+      "description": "`lookup` accepts Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +55,7 @@
     {
       "name": "lookup",
       "parameter_type": "Array.<function()> | object",
-      "description": null,
+      "description": "`lookup` accepts Array.<function()> | object.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

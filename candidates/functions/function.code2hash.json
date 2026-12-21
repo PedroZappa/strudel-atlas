@@ -33,7 +33,7 @@
     {
       "name": "code",
       "parameter_type": "string",
-      "description": null,
+      "description": "`code` accepts string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -35,7 +35,7 @@
     {
       "name": "function",
       "parameter_type": "function",
-      "description": null,
+      "description": "`function` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

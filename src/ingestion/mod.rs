@@ -6,11 +6,23 @@ pub use live_docs::{
     IngestReport, IngestResult, IngestionError, ingest_live_docs, write_candidates,
 };
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 use std::process::Command;
 
+use serde::{Deserialize, Serialize};
+
+use crate::Atlas;
 use crate::model::Entity;
+
+/// Result of checking candidate files against the canonical dataset.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CandidateValidation {
+    pub candidates: usize,
+    pub errors: Vec<String>,
+}
 
 /// Load candidate entities from a directory (mirrors Atlas loader).
 pub fn load_candidates(root: &Path) -> Result<Vec<Entity>, std::io::Error> {
@@ -35,6 +47,82 @@ pub fn detect_duplicates(entities: &[Entity]) -> Vec<String> {
         }
     }
     dupes
+}
+
+/// Validate candidate files without promoting them into `data/`.
+///
+/// Checks duplicate IDs, alias collisions, unknown sources and packages, and
+/// unresolved relationship targets. Candidates that fail to deserialize are
+/// reported by the loader's count discrepancy, not silently promoted.
+pub fn validate_candidates(
+    root: &Path,
+    atlas: &Atlas,
+) -> Result<CandidateValidation, std::io::Error> {
+    let candidates = load_candidates(root)?;
+    let mut report = CandidateValidation {
+        candidates: candidates.len(),
+        errors: Vec::new(),
+    };
+
+    for id in detect_duplicates(&candidates) {
+        report.errors.push(format!("duplicate id: {id}"));
+    }
+
+    let mut ids = BTreeSet::new();
+    let mut aliases: BTreeMap<String, String> = BTreeMap::new();
+    for entity in &candidates {
+        let id = entity.id().to_string();
+        ids.insert(id.clone());
+
+        for alias in &entity.common().aliases {
+            if let Some(owner) = aliases.get(alias) {
+                report
+                    .errors
+                    .push(format!("alias collision '{alias}': {owner} and {id}"));
+            } else {
+                aliases.insert(alias.clone(), id.clone());
+            }
+            if atlas.resolve_alias(alias).is_some() {
+                report.errors.push(format!(
+                    "alias conflicts with canonical data: '{alias}' (in {id})"
+                ));
+            }
+        }
+
+        if let Some(package) = &entity.common().package
+            && atlas.get(&format!("package.{package}")).is_none()
+        {
+            report
+                .errors
+                .push(format!("unknown package owner '{package}' in {id}"));
+        }
+
+        for source in &entity.common().sources {
+            if !atlas
+                .sources()
+                .iter()
+                .any(|record| record.source_id.as_str() == source.source_id.as_str())
+            {
+                report
+                    .errors
+                    .push(format!("unknown source_id '{}' in {id}", source.source_id));
+            }
+        }
+    }
+
+    for entity in &candidates {
+        for relationship in &entity.common().relationships {
+            if !ids.contains(&relationship.target) && atlas.get(&relationship.target).is_none() {
+                report.errors.push(format!(
+                    "unresolved relationship target '{}' in {}",
+                    relationship.target,
+                    entity.id()
+                ));
+            }
+        }
+    }
+
+    Ok(report)
 }
 
 /// Fetch a URL to a destination file using the system `curl`.

@@ -41,7 +41,7 @@
     {
       "name": "times",
       "parameter_type": "number",
-      "description": null,
+      "description": "`times` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -51,7 +51,7 @@
     {
       "name": "time",
       "parameter_type": "number",
-      "description": null,
+      "description": "`time` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -61,7 +61,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": null,
+      "description": "`func` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

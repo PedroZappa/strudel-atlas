@@ -35,7 +35,7 @@
     {
       "name": "pPat",
       "parameter_type": "number",
-      "description": null,
+      "description": "`pPat` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

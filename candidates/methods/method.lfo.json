@@ -18,7 +18,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -37,7 +42,7 @@
     {
       "name": "config",
       "parameter_type": "object",
-      "description": null,
+      "description": "`config` accepts object.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -47,7 +52,7 @@
     {
       "name": "config.control",
       "parameter_type": "string | Pattern",
-      "description": null,
+      "description": "`config.control` accepts string | Pattern.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -57,7 +62,7 @@
     {
       "name": "config.subControl",
       "parameter_type": "string | Pattern",
-      "description": null,
+      "description": "`config.subControl` accepts string | Pattern.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -67,7 +72,7 @@
     {
       "name": "config.rate",
       "parameter_type": "number | Pattern",
-      "description": null,
+      "description": "`config.rate` accepts number | Pattern.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -77,7 +82,7 @@
     {
       "name": "config.sync",
       "parameter_type": "number | Pattern",
-      "description": null,
+      "description": "`config.sync` accepts number | Pattern.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -87,7 +92,7 @@
     {
       "name": "config.depth",
       "parameter_type": "number | Pattern",
-      "description": null,
+      "description": "`config.depth` accepts number | Pattern.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -97,7 +102,7 @@
     {
       "name": "config.depthabs",
       "parameter_type": "number | Pattern",
-      "description": null,
+      "description": "`config.depthabs` accepts number | Pattern.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -107,7 +112,7 @@
     {
       "name": "config.dcoffset",
       "parameter_type": "number | Pattern",
-      "description": null,
+      "description": "`config.dcoffset` accepts number | Pattern.",
       "required": false,
       "default": null,
       "pattern_compatible": null,

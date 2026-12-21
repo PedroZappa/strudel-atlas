@@ -35,7 +35,7 @@
     {
       "name": "list",
       "parameter_type": "Array.<number> | Pattern",
-      "description": null,
+      "description": "`list` accepts Array.<number> | Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

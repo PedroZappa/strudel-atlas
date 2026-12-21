@@ -37,7 +37,7 @@
     {
       "name": "hap",
       "parameter_type": "Hap | note",
-      "description": null,
+      "description": "`hap` accepts Hap | note.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

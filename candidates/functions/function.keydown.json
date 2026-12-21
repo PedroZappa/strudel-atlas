@@ -33,7 +33,7 @@
     {
       "name": "keyname",
       "parameter_type": "string | Array.<string>",
-      "description": null,
+      "description": "`keyname` accepts string | Array.<string>.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

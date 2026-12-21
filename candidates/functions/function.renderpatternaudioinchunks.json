@@ -14,7 +14,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.webaudio"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -33,7 +38,7 @@
     {
       "name": "audioContext",
       "parameter_type": "OfflineAudioContext",
-      "description": null,
+      "description": "`audioContext` accepts OfflineAudioContext.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -43,7 +48,7 @@
     {
       "name": "pattern",
       "parameter_type": "Pattern",
-      "description": null,
+      "description": "`pattern` accepts Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -53,7 +58,7 @@
     {
       "name": "checkpoints",
       "parameter_type": "Array.<ExportCheckpoint>",
-      "description": null,
+      "description": "`checkpoints` accepts Array.<ExportCheckpoint>.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

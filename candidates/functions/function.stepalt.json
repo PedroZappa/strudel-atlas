@@ -35,7 +35,7 @@
     {
       "name": "groups",
       "parameter_type": "any",
-      "description": null,
+      "description": "`groups` accepts any.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

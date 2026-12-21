@@ -35,7 +35,7 @@
     {
       "name": "beat",
       "parameter_type": "Array.<number> | Pattern",
-      "description": null,
+      "description": "`beat` accepts Array.<number> | Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "number",
       "parameter_type": "number",
-      "description": null,
+      "description": "`number` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

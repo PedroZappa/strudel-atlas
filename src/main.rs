@@ -77,6 +77,9 @@ enum Commands {
         source_id: String,
         #[arg(long, default_value = "candidates")]
         out: PathBuf,
+        /// Replace existing candidate files instead of skipping them.
+        #[arg(long)]
+        overwrite: bool,
     },
     Completions {
         shell: clap_complete::Shell,
@@ -86,6 +89,7 @@ enum Commands {
 #[derive(Subcommand)]
 enum CandidatesCmd {
     List,
+    Validate,
 }
 
 #[derive(Subcommand)]
@@ -335,11 +339,37 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                 }
                 Ok(())
             }
+            CandidatesCmd::Validate => {
+                let report = strudel_atlas::ingestion::validate_candidates(
+                    &cli.root.join("candidates"),
+                    atlas,
+                )
+                .map_err(|e| e.to_string())?;
+                match cli.format {
+                    OutputFormat::Json => println!(
+                        "{}",
+                        serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?
+                    ),
+                    OutputFormat::Compact => println!(
+                        "{}",
+                        serde_json::to_string(&report).map_err(|e| e.to_string())?
+                    ),
+                    OutputFormat::Human => {
+                        println!("candidates: {}", report.candidates);
+                        println!("errors: {}", report.errors.len());
+                        for error in &report.errors {
+                            println!("error: {error}");
+                        }
+                    }
+                }
+                Ok(())
+            }
         },
         Commands::Ingest {
             source,
             source_id,
             out,
+            overwrite,
         } => {
             let resolve = |path: &PathBuf| {
                 if path.is_absolute() {
@@ -352,9 +382,12 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             let out_path = resolve(out);
             let result = strudel_atlas::ingestion::ingest_live_docs(&source_path, source_id, atlas)
                 .map_err(|error| error.to_string())?;
-            let (written, skipped_files) =
-                strudel_atlas::ingestion::write_candidates(&result.candidates, &out_path)
-                    .map_err(|error| error.to_string())?;
+            let (written, skipped_files) = strudel_atlas::ingestion::write_candidates(
+                &result.candidates,
+                &out_path,
+                *overwrite,
+            )
+            .map_err(|error| error.to_string())?;
             let report = &result.report;
             match cli.format {
                 OutputFormat::Json | OutputFormat::Compact => {

@@ -37,7 +37,7 @@
     {
       "name": "factor",
       "parameter_type": "number",
-      "description": null,
+      "description": "`factor` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -47,7 +47,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": null,
+      "description": "`func` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

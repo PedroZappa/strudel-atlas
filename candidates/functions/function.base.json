@@ -35,7 +35,7 @@
     {
       "name": "n",
       "parameter_type": "number | Pattern",
-      "description": null,
+      "description": "`n` accepts number | Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "b",
       "parameter_type": "number | Pattern",
-      "description": null,
+      "description": "`b` accepts number | Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +55,7 @@
     {
       "name": "d",
       "parameter_type": "number | Pattern",
-      "description": null,
+      "description": "`d` accepts number | Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

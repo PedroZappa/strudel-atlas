@@ -49,7 +49,7 @@ cargo run -- --format json search fast --limit 5
 
 `search` also accepts `--type`, `--category`, `--package`, `--tag` and `--limit`. Shell completion scripts are generated with `atlas completions <shell>` (see `atlas completions --help` for supported shells).
 
-CLI command families: `search`, `info`, `mini`, `package`, `related`, `examples`, `validate`, `export`, `dataset info|stats`, `candidates list`, `ingest`, and `completions`. See [docs/cli.md](docs/cli.md) for the intended command surface.
+CLI command families: `search`, `info`, `mini`, `package`, `related`, `examples`, `validate`, `export`, `dataset info|stats`, `candidates list|validate`, `ingest`, and `completions`. See [docs/cli.md](docs/cli.md) for the intended command surface.
 
 ## Using the library
 

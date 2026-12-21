@@ -16,7 +16,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.draw"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -35,7 +40,7 @@
     {
       "name": "options",
       "parameter_type": "object",
-      "description": null,
+      "description": "`options` accepts object.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +50,7 @@
     {
       "name": "options.vertical",
       "parameter_type": "number",
-      "description": null,
+      "description": "`options.vertical` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +60,7 @@
     {
       "name": "options.labels",
       "parameter_type": "number",
-      "description": null,
+      "description": "`options.labels` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -65,7 +70,7 @@
     {
       "name": "options.stroke",
       "parameter_type": "number",
-      "description": null,
+      "description": "`options.stroke` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -75,7 +80,7 @@
     {
       "name": "options.fillActive",
       "parameter_type": "number",
-      "description": null,
+      "description": "`options.fillActive` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -85,7 +90,7 @@
     {
       "name": "options.active",
       "parameter_type": "string",
-      "description": null,
+      "description": "`options.active` accepts string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

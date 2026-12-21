@@ -33,7 +33,7 @@
     {
       "name": "fn",
       "parameter_type": "function",
-      "description": null,
+      "description": "`fn` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -43,7 +43,7 @@
     {
       "name": "mapFn",
       "parameter_type": "function",
-      "description": null,
+      "description": "`mapFn` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

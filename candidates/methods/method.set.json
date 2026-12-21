@@ -37,7 +37,7 @@
     {
       "name": "a",
       "parameter_type": "Pattern",
-      "description": null,
+      "description": "`a` accepts Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -47,7 +47,7 @@
     {
       "name": "b",
       "parameter_type": "Pattern",
-      "description": null,
+      "description": "`b` accepts Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

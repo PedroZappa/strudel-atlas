@@ -38,7 +38,7 @@
     {
       "name": "structure",
       "parameter_type": "Pattern",
-      "description": null,
+      "description": "`structure` accepts Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

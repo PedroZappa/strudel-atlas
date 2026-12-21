@@ -39,7 +39,7 @@
     {
       "name": "pats",
       "parameter_type": "any",
-      "description": null,
+      "description": "`pats` accepts any.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

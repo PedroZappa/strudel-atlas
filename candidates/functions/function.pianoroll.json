@@ -18,7 +18,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.draw"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -37,7 +42,7 @@
     {
       "name": "options",
       "parameter_type": "object",
-      "description": null,
+      "description": "`options` accepts object.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -47,7 +52,7 @@
     {
       "name": "options.cycles",
       "parameter_type": "number",
-      "description": null,
+      "description": "`options.cycles` accepts number.",
       "required": false,
       "default": 4,
       "pattern_compatible": null,
@@ -57,7 +62,7 @@
     {
       "name": "options.playhead",
       "parameter_type": "number",
-      "description": null,
+      "description": "`options.playhead` accepts number.",
       "required": false,
       "default": 0.5,
       "pattern_compatible": null,
@@ -67,7 +72,7 @@
     {
       "name": "options.vertical",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`options.vertical` accepts boolean.",
       "required": false,
       "default": 0,
       "pattern_compatible": null,
@@ -77,7 +82,7 @@
     {
       "name": "options.labels",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`options.labels` accepts boolean.",
       "required": false,
       "default": 0,
       "pattern_compatible": null,
@@ -87,7 +92,7 @@
     {
       "name": "options.flipTime",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`options.flipTime` accepts boolean.",
       "required": false,
       "default": 0,
       "pattern_compatible": null,
@@ -97,7 +102,7 @@
     {
       "name": "options.flipValues",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`options.flipValues` accepts boolean.",
       "required": false,
       "default": 0,
       "pattern_compatible": null,
@@ -107,7 +112,7 @@
     {
       "name": "options.overscan",
       "parameter_type": "number",
-      "description": null,
+      "description": "`options.overscan` accepts number.",
       "required": false,
       "default": 1,
       "pattern_compatible": null,

@@ -35,7 +35,7 @@
     {
       "name": "parts",
       "parameter_type": "any",
-      "description": null,
+      "description": "`parts` accepts any.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

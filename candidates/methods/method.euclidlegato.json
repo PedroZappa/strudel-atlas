@@ -35,7 +35,7 @@
     {
       "name": "pulses",
       "parameter_type": "number",
-      "description": null,
+      "description": "`pulses` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "steps",
       "parameter_type": "number",
-      "description": null,
+      "description": "`steps` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +55,7 @@
     {
       "name": "rotation",
       "parameter_type": "any",
-      "description": null,
+      "description": "`rotation` accepts any.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -65,7 +65,7 @@
     {
       "name": "pat",
       "parameter_type": "any",
-      "description": null,
+      "description": "`pat` accepts any.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -37,7 +37,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": null,
+      "description": "`pat` accepts Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -47,7 +47,7 @@
     {
       "name": "xs",
       "parameter_type": "*",
-      "description": null,
+      "description": "`xs` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

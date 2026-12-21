@@ -35,7 +35,7 @@
     {
       "name": "pitchFactor",
       "parameter_type": "number",
-      "description": null,
+      "description": "`pitchFactor` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

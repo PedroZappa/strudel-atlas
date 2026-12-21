@@ -33,7 +33,7 @@
     {
       "name": "a",
       "parameter_type": "object",
-      "description": null,
+      "description": "`a` accepts object.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -43,7 +43,7 @@
     {
       "name": "b",
       "parameter_type": "object",
-      "description": null,
+      "description": "`b` accepts object.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -53,7 +53,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": null,
+      "description": "`func` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

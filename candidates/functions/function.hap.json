@@ -35,7 +35,7 @@
     {
       "name": "whole",
       "parameter_type": "TimeSpan | undefined",
-      "description": null,
+      "description": "`whole` accepts TimeSpan | undefined.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "part",
       "parameter_type": "TimeSpan",
-      "description": null,
+      "description": "`part` accepts TimeSpan.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +55,7 @@
     {
       "name": "value",
       "parameter_type": "function",
-      "description": null,
+      "description": "`value` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -65,7 +65,7 @@
     {
       "name": "context",
       "parameter_type": "object",
-      "description": null,
+      "description": "`context` accepts object.",
       "required": false,
       "default": "{}",
       "pattern_compatible": null,
@@ -75,7 +75,7 @@
     {
       "name": "context.locations",
       "parameter_type": "Array.<{start: number, end: number}>",
-      "description": null,
+      "description": "`context.locations` accepts Array.<{start: number, end: number}>.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -85,7 +85,7 @@
     {
       "name": "context.tags",
       "parameter_type": "Array.<string>",
-      "description": null,
+      "description": "`context.tags` accepts Array.<string>.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -95,7 +95,7 @@
     {
       "name": "stateful",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`stateful` accepts boolean.",
       "required": false,
       "default": false,
       "pattern_compatible": null,

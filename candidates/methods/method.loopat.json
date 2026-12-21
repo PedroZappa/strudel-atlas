@@ -18,7 +18,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -37,7 +42,7 @@
     {
       "name": "factor",
       "parameter_type": "number",
-      "description": null,
+      "description": "`factor` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -47,7 +52,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": null,
+      "description": "`pat` accepts Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -57,7 +62,7 @@
     {
       "name": "cps",
       "parameter_type": "number",
-      "description": null,
+      "description": "`cps` accepts number.",
       "required": false,
       "default": 0.5,
       "pattern_compatible": null,

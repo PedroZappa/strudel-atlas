@@ -37,7 +37,7 @@
     {
       "name": "expr",
       "parameter_type": "KabelsalatExpression | function",
-      "description": null,
+      "description": "`expr` accepts KabelsalatExpression | function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

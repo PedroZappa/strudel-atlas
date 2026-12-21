@@ -35,7 +35,7 @@
     {
       "name": "test",
       "parameter_type": "Pattern | number",
-      "description": null,
+      "description": "`test` accepts Pattern | number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "testAgainst",
       "parameter_type": "Pattern | number",
-      "description": null,
+      "description": "`testAgainst` accepts Pattern | number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -40,7 +40,7 @@
     {
       "name": "n",
       "parameter_type": "number",
-      "description": null,
+      "description": "`n` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +50,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": null,
+      "description": "`func` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +60,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": null,
+      "description": "`pat` accepts Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -70,7 +70,7 @@
     {
       "name": "back",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`back` accepts boolean.",
       "required": false,
       "default": false,
       "pattern_compatible": null,
@@ -80,7 +80,7 @@
     {
       "name": "fast",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`fast` accepts boolean.",
       "required": false,
       "default": false,
       "pattern_compatible": null,

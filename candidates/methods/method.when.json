@@ -35,7 +35,7 @@
     {
       "name": "binary_pat",
       "parameter_type": "Pattern",
-      "description": null,
+      "description": "`binary_pat` accepts Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": null,
+      "description": "`func` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

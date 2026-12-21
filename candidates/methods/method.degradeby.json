@@ -35,7 +35,7 @@
     {
       "name": "amount",
       "parameter_type": "number",
-      "description": null,
+      "description": "`amount` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

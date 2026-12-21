@@ -16,7 +16,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -35,7 +40,7 @@
     {
       "name": "times",
       "parameter_type": "number",
-      "description": null,
+      "description": "`times` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +50,7 @@
     {
       "name": "time",
       "parameter_type": "number",
-      "description": null,
+      "description": "`time` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +60,7 @@
     {
       "name": "feedback",
       "parameter_type": "number",
-      "description": null,
+      "description": "`feedback` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

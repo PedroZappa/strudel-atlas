@@ -14,7 +14,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {

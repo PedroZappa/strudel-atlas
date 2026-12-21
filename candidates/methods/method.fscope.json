@@ -16,7 +16,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.webaudio"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -35,7 +40,7 @@
     {
       "name": "config",
       "parameter_type": "object",
-      "description": null,
+      "description": "`config` accepts object.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +50,7 @@
     {
       "name": "config.color",
       "parameter_type": "string",
-      "description": null,
+      "description": "`config.color` accepts string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +60,7 @@
     {
       "name": "config.scale",
       "parameter_type": "number",
-      "description": null,
+      "description": "`config.scale` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -65,7 +70,7 @@
     {
       "name": "config.pos",
       "parameter_type": "number",
-      "description": null,
+      "description": "`config.pos` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -75,7 +80,7 @@
     {
       "name": "config.lean",
       "parameter_type": "number",
-      "description": null,
+      "description": "`config.lean` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -85,7 +90,7 @@
     {
       "name": "config.min",
       "parameter_type": "number",
-      "description": null,
+      "description": "`config.min` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -95,7 +100,7 @@
     {
       "name": "config.max",
       "parameter_type": "number",
-      "description": null,
+      "description": "`config.max` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

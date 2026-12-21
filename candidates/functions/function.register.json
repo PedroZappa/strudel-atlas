@@ -35,7 +35,7 @@
     {
       "name": "name",
       "parameter_type": "string | Array.<string>",
-      "description": null,
+      "description": "`name` accepts string | Array.<string>.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": null,
+      "description": "`func` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +55,7 @@
     {
       "name": "patternify",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`patternify` accepts boolean.",
       "required": false,
       "default": false,
       "pattern_compatible": null,
@@ -65,7 +65,7 @@
     {
       "name": "preserveSteps",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`preserveSteps` accepts boolean.",
       "required": false,
       "default": false,
       "pattern_compatible": null,
@@ -75,7 +75,7 @@
     {
       "name": "join",
       "parameter_type": "function",
-      "description": null,
+      "description": "`join` accepts function.",
       "required": false,
       "default": "(x) => x.innerJoin()",
       "pattern_compatible": null,

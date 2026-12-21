@@ -35,7 +35,7 @@
     {
       "name": "data",
       "parameter_type": "Float32Array",
-      "description": null,
+      "description": "`data` accepts Float32Array.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "width",
       "parameter_type": "number",
-      "description": null,
+      "description": "`width` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +55,7 @@
     {
       "name": "height",
       "parameter_type": "number",
-      "description": null,
+      "description": "`height` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -65,7 +65,7 @@
     {
       "name": "min",
       "parameter_type": "number",
-      "description": null,
+      "description": "`min` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -75,7 +75,7 @@
     {
       "name": "max",
       "parameter_type": "number",
-      "description": null,
+      "description": "`max` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -35,7 +35,7 @@
     {
       "name": "params",
       "parameter_type": "Object",
-      "description": null,
+      "description": "`params` accepts Object.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "callback",
       "parameter_type": "function",
-      "description": null,
+      "description": "`callback` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

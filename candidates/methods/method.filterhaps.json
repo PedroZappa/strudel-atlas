@@ -35,7 +35,7 @@
     {
       "name": "hap_test",
       "parameter_type": "function",
-      "description": null,
+      "description": "`hap_test` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

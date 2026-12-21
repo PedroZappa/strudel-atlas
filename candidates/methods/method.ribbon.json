@@ -37,7 +37,7 @@
     {
       "name": "offset",
       "parameter_type": "number",
-      "description": null,
+      "description": "`offset` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -47,7 +47,7 @@
     {
       "name": "cycles",
       "parameter_type": "number",
-      "description": null,
+      "description": "`cycles` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -35,7 +35,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": null,
+      "description": "`pat` accepts Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "many",
       "parameter_type": "any",
-      "description": null,
+      "description": "`many` accepts any.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

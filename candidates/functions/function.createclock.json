@@ -14,7 +14,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -33,7 +38,7 @@
     {
       "name": "getTime",
       "parameter_type": "function",
-      "description": null,
+      "description": "`getTime` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -43,7 +48,7 @@
     {
       "name": "callback",
       "parameter_type": "function",
-      "description": null,
+      "description": "`callback` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -53,7 +58,7 @@
     {
       "name": "duration",
       "parameter_type": "number",
-      "description": null,
+      "description": "`duration` accepts number.",
       "required": false,
       "default": 0.05,
       "pattern_compatible": null,
@@ -63,7 +68,7 @@
     {
       "name": "interval",
       "parameter_type": "number",
-      "description": null,
+      "description": "`interval` accepts number.",
       "required": false,
       "default": 0.1,
       "pattern_compatible": null,
@@ -73,7 +78,7 @@
     {
       "name": "overlap",
       "parameter_type": "number",
-      "description": null,
+      "description": "`overlap` accepts number.",
       "required": false,
       "default": 0.1,
       "pattern_compatible": null,
@@ -83,7 +88,7 @@
     {
       "name": "setInterval",
       "parameter_type": "function",
-      "description": null,
+      "description": "`setInterval` accepts function.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -93,7 +98,7 @@
     {
       "name": "clearInterval",
       "parameter_type": "function",
-      "description": null,
+      "description": "`clearInterval` accepts function.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -103,7 +108,7 @@
     {
       "name": "round",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`round` accepts boolean.",
       "required": true,
       "default": true,
       "pattern_compatible": null,

@@ -35,7 +35,7 @@
     {
       "name": "input",
       "parameter_type": "AudioBuffer",
-      "description": null,
+      "description": "`input` accepts AudioBuffer.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "lpFreqStart",
       "parameter_type": "number",
-      "description": null,
+      "description": "`lpFreqStart` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +55,7 @@
     {
       "name": "lpFreqEnd",
       "parameter_type": "number",
-      "description": null,
+      "description": "`lpFreqEnd` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -65,7 +65,7 @@
     {
       "name": "lpFreqEndAt",
       "parameter_type": "number",
-      "description": null,
+      "description": "`lpFreqEndAt` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -75,7 +75,7 @@
     {
       "name": "callback",
       "parameter_type": "function",
-      "description": null,
+      "description": "`callback` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -37,7 +37,7 @@
     {
       "name": "pulses",
       "parameter_type": "number",
-      "description": null,
+      "description": "`pulses` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -47,7 +47,7 @@
     {
       "name": "steps",
       "parameter_type": "number",
-      "description": null,
+      "description": "`steps` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -57,7 +57,7 @@
     {
       "name": "groove",
       "parameter_type": "number",
-      "description": null,
+      "description": "`groove` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -38,7 +38,7 @@
     {
       "name": "timepats",
       "parameter_type": "any",
-      "description": null,
+      "description": "`timepats` accepts any.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

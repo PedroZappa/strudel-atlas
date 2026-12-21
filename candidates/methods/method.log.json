@@ -35,7 +35,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": null,
+      "description": "`func` accepts function.",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "getData",
       "parameter_type": "function",
-      "description": null,
+      "description": "`getData` accepts function.",
       "required": false,
       "default": null,
       "pattern_compatible": null,

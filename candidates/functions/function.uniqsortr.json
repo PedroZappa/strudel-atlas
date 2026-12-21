@@ -33,7 +33,7 @@
     {
       "name": "a",
       "parameter_type": "Array.<T>",
-      "description": null,
+      "description": "`a` accepts Array.<T>.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

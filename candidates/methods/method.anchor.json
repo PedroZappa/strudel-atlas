@@ -16,7 +16,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -35,7 +40,7 @@
     {
       "name": "anchorNote",
       "parameter_type": "string | Pattern",
-      "description": null,
+      "description": "`anchorNote` accepts string | Pattern.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

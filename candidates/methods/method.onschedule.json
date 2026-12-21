@@ -33,7 +33,7 @@
     {
       "name": "onSchedule",
       "parameter_type": "function",
-      "description": null,
+      "description": "`onSchedule` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -43,7 +43,7 @@
     {
       "name": "dominant",
       "parameter_type": "boolean",
-      "description": null,
+      "description": "`dominant` accepts boolean.",
       "required": false,
       "default": null,
       "pattern_compatible": null,

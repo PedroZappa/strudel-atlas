@@ -16,7 +16,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.tonal"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -35,7 +40,7 @@
     {
       "name": "name",
       "parameter_type": "string",
-      "description": null,
+      "description": "`name` accepts string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +50,7 @@
     {
       "name": "dictionary",
       "parameter_type": "object",
-      "description": null,
+      "description": "`dictionary` accepts object.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +60,7 @@
     {
       "name": "range",
       "parameter_type": "Array",
-      "description": null,
+      "description": "`range` accepts Array.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

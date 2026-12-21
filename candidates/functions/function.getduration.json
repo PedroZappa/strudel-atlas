@@ -37,7 +37,7 @@
     {
       "name": "s",
       "parameter_type": "string",
-      "description": null,
+      "description": "`s` accepts string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -47,7 +47,7 @@
     {
       "name": "n",
       "parameter_type": "number",
-      "description": null,
+      "description": "`n` accepts number.",
       "required": false,
       "default": null,
       "pattern_compatible": null,

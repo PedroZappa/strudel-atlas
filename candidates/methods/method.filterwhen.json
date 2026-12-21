@@ -37,7 +37,7 @@
     {
       "name": "test",
       "parameter_type": "function",
-      "description": null,
+      "description": "`test` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

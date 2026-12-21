@@ -35,7 +35,7 @@
     {
       "name": "subdivision",
       "parameter_type": "number",
-      "description": null,
+      "description": "`subdivision` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

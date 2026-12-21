@@ -35,7 +35,7 @@
     {
       "name": "xs",
       "parameter_type": "any",
-      "description": null,
+      "description": "`xs` accepts any.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

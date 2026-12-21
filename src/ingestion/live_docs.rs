@@ -18,7 +18,8 @@ use crate::Atlas;
 use crate::export::entity_json;
 use crate::model::{
     Entity, EntityCommon, EntityId, EntityType, FunctionDetails, FunctionEntity, InvocationKind,
-    MethodEntity, Parameter, SourceId, SourceRef, VerificationStatus,
+    MethodEntity, Parameter, RelationshipRef, RelationshipType, SourceId, SourceRef,
+    VerificationStatus,
 };
 
 const ALLOWED_PACKAGES: &[&str] = &["core", "pattern", "tonal", "webaudio", "superdough", "draw"];
@@ -77,6 +78,7 @@ pub fn ingest_live_docs(
 
     let existing_ids: BTreeSet<String> = atlas.entities().keys().cloned().collect();
     let existing_aliases: BTreeSet<String> = atlas.aliases().keys().cloned().collect();
+    let mut seen_aliases: BTreeSet<String> = existing_aliases.clone();
     let known_packages: BTreeSet<String> = atlas
         .by_type(EntityType::Package)
         .into_iter()
@@ -176,10 +178,21 @@ pub fn ingest_live_docs(
                 " with documented parameters"
             }
         );
-        let mut aliases = aliases_of(entry, &existing_aliases);
+        let mut aliases = aliases_of(entry, &seen_aliases);
         if aliases.contains(&name.to_string()) {
             aliases.retain(|alias| alias != name);
         }
+        for alias in &aliases {
+            seen_aliases.insert(alias.clone());
+        }
+        let relationships = if known_packages.contains(&package) {
+            vec![RelationshipRef {
+                relation: RelationshipType::BelongsToPackage,
+                target: format!("package.{package}"),
+            }]
+        } else {
+            Vec::new()
+        };
 
         let common = EntityCommon {
             id: parsed_id,
@@ -201,7 +214,7 @@ pub fn ingest_live_docs(
             sources: vec![SourceRef {
                 source_id: source.clone(),
             }],
-            relationships: Vec::new(),
+            relationships,
             verification: VerificationStatus::DocumentationDerived,
             version: None,
             version_metadata: Default::default(),
@@ -234,10 +247,11 @@ pub fn ingest_live_docs(
 
 /// Write candidates to `<out>/<domain>/<id>.json` without touching `data/`.
 ///
-/// Existing candidate files are skipped rather than overwritten.
+/// Existing candidate files are skipped unless `overwrite` is true.
 pub fn write_candidates(
     candidates: &[Entity],
     out_root: &Path,
+    overwrite: bool,
 ) -> Result<(usize, usize), IngestionError> {
     let mut written = 0;
     let mut skipped = 0;
@@ -251,7 +265,14 @@ pub fn write_candidates(
         let dir = out_root.join(domain);
         fs::create_dir_all(&dir)?;
         let path = dir.join(format!("{}.json", entity.id()));
-        match OpenOptions::new().write(true).create_new(true).open(&path) {
+        let mut options = OpenOptions::new();
+        options.write(true);
+        if overwrite {
+            options.create(true).truncate(true);
+        } else {
+            options.create_new(true);
+        }
+        match options.open(&path) {
             Ok(mut file) => {
                 writeln!(file, "{}", entity_json(entity))?;
                 written += 1;
@@ -378,10 +399,11 @@ fn parameters_of(entry: &Value) -> Vec<Parameter> {
             .get("optional")
             .and_then(Value::as_bool)
             .unwrap_or(false);
+        let parameter_type = type_names(param.get("type"));
         out.push(Parameter {
             name: name.to_string(),
-            parameter_type: type_names(param.get("type")),
-            description: None,
+            description: Some(format!("`{name}` accepts {parameter_type}.")),
+            parameter_type,
             required: !optional,
             default: param.get("defaultvalue").cloned(),
             pattern_compatible: None,

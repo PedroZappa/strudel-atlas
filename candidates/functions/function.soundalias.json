@@ -35,7 +35,7 @@
     {
       "name": "original",
       "parameter_type": "string",
-      "description": null,
+      "description": "`original` accepts string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "alias",
       "parameter_type": "string",
-      "description": null,
+      "description": "`alias` accepts string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

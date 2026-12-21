@@ -14,7 +14,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -33,7 +38,7 @@
     {
       "name": "options",
       "parameter_type": "object",
-      "description": null,
+      "description": "`options` accepts object.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -43,7 +48,7 @@
     {
       "name": "options.onSchedule",
       "parameter_type": "*",
-      "description": null,
+      "description": "`options.onSchedule` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -53,7 +58,7 @@
     {
       "name": "options.defaultOutput",
       "parameter_type": "*",
-      "description": null,
+      "description": "`options.defaultOutput` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -63,7 +68,7 @@
     {
       "name": "options.onEvalError",
       "parameter_type": "*",
-      "description": null,
+      "description": "`options.onEvalError` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -73,7 +78,7 @@
     {
       "name": "options.beforeEval",
       "parameter_type": "*",
-      "description": null,
+      "description": "`options.beforeEval` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -83,7 +88,7 @@
     {
       "name": "options.beforeStart",
       "parameter_type": "*",
-      "description": null,
+      "description": "`options.beforeStart` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -93,7 +98,7 @@
     {
       "name": "options.afterEval",
       "parameter_type": "*",
-      "description": null,
+      "description": "`options.afterEval` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -103,7 +108,7 @@
     {
       "name": "options.getTime",
       "parameter_type": "*",
-      "description": null,
+      "description": "`options.getTime` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

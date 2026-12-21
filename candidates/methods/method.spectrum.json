@@ -16,7 +16,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.webaudio"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -35,7 +40,7 @@
     {
       "name": "config",
       "parameter_type": "object",
-      "description": null,
+      "description": "`config` accepts object.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +50,7 @@
     {
       "name": "thickness",
       "parameter_type": "number",
-      "description": null,
+      "description": "`thickness` accepts number.",
       "required": false,
       "default": 3,
       "pattern_compatible": null,
@@ -55,7 +60,7 @@
     {
       "name": "speed",
       "parameter_type": "number",
-      "description": null,
+      "description": "`speed` accepts number.",
       "required": false,
       "default": 1,
       "pattern_compatible": null,
@@ -65,7 +70,7 @@
     {
       "name": "min",
       "parameter_type": "number",
-      "description": null,
+      "description": "`min` accepts number.",
       "required": false,
       "default": -80,
       "pattern_compatible": null,
@@ -75,7 +80,7 @@
     {
       "name": "max",
       "parameter_type": "number",
-      "description": null,
+      "description": "`max` accepts number.",
       "required": false,
       "default": 0,
       "pattern_compatible": null,

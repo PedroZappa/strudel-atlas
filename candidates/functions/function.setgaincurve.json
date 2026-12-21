@@ -37,7 +37,7 @@
     {
       "name": "newGainCurveFunc",
       "parameter_type": "function",
-      "description": null,
+      "description": "`newGainCurveFunc` accepts function.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

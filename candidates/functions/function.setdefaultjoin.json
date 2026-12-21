@@ -35,7 +35,7 @@
     {
       "name": "alignment",
       "parameter_type": "string",
-      "description": null,
+      "description": "`alignment` accepts string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -35,7 +35,7 @@
     {
       "name": "frompat",
       "parameter_type": "Pattern | Array.<number>",
-      "description": null,
+      "description": "`frompat` accepts Pattern | Array.<number>.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +45,7 @@
     {
       "name": "topat",
       "parameter_type": "Pattern | Array.<number>",
-      "description": null,
+      "description": "`topat` accepts Pattern | Array.<number>.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +55,7 @@
     {
       "name": "bypat",
       "parameter_type": "Pattern | number",
-      "description": null,
+      "description": "`bypat` accepts Pattern | number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

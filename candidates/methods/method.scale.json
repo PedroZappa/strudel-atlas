@@ -16,7 +16,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.tonal"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -35,7 +40,7 @@
     {
       "name": "scale",
       "parameter_type": "string",
-      "description": null,
+      "description": "`scale` accepts string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -16,7 +16,12 @@
       "source_id": "official.live-docs"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
   "verification": "documentation_derived",
   "version": null,
   "version_metadata": {
@@ -35,7 +40,7 @@
     {
       "name": "hue",
       "parameter_type": "number",
-      "description": null,
+      "description": "`hue` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -45,7 +50,7 @@
     {
       "name": "saturation",
       "parameter_type": "number",
-      "description": null,
+      "description": "`saturation` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +60,7 @@
     {
       "name": "lightness",
       "parameter_type": "number",
-      "description": null,
+      "description": "`lightness` accepts number.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

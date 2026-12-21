@@ -2,7 +2,7 @@ use std::fs;
 use std::path::Path;
 
 use serde_json::json;
-use strudel_atlas::model::{Entity, InvocationKind, VerificationStatus};
+use strudel_atlas::model::{Entity, InvocationKind, RelationshipType, VerificationStatus};
 use strudel_atlas::{Atlas, ingestion};
 
 fn ingest_sample() -> ingestion::IngestResult {
@@ -44,7 +44,7 @@ fn candidates_use_original_metadata_without_upstream_text() {
             entity.common().sources[0].source_id.as_str(),
             "official.live-docs"
         );
-        assert!(entity.common().relationships.is_empty());
+        assert_eq!(entity.common().relationships.len(), 1);
     }
 
     let function = result
@@ -62,10 +62,19 @@ fn candidates_use_original_metadata_without_upstream_text() {
         function.details.parameters[0].parameter_type,
         "number | Pattern"
     );
-    assert_eq!(function.details.parameters[0].description, None);
+    assert_eq!(
+        function.details.parameters[0].description.as_deref(),
+        Some("`value` accepts number | Pattern.")
+    );
     assert_eq!(function.details.parameters[1].default, Some(json!(0)));
     assert_eq!(function.details.returns.as_deref(), Some("Pattern"));
     assert!(function.details.examples.is_empty());
+    assert_eq!(function.common.relationships.len(), 1);
+    assert_eq!(
+        function.common.relationships[0].relation,
+        RelationshipType::BelongsToPackage
+    );
+    assert_eq!(function.common.relationships[0].target, "package.core");
 
     let method = result
         .candidates
@@ -93,13 +102,69 @@ fn candidate_files_are_written_without_touching_canonical_data() {
     let _ = fs::remove_dir_all(&out);
     fs::create_dir_all(&out).unwrap();
 
-    let (written, skipped) = ingestion::write_candidates(&result.candidates, &out).unwrap();
+    let (written, skipped) = ingestion::write_candidates(&result.candidates, &out, false).unwrap();
     assert_eq!((written, skipped), (2, 0));
     assert!(out.join("functions/function.testglobal.json").exists());
     assert!(out.join("methods/method.testmethod.json").exists());
 
-    let (written, skipped) = ingestion::write_candidates(&result.candidates, &out).unwrap();
+    let (written, skipped) = ingestion::write_candidates(&result.candidates, &out, false).unwrap();
     assert_eq!((written, skipped), (0, 2));
+
+    let (written, skipped) = ingestion::write_candidates(&result.candidates, &out, true).unwrap();
+    assert_eq!((written, skipped), (2, 0));
+
+    let _ = fs::remove_dir_all(&out);
+}
+
+#[test]
+fn candidate_validation_reports_collisions_and_unresolved_targets() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let atlas = Atlas::open(root).unwrap();
+    let report = ingestion::validate_candidates(&root.join("candidates"), &atlas).unwrap();
+    assert_eq!(report.candidates, 514);
+    assert!(
+        report.errors.is_empty(),
+        "generated candidates should validate: {:#?}",
+        report.errors
+    );
+}
+
+#[test]
+fn candidate_validation_detects_broken_records() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let atlas = Atlas::open(root).unwrap();
+    let out = std::env::temp_dir().join("atlas_validate_broken_test");
+    let _ = fs::remove_dir_all(&out);
+    fs::create_dir_all(out.join("functions")).unwrap();
+
+    let mut value = serde_json::to_value(&ingest_sample().candidates[0]).unwrap();
+    value["sources"][0]["source_id"] = json!("unknown.source");
+    value["aliases"] = json!(["s"]);
+    value["package"] = json!("missing");
+    value["relationships"] = json!([{
+        "relation": "belongs_to_package",
+        "target": "package.missing"
+    }]);
+    fs::write(
+        out.join("functions/broken.json"),
+        serde_json::to_string(&value).unwrap(),
+    )
+    .unwrap();
+
+    let report = ingestion::validate_candidates(&out, &atlas).unwrap();
+    assert_eq!(report.candidates, 1);
+    for expected in [
+        "unknown source_id",
+        "alias conflicts with canonical data",
+        "unknown package owner",
+        "unresolved relationship target",
+    ] {
+        assert!(
+            report.errors.iter().any(|error| error.contains(expected)),
+            "missing error containing '{expected}': {:#?}",
+            report.errors
+        );
+    }
 
     let _ = fs::remove_dir_all(&out);
 }

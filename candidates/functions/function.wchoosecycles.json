@@ -37,7 +37,7 @@
     {
       "name": "pairs",
       "parameter_type": "any",
-      "description": null,
+      "description": "`pairs` accepts any.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

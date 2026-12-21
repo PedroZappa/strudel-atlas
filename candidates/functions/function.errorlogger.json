@@ -33,7 +33,7 @@
     {
       "name": "e",
       "parameter_type": "*",
-      "description": null,
+      "description": "`e` accepts *.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -43,7 +43,7 @@
     {
       "name": "origin",
       "parameter_type": "string",
-      "description": null,
+      "description": "`origin` accepts string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

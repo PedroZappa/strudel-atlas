@@ -33,7 +33,7 @@
     {
       "name": "numOrString",
       "parameter_type": "number | string",
-      "description": null,
+      "description": "`numOrString` accepts number | string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

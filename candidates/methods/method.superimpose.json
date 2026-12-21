@@ -35,7 +35,7 @@
     {
       "name": "funcs",
       "parameter_type": "any",
-      "description": null,
+      "description": "`funcs` accepts any.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
