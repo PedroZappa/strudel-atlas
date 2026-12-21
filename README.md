@@ -108,7 +108,7 @@ make verify      # fmt-check, lint, check, test
 make doc         # build Rust API docs
 ```
 
-Ingestion treats upstream content as untrusted: candidates are normalized and validated before promotion, provenance is preserved, and examples are never executed. Verification values are recorded honestly (for example, `documentation_derived` is not presented as independently verified). An opt-in `atlas-review` wizard supports human review of candidates and emits a verdict log plus a promotion proposal; it never modifies canonical data. See [docs/ingestion.md](docs/ingestion.md), [docs/candidate-review_MANUAL.md](docs/candidate-review_MANUAL.md), [docs/provenance.md](docs/provenance.md) and [docs/validation.md](docs/validation.md).
+Ingestion treats upstream content as untrusted: candidates are normalized and validated before promotion, provenance is preserved, and examples are never executed. Verification values are recorded honestly (for example, `documentation_derived` is not presented as independently verified). Candidate review is a manual task; the candidate files are unreviewed until you promote them deliberately. See [docs/ingestion.md](docs/ingestion.md), [docs/provenance.md](docs/provenance.md) and [docs/validation.md](docs/validation.md).
 
 ## Known limitations
 

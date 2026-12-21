@@ -23,7 +23,7 @@ The canonical dataset has 91 entities across 11 domains from 15 recorded sources
 - [ ] Status: Proposed (P1).
 - Outcome: a reviewed selection of the 514 generated candidates promoted into `data/` after schema and relationship validation.
 - Blocked on: review of generated descriptions and scope; canonical data must not be promoted automatically.
-- Tooling: opt-in `atlas-review` wizard with tiered cases, JSONL verdicts and a proposal-only handoff ([manual](candidate-review_MANUAL.md)).
+- Review is manual: candidate files under `candidates/` are inspected directly and checked with `atlas candidates validate`; nothing is promoted automatically.
 
 ## Blocked / awaiting owner
 
