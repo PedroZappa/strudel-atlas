@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use serde_json::Value;
+use serde_json::{Map, Value};
 use thiserror::Error;
 
 use crate::model::{Entity, EntityType, RelationshipRef, SourceRecord, VerificationStatus};
@@ -57,7 +57,7 @@ impl Atlas {
         let sources_text = fs::read_to_string(&sources_path)?;
         let sources: Vec<SourceRecord> = serde_json::from_str(&sources_text)?;
 
-        let mut entities = BTreeMap::new();
+        let mut entities = Vec::new();
         let mut domain_index: BTreeMap<String, Vec<String>> = BTreeMap::new();
         for file in collect_json_files(&data_root) {
             if file.file_name().and_then(|s| s.to_str()) == Some("manifest.json") {
@@ -79,11 +79,58 @@ impl Atlas {
                         .push(id.clone());
                 }
             }
-            entities.insert(id, entity);
+            entities.push(entity);
+        }
+
+        Ok(Self::from_parts(
+            root,
+            manifest,
+            sources,
+            entities,
+            domain_index,
+        ))
+    }
+
+    /// Build an Atlas from entities that are already in memory.
+    ///
+    /// This is the entry point for consumers that embed a generated dataset
+    /// instead of shipping a runtime `data/` directory. The root and manifest
+    /// are empty, the source catalog is empty, and domain filtering is
+    /// unavailable because no source directories exist to derive domains from.
+    /// Entity, alias, relationship and search queries work normally.
+    pub fn from_entities(entities: Vec<Entity>) -> Self {
+        Self::from_parts(
+            PathBuf::new(),
+            Value::Object(Map::new()),
+            Vec::new(),
+            entities,
+            BTreeMap::new(),
+        )
+    }
+
+    /// Build an Atlas from a JSON array of canonical entity records.
+    ///
+    /// The expected shape is the one produced by `atlas export --format json`,
+    /// committed as `generated/dataset.json`.
+    pub fn from_json(json: &str) -> Result<Self, AtlasError> {
+        let entities: Vec<Entity> = serde_json::from_str(json)?;
+        Ok(Self::from_entities(entities))
+    }
+
+    fn from_parts(
+        root: PathBuf,
+        manifest: Value,
+        sources: Vec<SourceRecord>,
+        entities: Vec<Entity>,
+        domain_index: BTreeMap<String, Vec<String>>,
+    ) -> Self {
+        let mut by_id = BTreeMap::new();
+        for entity in entities {
+            by_id.insert(entity.id().to_string(), entity);
         }
 
         let mut alias_index: BTreeMap<String, Vec<String>> = BTreeMap::new();
-        for (id, entity) in &entities {
+        for (id, entity) in &by_id {
             for alias in &entity.common().aliases {
                 alias_index
                     .entry(alias.clone())
@@ -92,14 +139,14 @@ impl Atlas {
             }
         }
 
-        Ok(Self {
+        Self {
             root,
             manifest,
             sources,
-            entities,
+            entities: by_id,
             alias_index,
             domain_index,
-        })
+        }
     }
 
     /// Repository root used to open this dataset.

@@ -292,6 +292,15 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                         }
                     }
                 }
+                "meta" => println!(
+                    "{}",
+                    strudel_atlas::export::dataset_metadata(
+                        atlas.manifest(),
+                        atlas.len(),
+                        atlas.sources().len()
+                    )
+                ),
+                "sources" => println!("{}", strudel_atlas::export::source_catalog(atlas.sources())),
                 _ => return Err(format!("unknown export format: {format}")),
             }
             Ok(())

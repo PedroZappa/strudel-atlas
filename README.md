@@ -35,6 +35,8 @@ cargo run -- examples polymeter
 cargo run -- dataset info
 cargo run -- validate
 cargo run -- export --format json
+cargo run -- export --format meta       # version and counts for the generated artifacts
+cargo run -- export --format sources    # source catalog with licenses and attribution
 ```
 
 The binary is named `atlas`. Two global options can be set before the subcommand:
@@ -71,6 +73,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+For consumers that embed the generated dataset instead of shipping a data directory, `Atlas::from_json(&text)` and `Atlas::from_entities(vec)` build the same lookup and search indexes in memory. Such instances have no source catalog or domain index.
+
 `Atlas` also provides alias resolution (`resolve_alias`, `alias_targets`), filtered iteration (`by_type`, `by_package`, `by_category`, `by_tag`, `by_verification`, `by_domain`, `by_version`), and direct search helpers (`find_by_id`, `find_by_name`, `prefix_search`, `fuzzy_search`). Errors are explicit via `AtlasError`. See [docs/rust-api.md](docs/rust-api.md) for the API contract.
 
 ## Repository layout
@@ -82,7 +86,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 | `schemas/` | Versioned JSON Schemas for common metadata and entity types. |
 | `src/` | Library modules (`model`, `atlas`, `search`, `export`, `ingestion`, `maintenance`) and the `atlas` binary. |
 | `candidates/` | Unreviewed ingestion candidates; not part of the published dataset. `atlas candidates list` lists them. |
-| `generated/` | Reproducible, generated exports: `dataset.json`, `dataset.compact.json`, `reference.md`. Do not edit by hand. |
+| `generated/` | Reproducible, generated exports: `dataset.json`, `dataset.compact.json`, `reference.md`, `dataset.meta.json` (version and counts) and `sources.json` (licenses and attribution). Do not edit by hand. |
 | `tests/` | Unit-style fixture tests plus integration tests for loading, validation, search, CLI, exports, maintenance and performance. |
 | `docs/` | Topic documentation, the [implementation roadmap](docs/roadmap.md), and [architecture decision records](docs/decisions/README.md). |
 
@@ -98,6 +102,7 @@ The canonical data lives in `data/`; `generated/` is derived output. JSON Schema
 make help        # list all targets
 make check       # cargo check
 make test        # cargo test
+make generate    # regenerate committed exports from data/ and sources/
 make verify      # fmt-check, lint, check, test
 make doc         # build Rust API docs
 ```

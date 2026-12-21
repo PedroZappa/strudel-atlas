@@ -13,6 +13,9 @@
         "package_id": {
           "type": "string"
         },
+        "upstream_version": {
+          "type": ["string", "null"]
+        },
         "responsibility": {
           "type": ["string", "null"]
         },

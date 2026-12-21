@@ -75,3 +75,7 @@ Errors should distinguish:
 Do not panic for ordinary user-facing failures.
 
 Avoid swallowing errors or returning misleading empty results.
+
+## Implemented API
+
+The current crate exposes `Atlas::open(root)` for a directory-backed dataset and `Atlas::from_json(json)` / `Atlas::from_entities(entities)` for embedded or already-loaded entities. In-memory instances support the same ID, alias, relationship, filter and search queries, but have an empty source catalog, an empty manifest and no domain index. Exports are available as `export::{full_json, compact_json, entity_json, markdown, dataset_metadata, source_catalog}`. The intended API above remains the design target; version-aware queries and full validation are not yet implemented.

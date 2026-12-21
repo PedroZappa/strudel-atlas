@@ -147,6 +147,8 @@ pub struct PackageEntity {
     pub common: EntityCommon,
     pub package_id: String,
     #[serde(default)]
+    pub upstream_version: Option<String>,
+    #[serde(default)]
     pub responsibility: Option<String>,
     #[serde(default)]
     pub repository: Option<String>,

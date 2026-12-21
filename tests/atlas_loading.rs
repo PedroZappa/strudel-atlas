@@ -1,7 +1,8 @@
 use std::collections::BTreeSet;
+use std::fs;
 use std::path::Path;
 
-use strudel_atlas::Atlas;
+use strudel_atlas::{Atlas, SearchFilters, model::Entity};
 
 #[test]
 fn opens_canonical_dataset() {
@@ -62,4 +63,42 @@ fn no_network_and_deterministic() {
     let ids_a: BTreeSet<&str> = a.entities().keys().map(String::as_str).collect();
     let ids_b: BTreeSet<&str> = b.entities().keys().map(String::as_str).collect();
     assert_eq!(ids_a, ids_b);
+}
+
+#[test]
+fn embedded_dataset_supports_lookups_and_search() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let json = fs::read_to_string(root.join("generated/dataset.json")).unwrap();
+    let atlas = Atlas::from_json(&json).expect("parse exported dataset");
+
+    assert_eq!(atlas.len(), 91);
+    assert!(atlas.get("function.jux").is_some());
+    assert!(atlas.resolve_alias("s").is_some());
+    assert!(!atlas.related("function.jux").is_empty());
+    assert!(!atlas.search("jux", &SearchFilters::default(), 5).is_empty());
+}
+
+#[test]
+fn from_entities_matches_file_loader() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let disk = Atlas::open(root).expect("open dataset");
+    let entities: Vec<Entity> = disk.entities().values().cloned().collect();
+    let memory = Atlas::from_entities(entities);
+
+    assert_eq!(memory.len(), disk.len());
+    assert_eq!(memory.aliases().len(), disk.aliases().len());
+    assert_eq!(
+        memory.by_package("core").len(),
+        disk.by_package("core").len()
+    );
+    assert_eq!(
+        memory.related("function.cat").len(),
+        disk.related("function.cat").len()
+    );
+}
+
+#[test]
+fn from_json_rejects_non_dataset_payloads() {
+    assert!(Atlas::from_json("{}").is_err());
+    assert!(Atlas::from_json("[]not-json").is_err());
 }

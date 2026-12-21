@@ -49,7 +49,7 @@ D = $(shell tput sgr0 2>/dev/null)
 _SUCCESS = [$(GRN)SUCCESS$(D)]
 _INFO    = [$(BLU)INFO$(D)]
 
-.PHONY: all build check test fmt fmt-check lint doc clean verify ci docs help
+.PHONY: all build check test fmt fmt-check lint doc generate clean verify ci docs help
 
 #==============================================================================#
 #                                  RULES                                       #
@@ -109,6 +109,16 @@ doc:	## Build Rust API documentation
 docs:	## List project documentation in docs/
 	@echo "$(YEL)Documentation in $(DOCS_DIR):$(D)"
 	@find "$(DOCS_DIR)" -name '*.md' | sort
+
+generate: build	## Regenerate committed export artifacts from canonical data
+	@echo "$(YEL)Generating exports...$(D)"
+	@mkdir -p generated
+	@$(CARGO) run --quiet -- --root "$(CURDIR)" export --format json > generated/dataset.json
+	@$(CARGO) run --quiet -- --root "$(CURDIR)" export --format compact-json > generated/dataset.compact.json
+	@$(CARGO) run --quiet -- --root "$(CURDIR)" export --format markdown > generated/reference.md
+	@$(CARGO) run --quiet -- --root "$(CURDIR)" export --format meta > generated/dataset.meta.json
+	@$(CARGO) run --quiet -- --root "$(CURDIR)" export --format sources > generated/sources.json
+	@echo "$(YEL)* $(_SUCCESS) Exports regenerated$(D)"
 
 ##@ Utility Rules 🛠
 
