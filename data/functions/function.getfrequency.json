@@ -2,26 +2,32 @@
   "id": "function.getfrequency",
   "entity_type": "function",
   "name": "getFrequency",
-  "description": "Strudel function `getFrequency` from the pattern package with documented parameters.",
+  "description": "Given a hap, returns the frequency of the note or freq, if defined Given a note, returns the frequency of that note getFreq('c3') Given a midi note number, returns the frequency of that midi note getFreq('c3')",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "getFreq"
   ],
   "categories": [
-    "pitch"
+    "pitch",
+    "pattern"
   ],
   "tags": [
-    "pitch"
+    "pitch",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -42,7 +48,7 @@
     {
       "name": "hap",
       "parameter_type": "Hap | note",
-      "description": "`hap` accepts Hap | note.",
+      "description": "input",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "number",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "i(\"4 8 9 10 - - 5 7 9 11 - -\").tune(\"tranh3\")\n.mul(getFreq('c3'))\n.freq().clip(.5).room(1)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

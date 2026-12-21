@@ -2,22 +2,28 @@
   "id": "method.distort",
   "entity_type": "method",
   "name": "distort",
-  "description": "Strudel pattern method `distort` from the core package with documented parameters.",
+  "description": "Wave shaping distortion. CAUTION: it can get loud. Second option in optional array syntax (ex: \".9:.5\") applies a postgain to the output. Third option sets the waveshaping type. Most useful values are usually between 0 and 10 (depending on source gain). If you are feeling adventurous, you can turn it up to 11 and beyond ;)",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "dist"
   ],
   "categories": [
     "distortion",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "distortion",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "distortion",
       "parameter_type": "number | Pattern",
-      "description": "`distortion` accepts number | Pattern.",
+      "description": "amount of distortion to apply",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,7 +60,7 @@
     {
       "name": "volume",
       "parameter_type": "number | Pattern",
-      "description": "`volume` accepts number | Pattern.",
+      "description": "linear postgain of the distortion",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -64,7 +70,7 @@
     {
       "name": "type",
       "parameter_type": "number | string",
-      "description": "`type` accepts number | string.",
+      "description": "type of distortion to apply",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -74,5 +80,24 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd [~ bd] sd,hh*8\").distort(\"<0 2 3 10:.5>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "note(\"d1!8\").s(\"sine\").penv(36).pdecay(.12).decay(.23).distort(\"8:.4\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "s(\"bd:4*4\").bank(\"tr808\").distort(\"3:0.5:diode\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

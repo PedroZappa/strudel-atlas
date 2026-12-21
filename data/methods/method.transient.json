@@ -2,18 +2,24 @@
   "id": "method.transient",
   "entity_type": "method",
   "name": "transient",
-  "description": "Strudel pattern method `transient` from the core package with documented parameters.",
+  "description": "Transient shaper. Gives independent control over the emphasis on transients and sustains",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "attack",
       "parameter_type": "number | Pattern",
-      "description": "`attack` accepts number | Pattern.",
+      "description": "Emphasis on transients; between -1 (deaccentuate) and 1 (accentuate)",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "sustain",
       "parameter_type": "number | Pattern",
-      "description": "`sustain` accepts number | Pattern.",
+      "description": "Emphasis on the sustains; between -1 (deaccentuate) and 1 (accentuate)",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,5 +66,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd\").transient(\"<-1 -0.5 0 0.5 1>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "s(\"hh*16\").bank(\"tr909\").transient(\"<-1:1 1:-1>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

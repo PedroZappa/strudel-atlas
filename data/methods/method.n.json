@@ -2,22 +2,28 @@
   "id": "method.n",
   "entity_type": "method",
   "name": "n",
-  "description": "Strudel pattern method `n` from the core package with documented parameters.",
+  "description": "Selects the given index: for samples, it picks the sample by index, with wrap around for scales, it picks the scale degree for voicings, it picks the voice index",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "superdough",
     "samples",
-    "tonal"
+    "tonal",
+    "core"
   ],
   "tags": [
     "superdough",
     "samples",
-    "tonal"
+    "tonal",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "value",
       "parameter_type": "number | Pattern",
-      "description": "`value` accepts number | Pattern.",
+      "description": "sample index starting from 0",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd [~ bd] sd,hh*6\").n(\"<0 1>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -2,20 +2,26 @@
   "id": "method.speed",
   "entity_type": "method",
   "name": "speed",
-  "description": "Strudel pattern method `speed` from the core package with documented parameters.",
+  "description": "Changes the speed of sample playback, i.e. a cheap way of changing pitch.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "pitch",
-    "samples"
+    "samples",
+    "core"
   ],
   "tags": [
     "pitch",
-    "samples"
+    "samples",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "speed",
       "parameter_type": "number | Pattern",
-      "description": "`speed` accepts number | Pattern.",
+      "description": "inf to inf, negative numbers play the sample backwards.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd*6\").speed(\"1 2 4 1 -2 -4\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "speed(\"1 1.5*2 [2 1.1]\").s(\"piano\").clip(1)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

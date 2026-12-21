@@ -2,18 +2,24 @@
   "id": "function.samples",
   "entity_type": "function",
   "name": "samples",
-  "description": "Strudel function `samples` from the superdough package.",
+  "description": "Loads a collection of samples to use with s",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "samples"
+    "samples",
+    "superdough"
   ],
   "tags": [
-    "samples"
+    "samples",
+    "superdough"
   ],
   "package": "superdough",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -39,5 +45,18 @@
   "parameters": [],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "samples('github:tidalcycles/dirt-samples');\ns(\"[bd ~]*2, [~ hh]*2, ~ sd\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "samples({\n bd: '808bd/BD0000.WAV',\n sd: '808sd/SD0010.WAV'\n }, 'https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/master/');\ns(\"[bd ~]*2, [~ hh]*2, ~ sd\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

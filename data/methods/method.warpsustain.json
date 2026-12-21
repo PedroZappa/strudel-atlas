@@ -2,24 +2,30 @@
   "id": "method.warpsustain",
   "entity_type": "method",
   "name": "warpsustain",
-  "description": "Strudel pattern method `warpsustain` from the core package with documented parameters.",
+  "description": "Sustain time of the wavetable oscillator's warp envelope",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "warpsus"
   ],
   "categories": [
     "wavetable",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "wavetable",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -46,7 +52,7 @@
     {
       "name": "gain",
       "parameter_type": "number | Pattern",
-      "description": "`gain` accepts number | Pattern.",
+      "description": "sustain level (0 to 1)",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -2,24 +2,30 @@
   "id": "function.squeeze",
   "entity_type": "function",
   "name": "squeeze",
-  "description": "Strudel function `squeeze` from the pattern package with documented parameters.",
+  "description": "Pick from the list of values (or patterns of values) via the index using the given pattern of integers. The selected pattern will be compressed to fit the duration of the selecting event",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "combiners"
+    "combiners",
+    "pattern"
   ],
   "tags": [
-    "combiners"
+    "combiners",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": "`pat` accepts Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "xs",
       "parameter_type": "*",
-      "description": "`xs` accepts *.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,5 +66,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(squeeze(\"<0@2 [1!2] 2>\", [\"g a\", \"f g f g\" , \"g a c d\"]))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

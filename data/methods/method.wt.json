@@ -2,22 +2,28 @@
   "id": "method.wt",
   "entity_type": "method",
   "name": "wt",
-  "description": "Strudel pattern method `wt` from the core package with documented parameters.",
+  "description": "Position in the wavetable of the wavetable oscillator",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "wavetablePosition"
   ],
   "categories": [
     "wavetable",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "wavetable",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "position",
       "parameter_type": "number | Pattern",
-      "description": "`position` accepts number | Pattern.",
+      "description": "Position in the wavetable from 0 to 1",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"wt_digital\").seg(8).note(\"F1\").wt(\"0 0.25 0.5 0.75 1\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

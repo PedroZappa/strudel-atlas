@@ -2,24 +2,30 @@
   "id": "method.tag",
   "entity_type": "method",
   "name": "tag",
-  "description": "Strudel pattern method `tag` from the pattern package with documented parameters.",
+  "description": "Tags each Hap with an identifier. Good for filtering. The function populates Hap.context.tags (Array).",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "tag",
       "parameter_type": "string",
-      "description": "`tag` accepts string.",
+      "description": "anything unique",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"saw!16\").note(\"F1\")\n  .lpf(tri.range(40, 80).slow(4)).lpenv(5).lpq(4).lpd(0.15)\n  .when(rand.late(0.1).gte(0.5), x => x.transpose(\"12\").tag('altered'))\n  .when(rand.late(0.2).gte(0.5), x => x.s(\"square\").tag('altered'))\n  .when(\"<0 1>\", x => x.filter((hap) => hap.hasTag('altered')))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

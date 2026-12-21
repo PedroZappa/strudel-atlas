@@ -2,24 +2,30 @@
   "id": "function.setdefaultjoin",
   "entity_type": "function",
   "name": "setDefaultJoin",
-  "description": "Strudel function `setDefaultJoin` from the pattern package with documented parameters.",
+  "description": "Sets the default method of combining events from two patterns (aka alignment ) in Strudel. The default method is 'in', meaning that patterns to the left will (typically) dictate the event timings when combined with patterns to the right. By changing alignment to 'out', the opposite will happen. With 'mix', they will combine their event timings. Note that we say the default method, because alignments can also be set explicitly with calls like 'add.mix', 'set.squeeze', etc.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "combiners"
+    "combiners",
+    "pattern"
   ],
   "tags": [
-    "combiners"
+    "combiners",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "alignment",
       "parameter_type": "string",
-      "description": "`alignment` accepts string.",
+      "description": "Default join method to use. Options: 'in', 'out', 'mix', 'squeeze', 'squeezeout', 'reset', 'restart', 'poly'",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "setDefaultJoin('mix') // also try 'in', 'out', 'squeeze', etc.\ns(\"saw\").vel(\"1 0.5\").note(\"F A C E\").delay(\"0 0.2 0.3\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

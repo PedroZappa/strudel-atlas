@@ -2,24 +2,30 @@
   "id": "method.fx",
   "entity_type": "method",
   "name": "FX",
-  "description": "Strudel pattern method `FX` from the pattern package with documented parameters.",
+  "description": "Establishes an FX chain. Can be called by chaining .FX(fx1).FX(fx2).. calls and/or in a single .FX(fx1, fx2, ..) call. The fx1, .. are patterns which establish the controls of the given effect. See examples.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "superdough"
+    "superdough",
+    "pattern"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "effects",
       "parameter_type": "any",
-      "description": "`effects` accepts any.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "$: s(\"[sbd <hh [bd | lt | oh]>]*4\").dec(.4)\n  .FX(\n    phaser(0.5).gain(2),\n    bpf(800),\n    distort(1.3),\n    room(0.2),\n    delay(0.5).gain(1.25),\n    distort(0.3),\n  ).fxr(1.7) // sets release time of effects (like delay)",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "$: s(\"saw\").fm(0.5)\n  .delay(0.3) // outer effects are applied *last*\n  .FX(coarse(4)) // first coarse\n  .FX(lpf(500).lpe(4).lpa(1).lpd(2)) // then lpf\n  .FX(distort(1)) // then distort",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

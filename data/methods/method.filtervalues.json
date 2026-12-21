@@ -2,24 +2,30 @@
   "id": "method.filtervalues",
   "entity_type": "method",
   "name": "filterValues",
-  "description": "Strudel pattern method `filterValues` from the pattern package with documented parameters.",
+  "description": "As with {@link Pattern#filterHaps}, but the function is applied to values inside haps.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "internals"
+    "internals",
+    "pattern"
   ],
   "tags": [
-    "internals"
+    "internals",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "value_test",
       "parameter_type": "function",
-      "description": "`value_test` accepts function.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "const drums = s(\"bd sd bd sd\")\nkick: drums.filterValues((v) => v.s === 'bd').duck(2)\nsnare: drums.filterValues((v) => v.s === 'sd')\nbass: s(\"saw!4\").note(\"G#1\").lpf(80).lpenv(4).orbit(2)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

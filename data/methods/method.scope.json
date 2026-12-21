@@ -2,20 +2,26 @@
   "id": "method.scope",
   "entity_type": "method",
   "name": "scope",
-  "description": "Strudel pattern method `scope` from the webaudio package with documented parameters.",
+  "description": "Renders an oscilloscope for the time domain of the audio signal.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "tscope"
   ],
   "categories": [
-    "visualization"
+    "visualization",
+    "webaudio"
   ],
   "tags": [
-    "visualization"
+    "visualization",
+    "webaudio"
   ],
   "package": "webaudio",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "config",
       "parameter_type": "object",
-      "description": "`config` accepts object.",
+      "description": "optional config with options:",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,7 +58,7 @@
     {
       "name": "align",
       "parameter_type": "boolean",
-      "description": "`align` accepts boolean.",
+      "description": "if 1, the scope will be aligned to the first zero crossing. defaults to 1",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -62,7 +68,7 @@
     {
       "name": "color",
       "parameter_type": "string",
-      "description": "`color` accepts string.",
+      "description": "line color as hex or color name. defaults to white.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -72,7 +78,7 @@
     {
       "name": "thickness",
       "parameter_type": "number",
-      "description": "`thickness` accepts number.",
+      "description": "line thickness. defaults to 3",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -82,7 +88,7 @@
     {
       "name": "scale",
       "parameter_type": "number",
-      "description": "`scale` accepts number.",
+      "description": "scales the y-axis. Defaults to 0.25",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -92,7 +98,7 @@
     {
       "name": "pos",
       "parameter_type": "number",
-      "description": "`pos` accepts number.",
+      "description": "y-position relative to screen height. 0 = top, 1 = bottom of screen",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -102,7 +108,7 @@
     {
       "name": "trigger",
       "parameter_type": "number",
-      "description": "`trigger` accepts number.",
+      "description": "amplitude value that is used to align the scope. defaults to 0.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -112,5 +118,12 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"sawtooth\")._scope()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

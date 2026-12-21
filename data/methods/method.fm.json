@@ -2,22 +2,28 @@
   "id": "method.fm",
   "entity_type": "method",
   "name": "fm",
-  "description": "Strudel pattern method `fm` from the core package with documented parameters.",
+  "description": "Sets the Frequency Modulation of the synth. Controls the modulation index, which defines the brightness of the sound. A number may be added afterwards to control the modulation index of any of the 8 individual FMs (e.g. fm3 ). Also, FMs may be routed into each other with matrix commands like fm13 , which would send fm1 back into fm3",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "fmi"
   ],
   "categories": [
     "fm",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "fm",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "brightness",
       "parameter_type": "number | Pattern",
-      "description": "`brightness` accepts number | Pattern.",
+      "description": "modulation index",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,18 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c e g b g e\")\n.fm(\"<0 1 2 8 32>\")\n._scope()",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "s(\"sine\").note(\"F1\").seg(8)\n .fm(4).fm2(rand.mul(4)).fm3(saw.mul(8).slow(8))\n .fmh(1.06).fmh2(10).fmh3(0.1)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

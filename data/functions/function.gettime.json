@@ -2,18 +2,24 @@
   "id": "function.gettime",
   "entity_type": "function",
   "name": "getTime",
-  "description": "Strudel function `getTime` from the core package.",
+  "description": "Get the current cycle time as a number",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "internals"
+    "internals",
+    "core"
   ],
   "tags": [
-    "internals"
+    "internals",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [

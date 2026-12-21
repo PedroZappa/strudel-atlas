@@ -2,24 +2,30 @@
   "id": "method.hpattack",
   "entity_type": "method",
   "name": "hpattack",
-  "description": "Strudel pattern method `hpattack` from the core package with documented parameters.",
+  "description": "Sets the attack duration for the highpass filter envelope.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "hpa"
   ],
   "categories": [
     "filter",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "filter",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -46,7 +52,7 @@
     {
       "name": "attack",
       "parameter_type": "number | Pattern",
-      "description": "`attack` accepts number | Pattern.",
+      "description": "time of the highpass filter envelope",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -56,5 +62,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c2 e2 f2 g2\")\n.sound('sawtooth')\n.hpf(500)\n.hpa(\"<.5 .25 .1 .01>/4\")\n.hpenv(4)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

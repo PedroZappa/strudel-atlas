@@ -2,16 +2,22 @@
   "id": "function.renderpatternaudioinchunks",
   "entity_type": "function",
   "name": "renderPatternAudioInChunks",
-  "description": "Strudel function `renderPatternAudioInChunks` from the webaudio package with documented parameters.",
+  "description": "Renders a whole pattern to an OfflineAudioContext in small chunks. Rendering in chunks provides better rendering performance by keeping the overall audio graph smaller. Not suppoerted on Firefox",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "api"
+    "untagged"
   ],
-  "tags": [],
+  "tags": [
+    "untagged"
+  ],
   "package": "webaudio",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -38,7 +44,7 @@
     {
       "name": "audioContext",
       "parameter_type": "OfflineAudioContext",
-      "description": "`audioContext` accepts OfflineAudioContext.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -48,7 +54,7 @@
     {
       "name": "pattern",
       "parameter_type": "Pattern",
-      "description": "`pattern` accepts Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -58,7 +64,7 @@
     {
       "name": "checkpoints",
       "parameter_type": "Array.<ExportCheckpoint>",
-      "description": "`checkpoints` accepts Array.<ExportCheckpoint>.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

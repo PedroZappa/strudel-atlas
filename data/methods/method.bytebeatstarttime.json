@@ -2,20 +2,26 @@
   "id": "method.bytebeatstarttime",
   "entity_type": "method",
   "name": "byteBeatStartTime",
-  "description": "Strudel pattern method `byteBeatStartTime` from the core package with documented parameters.",
+  "description": "Create byte beats with custom expressions",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "bbst"
   ],
   "categories": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "byteBeatStartTime",
       "parameter_type": "number | Pattern",
-      "description": "`byteBeatStartTime` accepts number | Pattern.",
+      "description": "in samples (t)",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c3!8\".add(\"{0 0 12 0 7 5 3}%8\")).s(\"bytebeat:5\").bbst(\"<3 1>\".mul(10000))._scope()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

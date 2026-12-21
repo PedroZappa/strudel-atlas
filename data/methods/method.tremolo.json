@@ -2,24 +2,30 @@
   "id": "method.tremolo",
   "entity_type": "method",
   "name": "tremolo",
-  "description": "Strudel pattern method `tremolo` from the core package with documented parameters.",
+  "description": "Modulate the amplitude of a sound with a continuous waveform",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "trem"
   ],
   "categories": [
     "amplitude",
     "lfo",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "amplitude",
     "lfo",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -46,7 +52,7 @@
     {
       "name": "speed",
       "parameter_type": "number | Pattern",
-      "description": "`speed` accepts number | Pattern.",
+      "description": "modulation speed in HZ",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -56,5 +62,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"d d d# d\".fast(4)).s(\"supersaw\").tremolo(\"<3 2 100> \").tremoloskew(\"<.5>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

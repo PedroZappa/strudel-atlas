@@ -2,23 +2,29 @@
   "id": "method.bpf",
   "entity_type": "method",
   "name": "bpf",
-  "description": "Strudel pattern method `bpf` from the core package with documented parameters.",
+  "description": "Sets the center frequency of the b and- p ass f ilter. When using mininotation, you can also optionally supply the 'bpq' parameter separated by ':'.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "bandf",
     "bp"
   ],
   "categories": [
     "filter",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "filter",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -45,7 +51,7 @@
     {
       "name": "frequency",
       "parameter_type": "number | Pattern",
-      "description": "`frequency` accepts number | Pattern.",
+      "description": "center frequency",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,5 +61,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd [~ bd] sd,hh*6\").bpf(\"<1000 2000 4000 8000>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

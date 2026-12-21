@@ -2,22 +2,28 @@
   "id": "method.detune",
   "entity_type": "method",
   "name": "detune",
-  "description": "Strudel pattern method `detune` from the core package with documented parameters.",
+  "description": "Set detune for stacked voices of supported oscillators.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "det"
   ],
   "categories": [
     "pitch",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "pitch",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "amount",
       "parameter_type": "number | Pattern",
-      "description": "`amount` accepts number | Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"d f a a# a d3\").fast(2).s(\"supersaw\").detune(\"<.1 .2 .5 24.1>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

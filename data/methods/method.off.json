@@ -2,24 +2,30 @@
   "id": "method.off",
   "entity_type": "method",
   "name": "off",
-  "description": "Strudel pattern method `off` from the pattern package with documented parameters.",
+  "description": "Superimposes the function result on top of the original pattern, delayed by the given time.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "time",
       "parameter_type": "Pattern | number",
-      "description": "`time` accepts Pattern | number.",
+      "description": "offset time",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": "`func` accepts function.",
+      "description": "function to apply",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,5 +66,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "\"c3 eb3 g3\".off(1/8, x=>x.add(7)).note()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

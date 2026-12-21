@@ -2,20 +2,26 @@
   "id": "function.juxflipby",
   "entity_type": "function",
   "name": "juxFlipBy",
-  "description": "Strudel function `juxFlipBy` from the core package.",
+  "description": "Like juxBy, except it flips the ears each cycle.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "juxflipby",
     "fluxBy",
     "fluxby"
   ],
   "categories": [
-    "api"
+    "untagged"
   ],
-  "tags": [],
+  "tags": [
+    "untagged"
+  ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -41,5 +47,12 @@
   "parameters": [],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd lt [~ ht] mt cp ~ bd hh\").juxFlipBy(\".8\", rev)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

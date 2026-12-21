@@ -2,16 +2,22 @@
   "id": "function.calculatecontextlength",
   "entity_type": "function",
   "name": "calculateContextLength",
-  "description": "Strudel function `calculateContextLength` from the webaudio package with documented parameters.",
+  "description": "Calculate the context length in number of samples based on a list of checkpoints and the samplerate per second.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "api"
+    "untagged"
   ],
-  "tags": [],
+  "tags": [
+    "untagged"
+  ],
   "package": "webaudio",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -38,7 +44,7 @@
     {
       "name": "checkpoints",
       "parameter_type": "Array.<ExportCheckpoint>",
-      "description": "`checkpoints` accepts Array.<ExportCheckpoint>.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -48,7 +54,7 @@
     {
       "name": "sampleRate",
       "parameter_type": "number",
-      "description": "`sampleRate` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

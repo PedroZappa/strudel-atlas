@@ -2,20 +2,26 @@
   "id": "method.clip",
   "entity_type": "method",
   "name": "clip",
-  "description": "Strudel pattern method `clip` from the core package with documented parameters.",
+  "description": "Multiplies the duration with the given number. Also cuts samples off at the end if they exceed the duration.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "legato"
   ],
   "categories": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "factor",
       "parameter_type": "number | Pattern",
-      "description": "`factor` accepts number | Pattern.",
+      "description": "= 0",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c a f e\").s(\"piano\").clip(\"<.5 1 2>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

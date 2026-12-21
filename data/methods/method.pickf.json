@@ -2,26 +2,32 @@
   "id": "method.pickf",
   "entity_type": "method",
   "name": "pickF",
-  "description": "Strudel pattern method `pickF` from the pattern package with documented parameters.",
+  "description": "pickF lets you use a pattern of numbers to pick which function to apply to another pattern.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "combiners",
-    "functional"
+    "functional",
+    "pattern"
   ],
   "tags": [
     "combiners",
-    "functional"
+    "functional",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -42,7 +48,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": "`pat` accepts Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,7 +58,7 @@
     {
       "name": "lookup",
       "parameter_type": "Pattern",
-      "description": "`lookup` accepts Pattern.",
+      "description": "a pattern of indices or names",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -62,7 +68,7 @@
     {
       "name": "lookup",
       "parameter_type": "Array.<function()> | object",
-      "description": "`lookup` accepts Array.<function()> | object.",
+      "description": "the array or lookup object of functions from which to pull",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -72,5 +78,24 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd [rim hh]\").pickF(\"<0 1 2>\", [rev,jux(rev),fast(2)])",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "note(\"<c2 d2>(3,8)\").s(\"square\")\n.pickF(\"<0 2> 1\", [jux(rev), fast(2), x=>x.lpf(800)])",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "note(\"<c2 d2>(3,8)\").s(\"square\")\n.pickF(\"<jr l> f\", { jr:jux(rev), f:fast(2), l:x=>x.lpf(800) })",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -2,24 +2,30 @@
   "id": "method.rangex",
   "entity_type": "method",
   "name": "rangex",
-  "description": "Strudel pattern method `rangex` from the pattern package.",
+  "description": "Assumes a numerical pattern, containing unipolar values in the range 0 .. 1 Returns a new pattern with values scaled to the given min/max range, following an exponential curve.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "math"
+    "math",
+    "pattern"
   ],
   "tags": [
-    "math"
+    "math",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -39,5 +45,12 @@
   "parameters": [],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"[bd sd]*2,hh*8\")\n.cutoff(sine.rangex(500,4000))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

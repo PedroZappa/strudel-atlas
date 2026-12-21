@@ -2,24 +2,30 @@
   "id": "method.reset",
   "entity_type": "method",
   "name": "reset",
-  "description": "Strudel pattern method `reset` from the pattern package with documented parameters.",
+  "description": "Resets the pattern to the start of the cycle for each onset of the reset pattern.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "args",
       "parameter_type": "any",
-      "description": "`args` accepts any.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"[<bd lt> sd]*2, hh*8\").reset(\"<x@3 x(5,8)>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -2,26 +2,32 @@
   "id": "method.filterwhen",
   "entity_type": "method",
   "name": "filterWhen",
-  "description": "Strudel pattern method `filterWhen` from the pattern package with documented parameters.",
+  "description": "Filters haps by their begin time",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "temporal",
-    "functional"
+    "functional",
+    "pattern"
   ],
   "tags": [
     "temporal",
-    "functional"
+    "functional",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -42,7 +48,7 @@
     {
       "name": "test",
       "parameter_type": "function",
-      "description": "`test` accepts function.",
+      "description": "function to test Hap.whole.begin",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "oneCycle: s(\"bd*4\").filterWhen((t) => t < 1)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

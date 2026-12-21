@@ -2,22 +2,28 @@
   "id": "method.velocity",
   "entity_type": "method",
   "name": "velocity",
-  "description": "Strudel pattern method `velocity` from the core package.",
+  "description": "Sets the velocity from 0 to 1. Is multiplied together with gain.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "vel"
   ],
   "categories": [
     "amplitude",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "amplitude",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -43,5 +49,12 @@
   "parameters": [],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"hh*8\")\n.gain(\".4!2 1 .4!2 1 .4 1\")\n.velocity(\".4 1\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

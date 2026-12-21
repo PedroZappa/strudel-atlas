@@ -2,22 +2,28 @@
   "id": "method.bpq",
   "entity_type": "method",
   "name": "bpq",
-  "description": "Strudel pattern method `bpq` from the core package with documented parameters.",
+  "description": "Sets the b and- p ass q -factor (resonance).",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "bandq"
   ],
   "categories": [
     "filter",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "filter",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "q",
       "parameter_type": "number | Pattern",
-      "description": "`q` accepts number | Pattern.",
+      "description": "q factor",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd [~ bd] sd\").bpf(500).bpq(\"<0 1 2 3>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -2,18 +2,24 @@
   "id": "method.writeoutputs",
   "entity_type": "method",
   "name": "writeOutputs",
-  "description": "Strudel pattern method `writeOutputs` from the superdough package with documented parameters.",
+  "description": "Write next web audio block from output buffers",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "internals"
+    "internals",
+    "superdough"
   ],
   "tags": [
-    "internals"
+    "internals",
+    "superdough"
   ],
   "package": "superdough",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "outputs",
       "parameter_type": "*",
-      "description": "`outputs` accepts *.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

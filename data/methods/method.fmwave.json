@@ -2,20 +2,26 @@
   "id": "method.fmwave",
   "entity_type": "method",
   "name": "fmwave",
-  "description": "Strudel pattern method `fmwave` from the core package with documented parameters.",
+  "description": "Waveform of the fm modulator A number may be added afterwards to control the waveform any of the 8 individual FMs (e.g. fmwave6 )",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "fm",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "fm",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "wave",
       "parameter_type": "number | Pattern",
-      "description": "`wave` accepts number | Pattern.",
+      "description": "waveform",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,18 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "n(\"0 1 2 3\".fast(4)).scale(\"d:minor\").s(\"sine\").fmwave(\"<sine square sawtooth crackle>\").fm(4).fmh(2.01)",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "n(\"0 1 2 3\".fast(4)).chord(\"<Dm Am F G>\").voicing().s(\"sawtooth\").fmwave(\"brown\").fm(.6)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

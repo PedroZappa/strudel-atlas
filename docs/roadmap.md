@@ -14,7 +14,7 @@ Short index of active and blocked work. The authoritative specification is [`../
 
 Phases 0–10 and 12–16 are complete; see the [archive](roadmap-archive.md). Phase 11 (external integrations) was intentionally deferred: integrations are owned by consumer projects, not Atlas core.
 
-The canonical dataset has 606 entities across 11 domains from 16 recorded sources; all entity records are `documentation_derived` except the pinned `superdough` package record, which is `source_verified`. The 514 candidates from the pinned JSDoc extract were promoted with `atlas candidates promote --apply` after validation; `candidates/` is now empty. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy, type-check and 78 tests).
+The canonical dataset has 652 entities across 11 domains from 18 recorded sources; entity records are `documentation_derived`, while pinned package records for `superdough` and `pattern` are `source_verified`. The 514 candidates from the pinned JSDoc extract were promoted with `atlas candidates promote --apply` after validation, and 501 records were later refreshed with bounded upstream prose and examples carrying per-entity attribution. `candidates/` is now empty. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy, type-check and 79 tests).
 
 ## Active work
 
@@ -43,4 +43,6 @@ No active implementation item. The next decisions and deferred items are listed 
 | 16 — consumer readiness | 2026-12-21 | [roadmap-archive.md](roadmap-archive.md) |
 | A-01 — forward-compatible loading | 2026-12-21 | model fixtures and mixed-dataset loading tests; [data-model.md](data-model.md) |
 | A-02 — pinned-source ingestion | 2026-12-21 | `tests/ingestion.rs`, 514 generated candidates; [ingestion.md](ingestion.md) |
-| A-03 — candidate promotion | 2026-12-21 | 514 candidates validated and promoted; 606-entity dataset |
+| A-03 — candidate promotion | 2026-12-21 | 514 candidates validated and promoted |
+| A-04 — latest docs refresh | 2026-12-21 | 45 new entities and 501 field updates; 652-entity dataset |
+| A-05 — credited upstream prose | 2026-12-21 | 501 records with bounded prose/examples and `attribution`; [provenance.md](provenance.md) |

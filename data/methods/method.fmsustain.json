@@ -2,24 +2,30 @@
   "id": "method.fmsustain",
   "entity_type": "method",
   "name": "fmsustain",
-  "description": "Strudel pattern method `fmsustain` from the core package with documented parameters.",
+  "description": "Sustain level for the FM envelope: how much modulation is applied after the decay phase A number may be added afterwards to control the sustain of the envelope of any of the 8 individual FMs (e.g. fmsus7 )",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "fmsus"
   ],
   "categories": [
     "fm",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "fm",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -46,7 +52,7 @@
     {
       "name": "level",
       "parameter_type": "number | Pattern",
-      "description": "`level` accepts number | Pattern.",
+      "description": "sustain level",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -56,5 +62,12 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c e g b g e\")\n.fm(4)\n.fmdecay(.1)\n.fmsustain(\"<1 .75 .5 0>\")\n._scope()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

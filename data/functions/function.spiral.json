@@ -2,18 +2,24 @@
   "id": "function.spiral",
   "entity_type": "function",
   "name": "spiral",
-  "description": "Strudel function `spiral` from the draw package with documented parameters.",
+  "description": "Displays a spiral visual.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "visualization"
+    "visualization",
+    "draw"
   ],
   "tags": [
-    "visualization"
+    "visualization",
+    "draw"
   ],
   "package": "draw",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "options",
       "parameter_type": "object",
-      "description": "`options` accepts object.",
+      "description": "Object containing all the optional following parameters as key value pairs:",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "options.stretch",
       "parameter_type": "number",
-      "description": "`options.stretch` accepts number.",
+      "description": "controls the rotations per cycle ratio, where 1 = 1 cycle / 360 degrees",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +66,7 @@
     {
       "name": "options.size",
       "parameter_type": "number",
-      "description": "`options.size` accepts number.",
+      "description": "the diameter of the spiral",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -70,7 +76,7 @@
     {
       "name": "options.thickness",
       "parameter_type": "number",
-      "description": "`options.thickness` accepts number.",
+      "description": "line thickness",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -80,7 +86,7 @@
     {
       "name": "options.cap",
       "parameter_type": "string",
-      "description": "`options.cap` accepts string.",
+      "description": "style of line ends: butt (default), round, square",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -90,7 +96,7 @@
     {
       "name": "options.inset",
       "parameter_type": "string",
-      "description": "`options.inset` accepts string.",
+      "description": "number of rotations before spiral starts (default 3)",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -100,7 +106,7 @@
     {
       "name": "options.playheadColor",
       "parameter_type": "string",
-      "description": "`options.playheadColor` accepts string.",
+      "description": "color of playhead, defaults to white",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -110,7 +116,7 @@
     {
       "name": "options.playheadLength",
       "parameter_type": "number",
-      "description": "`options.playheadLength` accepts number.",
+      "description": "length of playhead in rotations, defaults to 0.02",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -120,5 +126,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c2 a2 eb2\")\n.euclid(5,8)\n.s('sawtooth')\n.lpenv(4).lpf(300)\n._spiral({ steady: .96 })",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

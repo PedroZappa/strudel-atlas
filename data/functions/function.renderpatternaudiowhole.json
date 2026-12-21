@@ -2,16 +2,22 @@
   "id": "function.renderpatternaudiowhole",
   "entity_type": "function",
   "name": "renderPatternAudioWhole",
-  "description": "Strudel function `renderPatternAudioWhole` from the webaudio package with documented parameters.",
+  "description": "Renders a whole pattern to an OfflineAudioContext in one go.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "api"
+    "untagged"
   ],
-  "tags": [],
+  "tags": [
+    "untagged"
+  ],
   "package": "webaudio",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -38,7 +44,7 @@
     {
       "name": "audioContext",
       "parameter_type": "OfflineAudioContext",
-      "description": "`audioContext` accepts OfflineAudioContext.",
+      "description": "The OfflineAudioContext to render to",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -48,7 +54,7 @@
     {
       "name": "pattern",
       "parameter_type": "Pattern",
-      "description": "`pattern` accepts Pattern.",
+      "description": "The pattern to render",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -58,7 +64,7 @@
     {
       "name": "checkpoints",
       "parameter_type": "Array.<ExportCheckpoint>",
-      "description": "`checkpoints` accepts Array.<ExportCheckpoint>.",
+      "description": "A list of checkpoints indicating the cps changes throughout the song",
       "required": true,
       "default": null,
       "pattern_compatible": null,

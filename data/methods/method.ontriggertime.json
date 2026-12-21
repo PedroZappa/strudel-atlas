@@ -2,18 +2,24 @@
   "id": "method.ontriggertime",
   "entity_type": "method",
   "name": "onTriggerTime",
-  "description": "Strudel pattern method `onTriggerTime` from the core package with documented parameters.",
+  "description": "make something happen on event time uses browser timeout which is innacurate for audio tasks",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "external_io"
+    "external_io",
+    "core"
   ],
   "tags": [
-    "external_io"
+    "external_io",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": "`func` accepts function.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd!8\").onTriggerTime((hap) => {console.log(hap)})",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

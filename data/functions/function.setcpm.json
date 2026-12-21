@@ -2,18 +2,24 @@
   "id": "function.setcpm",
   "entity_type": "function",
   "name": "setcpm",
-  "description": "Strudel function `setcpm` from the core package with documented parameters.",
+  "description": "Changes the global tempo to the given cycles per minute",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "core"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "cpm",
       "parameter_type": "number",
-      "description": "`cpm` accepts number.",
+      "description": "cycles per minute",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "setcpm(140/4) // =140 bpm in 4/4\n$: s(\"bd*4,[- sd]*2\").bank('tr707')",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

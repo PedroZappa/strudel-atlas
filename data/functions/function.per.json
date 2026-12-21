@@ -2,26 +2,32 @@
   "id": "function.per",
   "entity_type": "function",
   "name": "per",
-  "description": "Strudel function `per` from the pattern package.",
+  "description": "A pattern measuring the 'shortness' of events, or in other words, the duration of pattern events, in events per cycle. per doesn't have structure itself, but takes structure, and therefore event durations, from the pattern that it is combined with. For example per.struct(\"1 1 [1 1] 1\") would give the same as \"4 4 [8 8] 4\" . See also its reciprocal, cyclesPer .",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "perCycle"
   ],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -41,5 +47,12 @@
   "parameters": [],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "// Shorter events are more distorted\nn(\"0 0*2 0 0*2 0 [0 0 0]@2\").sound(\"bd\")\n .distort(per.div(2))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

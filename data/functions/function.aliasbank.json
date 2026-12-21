@@ -2,18 +2,24 @@
   "id": "function.aliasbank",
   "entity_type": "function",
   "name": "aliasBank",
-  "description": "Strudel function `aliasBank` from the superdough package with documented parameters.",
+  "description": "Register an alias for a bank of sounds.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "samples"
+    "samples",
+    "superdough"
   ],
   "tags": [
-    "samples"
+    "samples",
+    "superdough"
   ],
   "package": "superdough",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "args",
       "parameter_type": "any",
-      "description": "`args` accepts any.",
+      "description": "either one or two arguments. first argument is bank to alias. Second argument is alias to use for the bank. Optionally accepts a single argument map of bank aliases. Optionally accepts a single argument string of a path to a JSON file containing bank aliases.",
       "required": true,
       "default": null,
       "pattern_compatible": null,

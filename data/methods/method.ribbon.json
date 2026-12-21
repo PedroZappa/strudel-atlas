@@ -2,26 +2,32 @@
   "id": "method.ribbon",
   "entity_type": "method",
   "name": "ribbon",
-  "description": "Strudel pattern method `ribbon` from the pattern package with documented parameters.",
+  "description": "Loops the pattern inside an offset for cycles . If you think of the entire span of time in cycles as a ribbon, you can cut a single piece and loop it.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "rib"
   ],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -42,7 +48,7 @@
     {
       "name": "offset",
       "parameter_type": "number",
-      "description": "`offset` accepts number.",
+      "description": "start point of loop in cycles",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,7 +58,7 @@
     {
       "name": "cycles",
       "parameter_type": "number",
-      "description": "`cycles` accepts number.",
+      "description": "loop length in cycles",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -62,5 +68,24 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"<c d e f>\").ribbon(1, 2)",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "// Looping a portion of randomness\nn(irand(8).segment(4)).scale(\"c:pentatonic\").ribbon(1337, 2)",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "// rhythm generator\ns(\"bd!16?\").ribbon(29,.5)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

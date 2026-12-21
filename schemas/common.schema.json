@@ -292,6 +292,9 @@
         "description": {
           "type": ["string", "null"]
         },
+        "attribution": {
+          "type": ["string", "null"]
+        },
         "aliases": {
           "type": "array",
           "items": {

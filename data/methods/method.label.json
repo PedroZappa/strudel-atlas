@@ -2,18 +2,24 @@
   "id": "method.label",
   "entity_type": "method",
   "name": "label",
-  "description": "Strudel pattern method `label` from the core package with documented parameters.",
+  "description": "Sets the displayed text for an event on the pianoroll",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "visualization"
+    "visualization",
+    "core"
   ],
   "tags": [
-    "visualization"
+    "visualization",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "label",
       "parameter_type": "string",
-      "description": "`label` accepts string.",
+      "description": "text to display",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -2,20 +2,26 @@
   "id": "method.nrpnn",
   "entity_type": "method",
   "name": "nrpnn",
-  "description": "Strudel pattern method `nrpnn` from the core package with documented parameters.",
+  "description": "MIDI NRPN non-registered parameter number: Sends a MIDI NRPN non-registered parameter number message.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "external_io",
-    "midi"
+    "midi",
+    "core"
   ],
   "tags": [
     "external_io",
-    "midi"
+    "midi",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "nrpnn",
       "parameter_type": "number | Pattern",
-      "description": "`nrpnn` accepts number | Pattern.",
+      "description": "MIDI NRPN non-registered parameter number (0-127)",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c4\").nrpnn(\"1:8\").nrpv(\"123\").midichan(1).midi()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

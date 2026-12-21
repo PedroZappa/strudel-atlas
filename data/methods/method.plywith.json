@@ -2,26 +2,32 @@
   "id": "method.plywith",
   "entity_type": "method",
   "name": "plyWith",
-  "description": "Strudel pattern method `plyWith` from the pattern package with documented parameters.",
+  "description": "The plyWith function repeats each event the given number of times, applying the given function to each event.\\n",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "plywith"
   ],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -42,7 +48,7 @@
     {
       "name": "factor",
       "parameter_type": "number",
-      "description": "`factor` accepts number.",
+      "description": "how many times to repeat",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,7 +58,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": "`func` accepts function.",
+      "description": "function to apply, given the pattern",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -62,5 +68,12 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "\"<0 [2 4]>\"\n.plyWith(4, (p) => p.add(2))\n.scale(\"C:minor\").note()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

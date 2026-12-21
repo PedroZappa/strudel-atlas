@@ -1,0 +1,66 @@
+{
+  "id": "method.appwhole",
+  "entity_type": "method",
+  "name": "appWhole",
+  "description": "Strudel pattern method `appWhole` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "functional",
+    "pattern"
+  ],
+  "tags": [
+    "functional",
+    "pattern"
+  ],
+  "package": "pattern",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.pattern"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "appWhole(whole_func, pat_val)",
+  "parameters": [
+    {
+      "name": "whole_func",
+      "parameter_type": "function",
+      "description": "`whole_func` accepts function.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "pat_val",
+      "parameter_type": "function",
+      "description": "`pat_val` accepts function.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

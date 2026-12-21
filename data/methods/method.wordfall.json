@@ -2,18 +2,24 @@
   "id": "method.wordfall",
   "entity_type": "method",
   "name": "wordfall",
-  "description": "Strudel pattern method `wordfall` from the draw package with documented parameters.",
+  "description": "Displays a vertical pianoroll with event labels. Supports all the same options as pianoroll.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "visualization"
+    "visualization",
+    "draw"
   ],
   "tags": [
-    "visualization"
+    "visualization",
+    "draw"
   ],
   "package": "draw",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "options",
       "parameter_type": "object",
-      "description": "`options` accepts object.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "options.vertical",
       "parameter_type": "number",
-      "description": "`options.vertical` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +66,7 @@
     {
       "name": "options.labels",
       "parameter_type": "number",
-      "description": "`options.labels` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -70,7 +76,7 @@
     {
       "name": "options.stroke",
       "parameter_type": "number",
-      "description": "`options.stroke` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -80,7 +86,7 @@
     {
       "name": "options.fillActive",
       "parameter_type": "number",
-      "description": "`options.fillActive` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -90,7 +96,7 @@
     {
       "name": "options.active",
       "parameter_type": "string",
-      "description": "`options.active` accepts string.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

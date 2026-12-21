@@ -53,7 +53,7 @@ Source metadata is represented by a `SourceRef` containing a validated lowercase
 
 The catalog currently records the official generated reference, Mini-Notation and package documentation, the technical manuals, the Codeberg monorepo and pinned npm package manifests. Upstream Strudel sources are licensed `AGPL-3.0-or-later`; pin exact upstream versions when ingesting, because package versions differ across the monorepo.
 
-Entity descriptions and examples were derived from the Strudel 1.2.5 live documentation extract, while package `upstream_version` values were refreshed from the npm registry on 2026-12-21 (mostly 1.3.0/1.4.0). These version sets are deliberately distinct: a package-version refresh does not re-verify the documentation-derived entity fields. `upstream.reference` remains pinned at 1.2.2 because that is still the latest published `@strudel/reference`.
+Descriptions and examples were originally authored from the Strudel 1.2.5 live documentation extract; structured fields were later refreshed from `official.live-docs-current`, the pinned 2026-12-21 REPL page extract (`sources/strudel-docs-current.json`). Updated records retain both source references. Package `upstream_version` values were refreshed from the npm registry on 2026-12-21 (mostly 1.3.0/1.4.0). These version sets are deliberately distinct: a package-version refresh does not re-verify the documentation-derived entity fields. `upstream.reference` remains pinned at 1.2.2 because that is still the latest published `@strudel/reference`.
 
 `VerificationStatus` is a strict snake_case enum with the following meanings:
 
@@ -88,4 +88,4 @@ Before redistributing imported documentation or examples:
 - Record source information.
 - Avoid importing large copyrighted documentation blocks unnecessarily.
 
-Prefer original descriptions and metadata where feasible.
+Bounded upstream prose and examples are reproduced in entity records, with an `attribution` field on each such record naming the source, URL and `AGPL-3.0-or-later` license. This satisfies the explicit-credit requirement while keeping imported text limited to what is needed for reference. Examples are displayed and searched, never executed.

@@ -2,18 +2,24 @@
   "id": "method.as",
   "entity_type": "method",
   "name": "as",
-  "description": "Strudel pattern method `as` from the core package with documented parameters.",
+  "description": "Sets properties in a batch.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "combiners"
+    "combiners",
+    "core"
   ],
   "tags": [
-    "combiners"
+    "combiners",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "mapping",
       "parameter_type": "string | Array",
-      "description": "`mapping` accepts string | Array.",
+      "description": "the control names that are set",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,18 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "\"c:.5 a:1 f:.25 e:.8\".as(\"note:clip\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "\"{0@2 0.25 0 0.5 .3 .5}%8\".as(\"begin\").s(\"sax_vib\").clip(1)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

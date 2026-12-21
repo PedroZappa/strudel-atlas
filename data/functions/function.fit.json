@@ -2,20 +2,26 @@
   "id": "function.fit",
   "entity_type": "function",
   "name": "fit",
-  "description": "Strudel function `fit` from the core package.",
+  "description": "Makes the sample fit its event duration. Good for rhythmical loops like drum breaks. Similar to loopAt .",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "samples",
-    "pitch"
+    "pitch",
+    "core"
   ],
   "tags": [
     "samples",
-    "pitch"
+    "pitch",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -41,5 +47,12 @@
   "parameters": [],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "samples({ rhodes: 'https://cdn.freesound.org/previews/132/132051_316502-lq.mp3' })\ns(\"rhodes/2\").fit()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

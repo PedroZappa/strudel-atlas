@@ -2,18 +2,24 @@
   "id": "method.octaves",
   "entity_type": "method",
   "name": "octaves",
-  "description": "Strudel pattern method `octaves` from the core package with documented parameters.",
+  "description": "How many octaves are voicing steps spread apart, defaults to 1",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "tonal"
+    "tonal",
+    "core"
   ],
   "tags": [
-    "tonal"
+    "tonal",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "count",
       "parameter_type": "number | Pattern",
-      "description": "`count` accepts number | Pattern.",
+      "description": "the number of octaves",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "chord(\"<Am C D F Am E Am E>\").octaves(\"<2 4>\").voicing()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

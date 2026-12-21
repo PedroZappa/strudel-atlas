@@ -2,24 +2,30 @@
   "id": "method.filterhaps",
   "entity_type": "method",
   "name": "filterHaps",
-  "description": "Strudel pattern method `filterHaps` from the pattern package with documented parameters.",
+  "description": "Returns a new Pattern, which only returns {@link Hap}s that meet the given test.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "internals"
+    "internals",
+    "pattern"
   ],
   "tags": [
-    "internals"
+    "internals",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "hap_test",
       "parameter_type": "function",
-      "description": "`hap_test` accepts function.",
+      "description": "a function which returns false for {@link Hap}s to be removed from the pattern",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd*8\").velocity(rand).filterHaps((h) => (h.whole.begin % 1) < h.value.velocity)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

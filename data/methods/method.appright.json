@@ -1,0 +1,56 @@
+{
+  "id": "method.appright",
+  "entity_type": "method",
+  "name": "appRight",
+  "description": "Strudel pattern method `appRight` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "functional",
+    "pattern"
+  ],
+  "tags": [
+    "functional",
+    "pattern"
+  ],
+  "package": "pattern",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.pattern"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "appRight(pat_val)",
+  "parameters": [
+    {
+      "name": "pat_val",
+      "parameter_type": "Pattern",
+      "description": "`pat_val` accepts Pattern.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

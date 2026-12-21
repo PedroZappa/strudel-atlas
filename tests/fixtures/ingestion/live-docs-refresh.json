@@ -1,0 +1,31 @@
+[
+  {
+    "name": "testglobal",
+    "longname": "testglobal",
+    "kind": "function",
+    "scope": "global",
+    "description": "<p>UPSTREAM_REFRESH_SENTINEL.</p>",
+    "synonyms": ["tg2"],
+    "tags": ["pattern", "refreshed"],
+    "params": [
+      {
+        "name": "value",
+        "type": { "names": ["number"] },
+        "optional": true,
+        "defaultvalue": 5,
+        "description": "<p>UPSTREAM_PARAM_SENTINEL.</p>"
+      }
+    ],
+    "returns": [{ "type": { "names": ["Pattern"] } }],
+    "examples": ["UPSTREAM_REFRESH_EXAMPLE()"],
+    "meta": { "filename": "controls.mjs", "path": "/workspace/uzu/strudel/packages/core" }
+  },
+  {
+    "name": "freshone",
+    "longname": "freshone",
+    "kind": "function",
+    "scope": "global",
+    "tags": ["pattern"],
+    "meta": { "filename": "pattern.mjs", "path": "/workspace/uzu/strudel/packages/pattern" }
+  }
+]

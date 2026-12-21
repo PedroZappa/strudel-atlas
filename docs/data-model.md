@@ -30,7 +30,7 @@ Never fabricate default values for missing upstream information.
 
 Phase 1 implements a reusable `EntityCommon` Rust type for the required common fields. Domain-specific entities flatten it into top-level canonical JSON fields rather than nesting a `common` object.
 
-Unknown scalar metadata is represented explicitly with JSON `null`; missing common fields are rejected during deserialization. Empty arrays are used only when a collection is genuinely empty.
+Unknown scalar metadata is represented explicitly with JSON `null`; missing common fields are rejected during deserialization. Empty arrays are used only when a collection is genuinely empty. Records that reproduce upstream prose or examples carry an optional `attribution` string naming the source, URL and license in addition to their `sources` references.
 
 `entity_type`, `verification`, source types and relationship types use strict snake_case Rust enums. Unknown enum values are rejected. `SourceRef` values point to full `SourceRecord` entries in the source catalog; relationship references remain minimal until the validation engine is implemented. `VersionMetadata` is embedded in `EntityCommon` and uses opaque version strings for introduction, deprecation, removal, signature changes, behavior changes, compatibility and version-specific examples.
 

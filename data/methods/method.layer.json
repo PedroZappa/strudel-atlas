@@ -2,24 +2,30 @@
   "id": "method.layer",
   "entity_type": "method",
   "name": "layer",
-  "description": "Strudel pattern method `layer` from the pattern package with documented parameters.",
+  "description": "Layers the result of the given function(s). Like superimpose , but without the original pattern:",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "combiners"
+    "combiners",
+    "pattern"
   ],
   "tags": [
-    "combiners"
+    "combiners",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "funcs",
       "parameter_type": "any",
-      "description": "`funcs` accepts any.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "\"<0 2 4 6 ~ 4 ~ 2 0!3 ~!5>*8\"\n  .layer(x=>x.add(\"0,2\"))\n  .scale('C minor').note()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

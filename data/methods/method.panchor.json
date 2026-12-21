@@ -2,22 +2,28 @@
   "id": "method.panchor",
   "entity_type": "method",
   "name": "panchor",
-  "description": "Strudel pattern method `panchor` from the core package with documented parameters.",
+  "description": "Sets the range anchor of the envelope: anchor 0: range = [note, note + penv] anchor 1: range = [note - penv, note] If you don't set an anchor, the value will default to the psustain value.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "pitch",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "pitch",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "anchor",
       "parameter_type": "number | Pattern",
-      "description": "`anchor` accepts number | Pattern.",
+      "description": "anchor offset",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c c4\").penv(12).panchor(\"<0 .5 1 .5>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

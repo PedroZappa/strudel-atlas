@@ -80,6 +80,9 @@ enum Commands {
         /// Replace existing candidate files instead of skipping them.
         #[arg(long)]
         overwrite: bool,
+        /// Refresh structured fields of existing records and add new ones.
+        #[arg(long)]
+        refresh: bool,
     },
     Completions {
         shell: clap_complete::Shell,
@@ -390,6 +393,7 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                         println!("mode: {}", if *apply { "apply" } else { "dry-run" });
                         println!("candidates: {}", report.candidates);
                         println!("promoted: {}", report.promoted);
+                        println!("updated: {}", report.updated);
                         println!("skipped existing: {}", report.skipped_existing);
                         println!(
                             "removed candidate files: {}",
@@ -405,6 +409,7 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             source_id,
             out,
             overwrite,
+            refresh,
         } => {
             let resolve = |path: &PathBuf| {
                 if path.is_absolute() {
@@ -415,8 +420,12 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             };
             let source_path = resolve(source);
             let out_path = resolve(out);
-            let result = strudel_atlas::ingestion::ingest_live_docs(&source_path, source_id, atlas)
-                .map_err(|error| error.to_string())?;
+            let result = if *refresh {
+                strudel_atlas::ingestion::ingest_live_docs_refresh(&source_path, source_id, atlas)
+            } else {
+                strudel_atlas::ingestion::ingest_live_docs(&source_path, source_id, atlas)
+            }
+            .map_err(|error| error.to_string())?;
             let (written, skipped_files) = strudel_atlas::ingestion::write_candidates(
                 &result.candidates,
                 &out_path,

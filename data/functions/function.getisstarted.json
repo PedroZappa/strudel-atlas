@@ -2,16 +2,22 @@
   "id": "function.getisstarted",
   "entity_type": "function",
   "name": "getIsStarted",
-  "description": "Strudel function `getIsStarted` from the core package.",
+  "description": "Has the scheduler started? In the repl, this returns true only after the full pattern code has successfully executed without errors, including any prebake files, or if the scheduler was already running from a previous pattern update.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "api"
+    "untagged"
   ],
-  "tags": [],
+  "tags": [
+    "untagged"
+  ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [

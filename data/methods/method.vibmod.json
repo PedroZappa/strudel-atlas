@@ -2,24 +2,30 @@
   "id": "method.vibmod",
   "entity_type": "method",
   "name": "vibmod",
-  "description": "Strudel pattern method `vibmod` from the core package with documented parameters.",
+  "description": "Sets the vibrato depth in semitones. Only has an effect if vibrato | vib | v is is also set",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "vmod"
   ],
   "categories": [
     "pitch",
     "lfo",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "pitch",
     "lfo",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -46,7 +52,7 @@
     {
       "name": "depth",
       "parameter_type": "number | Pattern",
-      "description": "`depth` accepts number | Pattern.",
+      "description": "of vibrato (in semitones)",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -56,5 +62,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"a e\").vib(4)\n.vibmod(\"<.25 .5 1 2 12>\")\n._scope()",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "// change the vibrato frequency with \":\"\nnote(\"a e\")\n.vibmod(\"<.25 .5 1 2 12>:8\")\n._scope()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

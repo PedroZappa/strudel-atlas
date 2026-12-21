@@ -2,20 +2,26 @@
   "id": "method.irspeed",
   "entity_type": "method",
   "name": "irspeed",
-  "description": "Strudel pattern method `irspeed` from the core package with documented parameters.",
+  "description": "Sets speed of the sample for the impulse response.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "speed",
       "parameter_type": "string | Pattern",
-      "description": "`speed` accepts string | Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "samples('github:switchangel/pad')\n$: s(\"brk/2\").fit().scrub(irand(16).div(16).seg(8)).ir(\"swpad:4\").room(.2).irspeed(\"<2 1 .5>/2\").irbegin(.5).roomsize(.5)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

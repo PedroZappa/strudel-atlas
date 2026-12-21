@@ -2,24 +2,30 @@
   "id": "function.seqploop",
   "entity_type": "function",
   "name": "seqPLoop",
-  "description": "Strudel function `seqPLoop` from the pattern package with documented parameters.",
+  "description": "Similarly to arrange , allows you to arrange multiple patterns together over multiple cycles. Unlike arrange , you specify a start and stop time for each pattern rather than duration, which means that patterns can overlap.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "combiners"
+    "combiners",
+    "pattern"
   ],
   "tags": [
-    "combiners"
+    "combiners",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "parts",
       "parameter_type": "any",
-      "description": "`parts` accepts any.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "seqPLoop(\n[0, 2, \"bd(3,8)\"],\n[1, 3, \"cp(3,8)\"]\n).sound()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

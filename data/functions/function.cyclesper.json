@@ -2,24 +2,30 @@
   "id": "function.cyclesper",
   "entity_type": "function",
   "name": "cyclesPer",
-  "description": "Strudel function `cyclesPer` from the pattern package.",
+  "description": "A pattern measuring the duration of events, in cycles per event. cyclesPer doesn't have structure itself, but takes structure, and therefore event durations, from the pattern that it is combined with. For example cyclesPer.struct(\"1 1 [1 1] 1\") would give the same as \"0.25 0.25 [0.125 0.125] 0.25\" . See also its reciprocal, per , also known as perCycle .",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -39,5 +45,18 @@
   "parameters": [],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "// Shorter events are lower in pitch\nsound(\"saw saw [saw saw] saw\")\n  .note(cyclesPer.range(50, 100))",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "sound(\"bd sd [bd bd] sd*4 [- sd] [bd [bd bd]]\")\n  .note(cyclesPer.add(20))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

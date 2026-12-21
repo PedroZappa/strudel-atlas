@@ -2,24 +2,30 @@
   "id": "function.morph",
   "entity_type": "function",
   "name": "morph",
-  "description": "Strudel function `morph` from the pattern package with documented parameters.",
+  "description": "Takes two binary rhythms represented as lists of 1s and 0s, and a number between 0 and 1 that morphs between them. The two lists should contain the same number of true values.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "frompat",
       "parameter_type": "Pattern | Array.<number>",
-      "description": "`frompat` accepts Pattern | Array.<number>.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "topat",
       "parameter_type": "Pattern | Array.<number>",
-      "description": "`topat` accepts Pattern | Array.<number>.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +66,7 @@
     {
       "name": "bypat",
       "parameter_type": "Pattern | number",
-      "description": "`bypat` accepts Pattern | number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -70,5 +76,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "sound(\"hh\").struct(morph([1,0,1,0,1,0,1,0], // straight rhythm\n                         [1,1,0,1,0,1,0], // wonky rhythm\n                         0.25 // creates a slightly wonky rhythm\n                        )\n                  )",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "sound(\"hh\").struct(morph(\"1:0:1:0:1:0:1:0\", // straight rhythm\n                         \"1:1:0:1:0:1:0\", // wonky rhythm\n                         sine.slow(8) // slowly morph between the rhythms\n                        )\n                  )",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

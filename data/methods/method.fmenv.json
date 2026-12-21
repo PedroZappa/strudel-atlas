@@ -2,24 +2,30 @@
   "id": "method.fmenv",
   "entity_type": "method",
   "name": "fmenv",
-  "description": "Strudel pattern method `fmenv` from the core package with documented parameters.",
+  "description": "Ramp type of fm envelope. Exp might be a bit broken.. A number may be added afterwards to control the envelope of any of the 8 individual FMs (e.g. fmenv4 )",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "fme"
   ],
   "categories": [
     "fm",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "fm",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -46,7 +52,7 @@
     {
       "name": "type",
       "parameter_type": "number | Pattern",
-      "description": "`type` accepts number | Pattern.",
+      "description": "lin | exp",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -56,5 +62,12 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c e g b g e\")\n.fm(4)\n.fmdecay(.2)\n.fmsustain(0)\n.fmenv(\"<exp lin>\")\n._scope()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

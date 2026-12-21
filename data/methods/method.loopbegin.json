@@ -2,20 +2,26 @@
   "id": "method.loopbegin",
   "entity_type": "method",
   "name": "loopBegin",
-  "description": "Strudel pattern method `loopBegin` from the core package with documented parameters.",
+  "description": "Begin to loop at a specific point in the sample (inbetween begin and end ). Note that the loop point must be inbetween begin and end , and before loopEnd ! Note: Samples starting with wt_ will automatically loop! (wt = wavetable)",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "loopb"
   ],
   "categories": [
-    "samples"
+    "samples",
+    "core"
   ],
   "tags": [
-    "samples"
+    "samples",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "time",
       "parameter_type": "number | Pattern",
-      "description": "`time` accepts number | Pattern.",
+      "description": "between 0 and 1, where 1 is the length of the sample",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"space\").loop(1)\n.loopBegin(\"<0 .125 .25>\")._scope()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

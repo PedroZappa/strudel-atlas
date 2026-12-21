@@ -2,16 +2,22 @@
   "id": "function.repl",
   "entity_type": "function",
   "name": "repl",
-  "description": "Strudel function `repl` from the core package with documented parameters.",
+  "description": "Creates a new Repl",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "api"
+    "untagged"
   ],
-  "tags": [],
+  "tags": [
+    "untagged"
+  ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -38,7 +44,7 @@
     {
       "name": "options",
       "parameter_type": "object",
-      "description": "`options` accepts object.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -48,7 +54,7 @@
     {
       "name": "options.onSchedule",
       "parameter_type": "*",
-      "description": "`options.onSchedule` accepts *.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -58,7 +64,7 @@
     {
       "name": "options.defaultOutput",
       "parameter_type": "*",
-      "description": "`options.defaultOutput` accepts *.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -68,7 +74,7 @@
     {
       "name": "options.onEvalError",
       "parameter_type": "*",
-      "description": "`options.onEvalError` accepts *.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -78,7 +84,7 @@
     {
       "name": "options.beforeEval",
       "parameter_type": "*",
-      "description": "`options.beforeEval` accepts *.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -88,7 +94,7 @@
     {
       "name": "options.beforeStart",
       "parameter_type": "*",
-      "description": "`options.beforeStart` accepts *.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -98,7 +104,7 @@
     {
       "name": "options.afterEval",
       "parameter_type": "*",
-      "description": "`options.afterEval` accepts *.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -108,7 +114,7 @@
     {
       "name": "options.getTime",
       "parameter_type": "*",
-      "description": "`options.getTime` accepts *.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

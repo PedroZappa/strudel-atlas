@@ -2,24 +2,30 @@
   "id": "method.euclidrot",
   "entity_type": "method",
   "name": "euclidRot",
-  "description": "Strudel pattern method `euclidRot` from the pattern package with documented parameters.",
+  "description": "Like euclid , but has an additional parameter for 'rotating' the resulting sequence.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "pulses",
       "parameter_type": "number",
-      "description": "`pulses` accepts number.",
+      "description": "the number of onsets/beats",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "steps",
       "parameter_type": "number",
-      "description": "`steps` accepts number.",
+      "description": "the number of steps to fill",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +66,7 @@
     {
       "name": "rotation",
       "parameter_type": "number",
-      "description": "`rotation` accepts number.",
+      "description": "offset in steps",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -70,5 +76,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "// A Samba rhythm necklace from Brazil\nnote(\"c3\").euclidRot(3,16,14)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

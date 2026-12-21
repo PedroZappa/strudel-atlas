@@ -8,7 +8,7 @@ The authoritative specification is [AGENTS.md](AGENTS.md); the topic split lives
 
 ## Status
 
-Active early development. The package is at `0.1.0`, the dataset manifest declares `dataset_version: 0.1.0` and `schema_version: 1`, and the canonical dataset contains 606 entities across 11 domains. Planned capabilities are tracked in [docs/roadmap.md](docs/roadmap.md); finished phases are archived in [docs/roadmap-archive.md](docs/roadmap-archive.md).
+Active early development. The package is at `0.1.0`, the dataset manifest declares `dataset_version: 0.1.0` and `schema_version: 1`, and the canonical dataset contains 652 entities across 11 domains. Planned capabilities are tracked in [docs/roadmap.md](docs/roadmap.md); finished phases are archived in [docs/roadmap-archive.md](docs/roadmap-archive.md).
 
 ## Requirements
 
@@ -108,7 +108,7 @@ make verify      # fmt-check, lint, check, test
 make doc         # build Rust API docs
 ```
 
-Ingestion treats upstream content as untrusted: candidates are normalized and validated before promotion, provenance is preserved, and examples are never executed. Verification values are recorded honestly (for example, `documentation_derived` is not presented as independently verified). Candidate review is a manual task; `atlas candidates promote` is a dry run by default and only writes to `data/` with `--apply`. See [docs/ingestion.md](docs/ingestion.md), [docs/provenance.md](docs/provenance.md) and [docs/validation.md](docs/validation.md).
+Ingestion treats upstream content as untrusted: candidates are normalized and validated before promotion, provenance is preserved, upstream prose and examples are credited on each record, and examples are displayed but never executed. Verification values are recorded honestly (for example, `documentation_derived` is not presented as independently verified). Candidate review is a manual task; `atlas candidates promote` is a dry run by default and only writes to `data/` with `--apply`. See [docs/ingestion.md](docs/ingestion.md), [docs/provenance.md](docs/provenance.md) and [docs/validation.md](docs/validation.md).
 
 ## Known limitations
 

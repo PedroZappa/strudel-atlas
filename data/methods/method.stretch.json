@@ -2,20 +2,26 @@
   "id": "method.stretch",
   "entity_type": "method",
   "name": "stretch",
-  "description": "Strudel pattern method `stretch` from the core package with documented parameters.",
+  "description": "Changes the pitch of the sample without changing its speed. The frequencies are multiplied by (factor + 1) for positive numbers and by max(factor / 4 + 1, 0) for negative numbers. So tuning up by octaves can be done with 1, 3, 7, ... and tuning down by octaves with -2, -3, -3.5...",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "pitch",
-    "samples"
+    "samples",
+    "core"
   ],
   "tags": [
     "pitch",
-    "samples"
+    "samples",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "factor",
       "parameter_type": "number | Pattern",
-      "description": "`factor` accepts number | Pattern.",
+      "description": "between -4 and inf . Positive increases pitch, 0 does nothing, negative decreases the pitch.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"gm_flute\").stretch(\"<2 1 0 -2>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

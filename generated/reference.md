@@ -116,11 +116,11 @@ Apply a rhythmic structure.
 
 # aliasBank
 
-Strudel function `aliasBank` from the superdough package with documented parameters.
+Register an alias for a bank of sounds.
 
 # all
 
-Strudel function `all` from the core package with documented parameters.
+Applies a function to all the running patterns. Note that the patterns are grouped together into a single stack before the function is applied. This is probably what you want, but see each for a version that applies the function to each pattern separately. Note: Patterns must be labeled (e.g. with $: ) to be picked up by all . An unlabeled pattern such as note("c4") is not registered and will produce no audio when all is present. Use $: note("c4") instead. $: sound("bd - cp sd") $: sound("hh*8") all(fast("<2 3 ")) $: sound("bd - cp sd") $: sound("hh*8") all(x = x.pianoroll())
 
 # applyGradualLowpass
 
@@ -128,51 +128,55 @@ Strudel function `applyGradualLowpass` from the superdough package with document
 
 # arrange
 
-Strudel function `arrange` from the pattern package with documented parameters.
+Allows to arrange multiple patterns together over multiple cycles. Takes a variable number of arrays with two elements specifying the number of cycles and the pattern to use.
 
 # asym
 
-Strudel function `asym` from the core package with documented parameters.
+Asymmetrical diode distortion
+
+# backgroundImage
+
+Strudel function `backgroundImage` from the core package with documented parameters.
 
 # base
 
-Strudel function `base` from the pattern package with documented parameters.
+Creates a pattern of numbers in base b from a number or pattern of numbers limited to d digits long from the right
 
 # berlin
 
-Strudel function `berlin` from the pattern package.
+Generates a continuous pattern of [berlin noise](conceived by Jame Coyne and Jade Rowland as a joke but turned out to be surprisingly cool and useful, like perlin noise but with sawtooth waves), in the range 0..1.
 
 # binary
 
-Strudel function `binary` from the pattern package with documented parameters.
+Creates a binary pattern from a number.
 
 # binaryL
 
-Strudel function `binaryL` from the pattern package with documented parameters.
+Creates a binary list pattern from a number.
 
 # binaryN
 
-Strudel function `binaryN` from the pattern package with documented parameters.
+Creates a binary pattern from a number, padded to n bits long.
 
 # binaryNL
 
-Strudel function `binaryNL` from the pattern package with documented parameters.
+Creates a binary list pattern from a number, padded to n bits long.
 
 # bite
 
-Strudel function `bite` from the pattern package with documented parameters.
+Splits a pattern into the given number of slices, and plays them according to a pattern of slice numbers. Similar to slice , but slices up patterns rather than sound samples.
 
 # brand
 
-Strudel function `brand` from the pattern package.
+A continuous pattern of 0 or 1 (binary random)
 
 # brandBy
 
-Strudel function `brandBy` from the pattern package with documented parameters.
+A continuous pattern of 0 or 1 (binary random), with a probability for the value being 1
 
 # calculateContextLength
 
-Strudel function `calculateContextLength` from the webaudio package with documented parameters.
+Calculate the context length in number of samples based on a list of checkpoints and the samplerate per second.
 
 # cat
 
@@ -180,79 +184,91 @@ Concatenate patterns, one per cycle.
 
 # chebyshev
 
-Strudel function `chebyshev` from the core package with documented parameters.
+Distortion via Chebyshev polynomials
 
 # choose
 
-Strudel function `choose` from the pattern package with documented parameters.
+Chooses randomly from the given list of elements.
 
 # chooseCycles
 
-Strudel function `chooseCycles` from the pattern package with documented parameters.
+Picks one of the elements at random each cycle.
 
 # chooseIn
 
-Strudel function `chooseIn` from the pattern package with documented parameters.
+As with {choose}, but the structure comes from the chosen values, rather than the pattern you're using to choose with.
 
 # chooseInWith
 
-Strudel function `chooseInWith` from the pattern package with documented parameters.
+As with {chooseWith}, but the structure comes from the chosen values, rather than the pattern you're using to choose with.
 
 # chooseWith
 
-Strudel function `chooseWith` from the pattern package with documented parameters.
+Choose from the list of values (or patterns of values) using the given pattern of numbers, which should be in the range of 0..1
 
 # Chyx
 
-Strudel function `Chyx` from the superdough package.
+BYTE BEATS
+
+# cleanupUi
+
+Strudel function `cleanupUi` from the core package.
 
 # close
 
-Strudel function `close` from the pattern package.
+The same as open , but goes from 1 to 0 over one cycle, and then stays on 0 forever.
 
 # code2hash
 
-Strudel function `code2hash` from the pattern package with documented parameters.
+converts unicode text into a URL hash
 
 # cosine
 
-Strudel function `cosine` from the pattern package.
+A cosine signal between 0 and 1.
 
 # cosine2
 
-Strudel function `cosine2` from the pattern package.
+A cosine signal between -1 and 1 (like cosine , but bipolar).
 
 # createClock
 
-Strudel function `createClock` from the core package with documented parameters.
+Creates a Web Audio Clock
+
+# createParam
+
+Strudel function `createParam` from the core package with documented parameters.
+
+# createParams
+
+Strudel function `createParams` from the core package with documented parameters.
 
 # cubic
 
-Strudel function `cubic` from the core package with documented parameters.
+Cubic polynomial distortion
 
 # cyclesPer
 
-Strudel function `cyclesPer` from the pattern package.
+A pattern measuring the duration of events, in cycles per event. cyclesPer doesn't have structure itself, but takes structure, and therefore event durations, from the pattern that it is combined with. For example cyclesPer.struct("1 1 [1 1] 1") would give the same as "0.25 0.25 [0.125 0.125] 0.25" . See also its reciprocal, per , also known as perCycle .
 
 # cycleToSeconds
 
-Strudel function `cycleToSeconds` from the pattern package with documented parameters.
+converts the cycle into seconds
 
 # diode
 
-Strudel function `diode` from the core package with documented parameters.
+Diode-emulating distortion
 
 # drawLine
 
-Strudel function `drawLine` from the pattern package with documented parameters.
+Intended for a debugging, drawLine renders the pattern as a string, where each character represents the same time span. Should only be used with single characters as values, otherwise the character slots will be messed up. Character legend: "|" cycle separator "-" hold previous value "." silence
 
 # each
 
-Strudel function `each` from the core package with documented parameters.
+Applies a function to each of the running patterns separately. This is intended for future use with upcoming 'stepwise' features. See all for a version that applies the function to all the patterns stacked together into a single pattern. Note: Patterns must be labeled (e.g. with $: ) to be picked up by each . An unlabeled pattern such as note("c4") is not registered and will produce no audio when each is present. Use $: note("c4") instead. $: sound("bd - cp sd") $: sound("hh*8") each(fast("<2 3 "))
 
 # errorLogger
 
-Strudel function `errorLogger` from the pattern package with documented parameters.
+Logs an error to the system and/or Strudel REPL console.
 
 # _euclidRot
 
@@ -268,27 +284,35 @@ Speed up a pattern.
 
 # fit
 
-Strudel function `fit` from the core package.
+Makes the sample fit its event duration. Good for rhythmical loops like drum breaks. Similar to loopAt .
 
 # focus
 
-Strudel function `focus` from the pattern package.
+Similar to compress , but doesn't leave gaps, and the 'focus' can be bigger than a cycle
 
 # fold
 
-Strudel function `fold` from the core package with documented parameters.
+Wavefolding distortion
+
+# fromBipolar
+
+Strudel function `fromBipolar` from the pattern package.
+
+# func
+
+Strudel function `func` from the core package with documented parameters.
 
 # gap
 
-Strudel function `gap` from the pattern package with documented parameters.
+Does absolutely nothing, but with a given metrical 'steps'
 
 # generateGraph
 
-Strudel function `generateGraph` from the superdough package with documented parameters.
+Creates a canvas element showing a graph of the given data.
 
 # generateReverb
 
-Strudel function `generateReverb` from the superdough package with documented parameters.
+Generates a reverb impulse response.
 
 # getAllChannelData
 
@@ -296,107 +320,111 @@ Strudel function `getAllChannelData` from the superdough package with documented
 
 # getClockTime
 
-Strudel function `getClockTime` from the core package.
+Get the current clock time in seconds (onSchedule time)
+
+# getControlName
+
+Strudel function `getControlName` from the core package with documented parameters.
 
 # getCps
 
-Strudel function `getCps` from the core package.
+Get the current cycles per second
 
 # getCurrentKeyboardState
 
-Strudel function `getCurrentKeyboardState` from the pattern package.
+returns the all the keys currently being pressed or released
 
 # getDuration
 
-Strudel function `getDuration` from the superdough package with documented parameters.
+Returns the duration, in seconds, of the given sample. Has optional param n (for instance, the 2 in s("casio:2") ) Note: must be called with await, otherwise you'll get a pending Promise object.
 
 # getExportCheckpoints
 
-Strudel function `getExportCheckpoints` from the webaudio package with documented parameters.
+Queries the pattern from begin to end and returns a list of checkpoints that signify the places in the pattern where the cps changes. If maxCheckpointDuration is specified, additional checkpoints will be inserted if the time difference between two checkpoints is longer than the specified value. The returned list of checkpoints will always have at least 2 checkpoints, signifying the start and end of the query.
 
 # getFrequency
 
-Strudel function `getFrequency` from the pattern package with documented parameters.
+Given a hap, returns the frequency of the note or freq, if defined Given a note, returns the frequency of that note getFreq('c3') Given a midi note number, returns the frequency of that midi note getFreq('c3')
 
 # getIsStarted
 
-Strudel function `getIsStarted` from the core package.
+Has the scheduler started? In the repl, this returns true only after the full pattern code has successfully executed without errors, including any prebake files, or if the scheduler was already running from a previous pattern update.
 
 # getPattern
 
-Strudel function `getPattern` from the core package.
+Get the currently running pattern
 
 # getPerformanceTimeSeconds
 
-Strudel function `getPerformanceTimeSeconds` from the pattern package.
+The total time that strudel has been running
 
 # getScheduleFunc
 
-Strudel function `getScheduleFunc` from the core package.
+Gets the function that applies a function for a given time and cps
 
 # getTime
 
-Strudel function `getTime` from the core package.
+Get the current cycle time as a number
 
 # Hap
 
-Strudel function `Hap` from the pattern package with documented parameters.
+Create a hap. Create a hap. Haps and patterns are considered immutable, but you can create a new pattern with modified haps with functions like {@link Pattern#withHaps} and {@link Pattern#withValue}.
 
 # hard
 
-Strudel function `hard` from the core package with documented parameters.
+Hard-clipping distortion
 
 # hash2code
 
-Strudel function `hash2code` from the pattern package with documented parameters.
+converts the URL hash into unicode text
 
 # hsl
 
-Strudel function `hsl` from the core package with documented parameters.
+Sets the pattern's color to the given hsl
 
 # hsla
 
-Strudel function `hsla` from the core package with documented parameters.
+Sets the pattern's color to the given hsla
 
 # hurry
 
-Strudel function `hurry` from the core package.
+Both speeds up the pattern (like 'fast') and the sample playback (like 'speed').
 
 # irand
 
-Strudel function `irand` from the pattern package with documented parameters.
+A continuous pattern of random integers, between 0 and n-1.
 
 # isaw
 
-Strudel function `isaw` from the pattern package.
+A sawtooth signal between 1 and 0 (like saw , but flipped).
 
 # isaw2
 
-Strudel function `isaw2` from the pattern package.
+A sawtooth signal between 1 and -1 (like saw2 , but flipped).
 
 # isControlName
 
-Strudel function `isControlName` from the core package with documented parameters.
+checks if a given control is registered
 
 # isPattern
 
-Strudel function `isPattern` from the pattern package with documented parameters.
+checks if the given thing is an pattern
 
 # isquare
 
-Strudel function `isquare` from the pattern package.
+A square signal between 1 and 0 (like square but flipped).
 
 # isquare2
 
-Strudel function `isquare2` from the pattern package.
+A square signal between 1 and -1 (like isquare , but bipolar).
 
 # itri
 
-Strudel function `itri` from the pattern package.
+An inverted triangle signal between 1 and 0 (like tri , but flipped).
 
 # itri2
 
-Strudel function `itri2` from the pattern package.
+An inverted triangle signal between -1 and 1 (like itri , but bipolar).
 
 # jux
 
@@ -404,35 +432,43 @@ Apply a function only in the right channel.
 
 # juxBy
 
-Strudel function `juxBy` from the core package.
+Jux with adjustable stereo width. 0 = mono, 1 = full stereo.
 
 # juxFlip
 
-Strudel function `juxFlip` from the core package.
+Like jux, but flips the ears each cycle.
 
 # juxFlipBy
 
-Strudel function `juxFlipBy` from the core package.
+Like juxBy, except it flips the ears each cycle.
 
 # _keyDown
 
 Strudel function `_keyDown` from the pattern package with documented parameters.
 
+# logger
+
+Strudel function `logger` from the pattern package with documented parameters.
+
 # mapArgs
 
-Strudel function `mapArgs` from the pattern package with documented parameters.
+map over the arguments of a function
+
+# midi2note
+
+Strudel function `midi2note` from the pattern package with documented parameters.
 
 # morph
 
-Strudel function `morph` from the pattern package with documented parameters.
+Takes two binary rhythms represented as lists of 1s and 0s, and a number between 0 and 1 that morphs between them. The two lists should contain the same number of true values.
 
 # mousex
 
-Strudel function `mousex` from the pattern package.
+The mouse's x position value ranges from 0 to 1.
 
 # mousey
 
-Strudel function `mousey` from the pattern package.
+The mouse's y position value ranges from 0 to 1.
 
 # n
 
@@ -442,13 +478,17 @@ Select an index into a scale, chord or sample map.
 
 Create a pattern of notes.
 
+# nothing
+
+Strudel function `nothing` from the pattern package.
+
 # numeralArgs
 
-Strudel function `numeralArgs` from the pattern package with documented parameters.
+converts the arguments of a function into numbers
 
 # objectMap
 
-Strudel function `objectMap` from the pattern package with documented parameters.
+maps over the entries of an object
 
 # OLAProcessor
 
@@ -456,71 +496,75 @@ Strudel function `OLAProcessor` from the superdough package.
 
 # open
 
-Strudel function `open` from the pattern package.
+A signal that goes from 0 to 1 over one cycle, and then stays at 1 forever. Mainly useful in combination with other functions that reset the cycle. See also close .
 
 # parray
 
-Strudel function `parray` from the pattern package with documented parameters.
+Turns a list of patterns into a single pattern which outputs list-values
 
 # parseNumeral
 
-Strudel function `parseNumeral` from the pattern package with documented parameters.
+parses a number. supports midi notes as strings
 
 # per
 
-Strudel function `per` from the pattern package.
+A pattern measuring the 'shortness' of events, or in other words, the duration of pattern events, in events per cycle. per doesn't have structure itself, but takes structure, and therefore event durations, from the pattern that it is combined with. For example per.struct("1 1 [1 1] 1") would give the same as "4 4 [8 8] 4" . See also its reciprocal, cyclesPer .
 
 # perlin
 
-Strudel function `perlin` from the pattern package.
+Generates a continuous pattern of perlin noise , in the range 0..1.
 
 # perx
 
-Strudel function `perx` from the pattern package.
+Like per but measures the shortness of events according to an exponential curve. In particular, where the event duration halves, the returned value increases by one. perx.struct("1 1 [1 [1 1]] 1") would therefore be the same as "3 3 [4 [5 5]] 3" .
 
 # pianoroll
 
-Strudel function `pianoroll` from the draw package with documented parameters.
+Visualises a pattern as a scrolling 'pianoroll', displayed in the background of the editor. To show a pianoroll for all running patterns, use all(pianoroll) . To have a pianoroll appear below a pattern instead, prefix with _ , e.g.: sound("bd sd")._pianoroll() .
 
 # pickAndRename
 
-Strudel function `pickAndRename` from the superdough package with documented parameters.
+Selects entries from source and renames them via map
 
 # pickmodOut
 
-Strudel function `pickmodOut` from the pattern package with documented parameters.
+The same as pickOut , but if you pick a number greater than the size of the list, it wraps around, rather than sticking at the maximum value.
 
 # pickOut
 
-Strudel function `pickOut` from the pattern package with documented parameters.
+Similar to pick , but it applies an outerJoin instead of an innerJoin.
 
 # pitchwheel
 
-Strudel function `pitchwheel` from the draw package with documented parameters.
+Renders a pitch circle to visualize frequencies within one octave
 
 # polymeter
 
-Strudel function `polymeter` from the pattern package with documented parameters.
+Experimental Aligns the steps of the patterns, creating polymeters. The patterns are repeated until they all fit the cycle. For example, in the below the first pattern is repeated twice, and the second is repeated three times, to fit the lowest common multiple of six steps.
 
 # press
 
-Strudel function `press` from the pattern package.
+Syncopates a rhythm, by shifting each event halfway into its timespan.
 
 # pressBy
 
-Strudel function `pressBy` from the pattern package.
+Like press, but allows you to specify the amount by which each event is shifted. pressBy(0.5) is the same as press, while pressBy(1/3) shifts each event by a third of its timespan.
+
+# pure
+
+Strudel function `pure` from the pattern package with documented parameters.
 
 # rand
 
-Strudel function `rand` from the pattern package.
+A continuous pattern of random numbers, between 0 and 1.
 
 # rand2
 
-Strudel function `rand2` from the pattern package.
+A continuous pattern of random numbers, between -1 and 1
 
 # randL
 
-Strudel function `randL` from the pattern package with documented parameters.
+Creates a list of random numbers of the given length
 
 # randomSample
 
@@ -528,31 +572,39 @@ Strudel function `randomSample` from the superdough package.
 
 # ref
 
-Strudel function `ref` from the pattern package with documented parameters.
+exposes a custom value at query time. basically allows mutating state without evaluation
 
 # register
 
-Strudel function `register` from the pattern package with documented parameters.
+Registers a new pattern method. The method is added to the Pattern class + the standalone function is returned from register.
+
+# registerControl
+
+Strudel function `registerControl` from the core package with documented parameters.
+
+# registerMultiControl
+
+Strudel function `registerMultiControl` from the core package with documented parameters.
 
 # reify
 
-Strudel function `reify` from the pattern package with documented parameters.
+Turns something into a pattern via pure(), unless it's already a pattern. If a string parser is set via {@link setStringParser}, that is used to reify strings.
 
 # renderPatternAudioInChunks
 
-Strudel function `renderPatternAudioInChunks` from the webaudio package with documented parameters.
+Renders a whole pattern to an OfflineAudioContext in small chunks. Rendering in chunks provides better rendering performance by keeping the overall audio graph smaller. Not suppoerted on Firefox
 
 # renderPatternAudioWhole
 
-Strudel function `renderPatternAudioWhole` from the webaudio package with documented parameters.
+Renders a whole pattern to an OfflineAudioContext in one go.
 
 # repl
 
-Strudel function `repl` from the core package with documented parameters.
+Creates a new Repl
 
 # replicate
 
-Strudel function `replicate` from the pattern package.
+Experimental replicate is similar to extend , except that replicate will "replicate" the thing being extended. This will only differ from extend when the input pattern differs from cycle to cycle.
 
 # rev
 
@@ -564,31 +616,31 @@ Create a pattern of numbers from 0 to n-1.
 
 # samples
 
-Strudel function `samples` from the superdough package.
+Loads a collection of samples to use with s
 
 # saw
 
-Strudel function `saw` from the pattern package.
+A sawtooth signal between 0 and 1.
 
 # saw2
 
-Strudel function `saw2` from the pattern package.
+A sawtooth signal between -1 and 1 (like saw , but bipolar).
 
 # scheduleHapsChunk
 
-Strudel function `scheduleHapsChunk` from the webaudio package with documented parameters.
+Schedule all haps between 2 checkpoints
 
 # scramble
 
-Strudel function `scramble` from the pattern package.
+Slices a pattern into the given number of parts, then plays those parts at random. Similar to shuffle , but parts might be played more than once, or not at all, per cycle.
 
 # scut
 
-Strudel function `scut` from the core package with documented parameters.
+Similar to 'cut', but notes that begin at the same time don't cut eachother off.
 
 # secondsPer
 
-Strudel function `secondsPer` from the pattern package.
+A pattern measuring the duration of events, in seconds per event. secondsPer doesn't have structure itself, but takes structue, and therefore event durations, from the pattern that it is combined with. For example secondsPer.struct("1 1 [1 1] 1") with cps = 1 would give the same as "0.25 0.25 [0.125 0.125] 0.25" .
 
 # segment
 
@@ -600,59 +652,59 @@ Concatenate patterns within one cycle.
 
 # seqPLoop
 
-Strudel function `seqPLoop` from the pattern package with documented parameters.
+Similarly to arrange , allows you to arrange multiple patterns together over multiple cycles. Unlike arrange , you specify a start and stop time for each pattern rather than duration, which means that patterns can overlap.
 
 # sequenceP
 
-Strudel function `sequenceP` from the pattern package with documented parameters.
+Takes a list of patterns, and returns a pattern of lists.
 
 # setClockTime
 
-Strudel function `setClockTime` from the core package with documented parameters.
+define how the clock time should be computed
 
 # setcpm
 
-Strudel function `setcpm` from the core package with documented parameters.
+Changes the global tempo to the given cycles per minute
 
 # setCpsFunc
 
-Strudel function `setCpsFunc` from the core package with documented parameters.
+define how Cycles per seconds are computed
 
 # setDefaultJoin
 
-Strudel function `setDefaultJoin` from the pattern package with documented parameters.
+Sets the default method of combining events from two patterns (aka alignment ) in Strudel. The default method is 'in', meaning that patterns to the left will (typically) dictate the event timings when combined with patterns to the right. By changing alignment to 'out', the opposite will happen. With 'mix', they will combine their event timings. Note that we say the default method, because alignments can also be set explicitly with calls like 'add.mix', 'set.squeeze', etc.
 
 # setGainCurve
 
-Strudel function `setGainCurve` from the superdough package with documented parameters.
+Apply a function to all gains provided in patterns. Can be used to rescale gain to be quadratic, exponential, etc. rather than linear
 
 # setIsStarted
 
-Strudel function `setIsStarted` from the core package with documented parameters.
+start/stop the scheduler
 
 # setMaxPolyphony
 
-Strudel function `setMaxPolyphony` from the superdough package with documented parameters.
+Set the max polyphony. If notes are ringing out via release then they will start to die out in first-in-first-out order once the max polyphony has been hit
 
 # setPattern
 
-Strudel function `setPattern` from the core package with documented parameters.
+Set the currently running pattern
 
 # setScheduleFunc
 
-Strudel function `setScheduleFunc` from the core package with documented parameters.
+Set the function that applies a function for a given time and cps
 
 # setTime
 
-Strudel function `setTime` from the core package with documented parameters.
+define how the cycle time should be computed
 
 # shuffle
 
-Strudel function `shuffle` from the pattern package.
+Slices a pattern into the given number of parts, then plays those parts in random order. Each part will be played exactly once per cycle.
 
 # signal
 
-Strudel function `signal` from the pattern package with documented parameters.
+Creates a "signal", an unstructured pattern consisting of a single value that changes over time.
 
 # silence
 
@@ -660,15 +712,15 @@ A silent pattern.
 
 # sine
 
-Strudel function `sine` from the pattern package.
+A sine signal between 0 and 1.
 
 # sine2
 
-Strudel function `sine2` from the pattern package.
+A sine signal between -1 and 1 (like sine , but bipolar).
 
 # sinefold
 
-Strudel function `sinefold` from the core package with documented parameters.
+Wavefolding distortion composed with sinusoid
 
 # slow
 
@@ -676,15 +728,15 @@ Slow down a pattern.
 
 # slowcatPrime
 
-Strudel function `slowcatPrime` from the pattern package with documented parameters.
+Concatenation: combines a list of patterns, switching between them successively, one per cycle. Unlike slowcat, this version will skip cycles.
 
 # smooth
 
-Strudel function `smooth` from the pattern package.
+Turns a pattern of numbers into a continuous signal. Each number in the pattern specifies the value at its onset, and over the duration of the hap, it will linearly transition to the value of the next hap. Alternatively, the end value of a hap can be specified explicitly using array notation, in which case there will be a hard jump from the end value of the hap, and the begin value of the next hap. Similar to other signals like saw or perlin , this signal should be sampled at regular intervals to actually get the desired result.
 
 # soft
 
-Strudel function `soft` from the core package with documented parameters.
+Soft-clipping distortion
 
 # sound
 
@@ -692,27 +744,27 @@ Play a named sound or synthesizer.
 
 # soundAlias
 
-Strudel function `soundAlias` from the superdough package with documented parameters.
+Register an alias for a sound.
 
 # spiral
 
-Strudel function `spiral` from the draw package with documented parameters.
+Displays a spiral visual.
 
 # splice
 
-Strudel function `splice` from the core package.
+Works the same as slice, but changes the playback speed of each slice to match the duration of its step.
 
 # square
 
-Strudel function `square` from the pattern package.
+A square signal between 0 and 1.
 
 # square2
 
-Strudel function `square2` from the pattern package.
+A square signal between -1 and 1 (like square , but bipolar).
 
 # squeeze
 
-Strudel function `squeeze` from the pattern package with documented parameters.
+Pick from the list of values (or patterns of values) via the index using the given pattern of integers. The selected pattern will be compressed to fit the duration of the selecting event
 
 # stack
 
@@ -720,19 +772,19 @@ Play patterns simultaneously.
 
 # steady
 
-Strudel function `steady` from the pattern package with documented parameters.
+A signal consisting of a constant value. Similar to {@link pure}, except that function creates a pattern with one event per cycle, whereas 'steady' patterns don't have a discrete structure.
 
 # stepalt
 
-Strudel function `stepalt` from the pattern package with documented parameters.
+Experimental Concatenates patterns stepwise, according to an inferred 'steps per cycle'. Similar to stepcat , but if an argument is a list, the whole pattern will alternate between the elements in the list.
 
 # stepcat
 
-Strudel function `stepcat` from the pattern package with documented parameters.
+'Concatenates' patterns like fastcat , but proportional to a number of steps per cycle. The steps can either be inferred from the pattern, or provided as a [length, pattern] pair. Has the alias timecat .
 
 # stringifyValues
 
-Strudel function `stringifyValues` from the pattern package with documented parameters.
+Takes values -- typically derived from events, i.e. hap s -- and renders them into a readable format
 
 # struct
 
@@ -740,255 +792,279 @@ Apply a rhythmic structure to a pattern.
 
 # stut
 
-Strudel function `stut` from the core package with documented parameters.
+Deprecated. Like echo, but the last 2 parameters are flipped.
 
 # tables
 
-Strudel function `tables` from the superdough package with documented parameters.
+Loads a collection of wavetables to use with s
 
 # time
 
-Strudel function `time` from the pattern package.
+A signal representing the cycle time.
+
+# toBipolar
+
+Strudel function `toBipolar` from the pattern package.
 
 # tri
 
-Strudel function `tri` from the pattern package.
+A triangle signal between 0 and 1.
 
 # tri2
 
-Strudel function `tri2` from the pattern package.
+A triangle signal between -1 and 1 (like tri , but bipolar).
 
 # unionWithObj
 
-Strudel function `unionWithObj` from the pattern package with documented parameters.
+combine two objects into one
 
 # uniq
 
-Strudel function `uniq` from the pattern package with documented parameters.
+Remove duplicates from list
 
 # uniqsort
 
-Strudel function `uniqsort` from the pattern package with documented parameters.
+Remove duplicate primitives from list, sorting in the process. Mutates argument! Use {@link uniqsortr} for objects instead.
 
 # uniqsortr
 
-Strudel function `uniqsortr` from the pattern package with documented parameters.
+Remove duplicate objects from list, sorting in the process. Mutates argument! Use {@link uniqsort} for primitives instead.
 
 # useRNG
 
-Strudel function `useRNG` from the pattern package with documented parameters.
+Sets which random number generator to use. Historically Strudel would use useRNG('legacy') , which remains the default. To use a new more statistically precise RNG, try useRNG('precise') .
 
 # wchoose
 
-Strudel function `wchoose` from the pattern package with documented parameters.
+Chooses randomly from the given list of elements by giving a probability to each element
 
 # wchooseCycles
 
-Strudel function `wchooseCycles` from the pattern package with documented parameters.
+Picks one of the elements at random each cycle by giving a probability to each element
 
 # withSeed
 
-Strudel function `withSeed` from the pattern package with documented parameters.
+Modify a pattern by applying a function to the randomSeed control if present
+
+# withVal
+
+Strudel function `withVal` from the core package with documented parameters.
 
 # xfade
 
-Strudel function `xfade` from the core package with documented parameters.
+Cross-fades between left and right from 0 to 1: 0 = (full left, no right) .5 = (both equal) 1 = (no left, full right)
 
 # zip
 
-Strudel function `zip` from the pattern package with documented parameters.
+Experimental 'zips' together the steps of the provided patterns. This can create a long repetition, taking place over a single, dense cycle. Using pace to set the number of steps per cycle is therefore usually recommended.
 
 # add
 
-Strudel pattern method `add` from the pattern package.
+Assumes a pattern of numbers. Adds the given number to each item in the pattern.
 
 # addVoicings
 
-Strudel pattern method `addVoicings` from the tonal package with documented parameters.
+Adds a new custom voicing dictionary.
 
 # adsr
 
-Strudel pattern method `adsr` from the core package with documented parameters.
+ADSR envelope: Combination of Attack, Decay, Sustain, and Release.
 
 # almostAlways
 
-Strudel pattern method `almostAlways` from the pattern package.
+Shorthand for .sometimesBy(0.9, fn)
 
 # almostNever
 
-Strudel pattern method `almostNever` from the pattern package.
+Shorthand for .sometimesBy(0.1, fn)
 
 # always
 
-Strudel pattern method `always` from the pattern package.
+Shorthand for .sometimesBy(1, fn) (always calls fn)
 
 # anchor
 
-Strudel pattern method `anchor` from the core package with documented parameters.
+The top note to align the voicing to. Defaults to c5
 
 # and
 
-Strudel pattern method `and` from the pattern package with documented parameters.
+performs a && b
+
+# appBoth
+
+Strudel pattern method `appBoth` from the pattern package with documented parameters.
+
+# appLeft
+
+Strudel pattern method `appLeft` from the pattern package with documented parameters.
 
 # apply
 
-Strudel pattern method `apply` from the pattern package.
+Applies the given function to the pattern. Like layer, but with a single function:
 
 # applyHannWindow
 
-Strudel pattern method `applyHannWindow` from the superdough package with documented parameters.
+Apply Hann window in-place
+
+# appRight
+
+Strudel pattern method `appRight` from the pattern package with documented parameters.
+
+# appWhole
+
+Strudel pattern method `appWhole` from the pattern package with documented parameters.
 
 # arp
 
-Strudel pattern method `arp` from the pattern package.
+Selects indices in in stacked notes.
 
 # arpWith
 
-Strudel pattern method `arpWith` from the pattern package.
+Selects indices in in stacked notes.
 
 # as
 
-Strudel pattern method `as` from the core package with documented parameters.
+Sets properties in a batch.
 
 # asNumber
 
-Strudel pattern method `asNumber` from the pattern package.
+Creates a new pattern with all values parsed as numerals.
 
 # attack
 
-Strudel pattern method `attack` from the core package with documented parameters.
+Amplitude envelope attack time: Specifies how long it takes for the sound to reach its peak value, relative to the onset.
 
 # band
 
-Strudel pattern method `band` from the pattern package.
+Performs a bitwise and on each number and the given factor
 
 # bank
 
-Strudel pattern method `bank` from the core package with documented parameters.
+Select the sound bank to use. To be used together with s . The bank name (+ "_") will be prepended to the value of s .
 
 # beat
 
-Strudel pattern method `beat` from the pattern package with documented parameters.
+Changes the structure of a pattern by dividing the cycle into equal segments (total number of beats) and allowing to specify at which segment (beat) the pattern is played.
 
 # begin
 
-Strudel pattern method `begin` from the core package with documented parameters.
+A pattern of numbers from 0 to 1. Skips the beginning of each sample, e.g. 0.25 to cut off the first quarter from each sample.
 
 # blshift
 
-Strudel pattern method `blshift` from the pattern package.
+Performs a bitwise left shift on each number by the given factor
 
 # bmod
 
-Strudel pattern method `bmod` from the core package with documented parameters.
+Modulates with the output from a given bus . Can be called in sequence like pat.bmod(...).bmod(...) to set up multiple modulators Send to an audio bus with otherPat.bus(..) . There are two ways to declare which control will be modulated: Explicitly put control in the config (e.g. bmod({ id: 2, c: "lpf" }) ) If the control parameter is absent, the control immediately before the bmod call will be used (e.g. s("saw").lpf(500).bmod({ id: 2 }) to modulate lpf ) Modulators can be referred to by id so that they can be updated later e.g. inside a sometimes . See example below.
 
 # bor
 
-Strudel pattern method `bor` from the pattern package.
+Performs a bitwise or on each number and the given factor
 
 # bpattack
 
-Strudel pattern method `bpattack` from the core package with documented parameters.
+Sets the attack duration for the bandpass filter envelope.
 
 # bpdc
 
-Strudel pattern method `bpdc` from the core package with documented parameters.
+DC offset of the LFO for the bandpass filter
 
 # bpdecay
 
-Strudel pattern method `bpdecay` from the core package with documented parameters.
+Sets the decay duration for the bandpass filter envelope.
 
 # bpdepth
 
-Strudel pattern method `bpdepth` from the core package with documented parameters.
+Depth of the LFO for the bandpass filter
 
 # bpdepthfrequency
 
-Strudel pattern method `bpdepthfrequency` from the core package with documented parameters.
+Depth of the LFO for the bandpass filter, in HZ
 
 # bpenv
 
-Strudel pattern method `bpenv` from the core package with documented parameters.
+Sets the bandpass filter envelope modulation depth.
 
 # bpf
 
-Strudel pattern method `bpf` from the core package with documented parameters.
+Sets the center frequency of the b and- p ass f ilter. When using mininotation, you can also optionally supply the 'bpq' parameter separated by ':'.
 
 # bpq
 
-Strudel pattern method `bpq` from the core package with documented parameters.
+Sets the b and- p ass q -factor (resonance).
 
 # bprate
 
-Strudel pattern method `bprate` from the core package with documented parameters.
+Rate of the LFO for the bandpass filter
 
 # bprelease
 
-Strudel pattern method `bprelease` from the core package with documented parameters.
+Sets the release time for the bandpass filter envelope.
 
 # bpshape
 
-Strudel pattern method `bpshape` from the core package with documented parameters.
+Shape of the LFO for the bandpass filter
 
 # bpskew
 
-Strudel pattern method `bpskew` from the core package with documented parameters.
+Skew of the LFO for the bandpass filter
 
 # bpsustain
 
-Strudel pattern method `bpsustain` from the core package with documented parameters.
+Sets the sustain amplitude for the bandpass filter envelope.
 
 # bpsync
 
-Strudel pattern method `bpsync` from the core package with documented parameters.
+Cycle-synced rate of the LFO for the bandpass filter
 
 # brak
 
-Strudel pattern method `brak` from the pattern package.
+Returns a new pattern where every other cycle is played once, twice as fast, and offset in time by one quarter of a cycle. Creates a kind of breakbeat feel.
 
 # brshift
 
-Strudel pattern method `brshift` from the pattern package.
+Performs a bitwise right shift on each number by the given factor
 
 # bus
 
-Strudel pattern method `bus` from the core package with documented parameters.
+A bus is a send which can be used for mixing patterns. It combines with.. s("bus") to play that bus through another pattern (for, say, applying non-linear effects like distortion to multiple signals) otherPat.bmod(..) (to modulate another pattern with the bus)
 
 # busgain
 
-Strudel pattern method `busgain` from the core package with documented parameters.
+Postgain multiplier prior to sending the signal to the audio bus.
 
 # bxor
 
-Strudel pattern method `bxor` from the pattern package.
+Performs a bitwise xor on each number and the given factor
 
 # byteBeatExpression
 
-Strudel pattern method `byteBeatExpression` from the core package with documented parameters.
+Create byte beats with custom expressions
 
 # byteBeatStartTime
 
-Strudel pattern method `byteBeatStartTime` from the core package with documented parameters.
+Create byte beats with custom expressions
 
 # ccn
 
-Strudel pattern method `ccn` from the core package with documented parameters.
+MIDI control number: Sends a MIDI control change message.
 
 # ccv
 
-Strudel pattern method `ccv` from the core package with documented parameters.
+MIDI control value: Sends a MIDI control change message.
 
 # ceil
 
-Strudel pattern method `ceil` from the pattern package.
+Assumes a numerical pattern. Returns a new pattern with all values set to their mathematical ceiling. E.g. 3.2 replaced with 4 , and -4.2 replaced with -4 .
 
 # channel
 
-Strudel pattern method `channel` from the core package with documented parameters.
+Choose the channel the pattern is sent to
 
 # channels
 
-Strudel pattern method `channels` from the core package with documented parameters.
+Allows you to set the output channels on the interface
 
 # choose
 
@@ -996,7 +1072,7 @@ Strudel pattern method `choose` from the pattern package with documented paramet
 
 # choose2
 
-Strudel pattern method `choose2` from the pattern package with documented parameters.
+As with choose, but the pattern that this method is called on should be in the range -1 .. 1
 
 # chop
 
@@ -1004,59 +1080,59 @@ Chop each sample into slices.
 
 # chord
 
-Strudel pattern method `chord` from the core package with documented parameters.
+The chord to voice
 
 # chorus
 
-Strudel pattern method `chorus` from the core package with documented parameters.
+mix control for the chorus effect
 
 # chunk
 
-Strudel pattern method `chunk` from the pattern package with documented parameters.
+Divides a pattern into a given number of parts, then cycles through those parts in turn, applying the given function to each part in turn (one part per cycle).
 
 # chunkBack
 
-Strudel pattern method `chunkBack` from the pattern package.
+Like chunk , but cycles through the parts in reverse order. Known as chunk' in tidalcycles
 
 # chunkBackInto
 
-Strudel pattern method `chunkBackInto` from the pattern package.
+Like chunkInto , but moves backwards through the chunks.
 
 # chunkInto
 
-Strudel pattern method `chunkInto` from the pattern package.
+Like chunk , but the function is applied to a looped subcycle of the source pattern.
 
 # clip
 
-Strudel pattern method `clip` from the core package with documented parameters.
+Multiplies the duration with the given number. Also cuts samples off at the end if they exceed the duration.
 
 # coarse
 
-Strudel pattern method `coarse` from the core package with documented parameters.
+Fake-resampling for lowering the sample rate. Caution: This effect seems to only work in chromium based browsers
 
 # color
 
-Strudel pattern method `color` from the core package with documented parameters.
+Sets the color of the hap in visualizations like pianoroll or highlighting.
 
 # compress
 
-Strudel pattern method `compress` from the pattern package.
+Compress each cycle into the given timespan, leaving a gap
 
 # compressor
 
-Strudel pattern method `compressor` from the core package.
+Dynamics Compressor. The params are compressor("threshold:ratio:knee:attack:release") More info here
 
 # computeMagnitudes
 
-Strudel pattern method `computeMagnitudes` from the superdough package.
+Compute squared magnitudes for peak finding
 
 # contract
 
-Strudel pattern method `contract` from the pattern package.
+Experimental Contracts the step size of the pattern by the given factor. See also expand .
 
 # control
 
-Strudel pattern method `control` from the core package with documented parameters.
+MIDI control: Sends a MIDI control change message.
 
 # cpm
 
@@ -1064,103 +1140,111 @@ Strudel pattern method `cpm` from the pattern package.
 
 # crush
 
-Strudel pattern method `crush` from the core package with documented parameters.
+Bit crusher effect.
 
 # cut
 
-Strudel pattern method `cut` from the core package with documented parameters.
+In the style of classic drum-machines, cut will stop a playing sample as soon as another samples with in same cutgroup is to be played. An example would be an open hi-hat followed by a closed one, essentially muting the open.
 
 # decay
 
-Strudel pattern method `decay` from the core package with documented parameters.
+Amplitude envelope decay time: the time it takes after the attack time to reach the sustain level. Note that the decay is only audible if the sustain value is lower than 1.
+
+# defragmentHaps
+
+Strudel pattern method `defragmentHaps` from the pattern package.
 
 # degrade
 
-Strudel pattern method `degrade` from the pattern package.
+Randomly removes 50% of events from the pattern. Shorthand for .degradeBy(0.5)
 
 # degradeBy
 
-Strudel pattern method `degradeBy` from the pattern package with documented parameters.
+Randomly removes events from the pattern by a given amount. 0 = 0% chance of removal 1 = 100% chance of removal
 
 # degradeByWith
 
-Strudel pattern method `degradeByWith` from the pattern package with documented parameters.
+degradeByWith is like degradeBy , but with control over the signal used to degrade the pattern. It removes events from a pattern given a signal of numbers and a cutoff value for interpreting that pattern as true or false. degradeBy(x) is essentially degradeByWith(rand, x)
 
 # delay
 
-Strudel pattern method `delay` from the core package with documented parameters.
+Sets the level of the delay signal. When using mininotation, you can also optionally add the 'delaytime' and 'delayfeedback' parameter, separated by ':'.
 
 # delayfeedback
 
-Strudel pattern method `delayfeedback` from the core package with documented parameters.
+Sets the level of the signal that is fed back into the delay. Caution: Values >= 1 will result in a signal that gets louder and louder! Don't do it
 
 # delaysync
 
-Strudel pattern method `delaysync` from the core package with documented parameters.
+Sets the time of the delay effect in cycles.
 
 # delaytime
 
-Strudel pattern method `delaytime` from the core package with documented parameters.
+Sets the time of the delay effect in seconds.
 
 # detune
 
-Strudel pattern method `detune` from the core package with documented parameters.
+Set detune for stacked voices of supported oscillators.
 
 # dictionary
 
-Strudel pattern method `dictionary` from the core package with documented parameters.
+Which dictionary to use for the voicings. This falls back to the default dictionary if not provided
+
+# discreteOnly
+
+Strudel pattern method `discreteOnly` from the pattern package.
 
 # distort
 
-Strudel pattern method `distort` from the core package with documented parameters.
+Wave shaping distortion. CAUTION: it can get loud. Second option in optional array syntax (ex: ".9:.5") applies a postgain to the output. Third option sets the waveshaping type. Most useful values are usually between 0 and 10 (depending on source gain). If you are feeling adventurous, you can turn it up to 11 and beyond ;)
 
 # distorttype
 
-Strudel pattern method `distorttype` from the core package with documented parameters.
+Type of waveshaping distortion to apply.
 
 # distortvol
 
-Strudel pattern method `distortvol` from the core package with documented parameters.
+Postgain for waveshaping distortion.
 
 # div
 
-Strudel pattern method `div` from the pattern package.
+Divides each number by the given factor.
 
 # djf
 
-Strudel pattern method `djf` from the core package with documented parameters.
+DJ filter, below 0.5 is low pass filter, above is high pass filter.
 
 # drive
 
-Strudel pattern method `drive` from the core package with documented parameters.
+Filter overdrive for supported filter types
 
 # drop
 
-Strudel pattern method `drop` from the pattern package.
+Experimental Drops the given number of steps from a pattern. A positive number will drop steps from the start of a pattern, and a negative number from the end.
 
 # dry
 
-Strudel pattern method `dry` from the core package with documented parameters.
+Set dryness of reverb. See room and size for more information about reverb.
 
 # duckattack
 
-Strudel pattern method `duckattack` from the core package with documented parameters.
+The time required for the ducked signal(s) to return to their normal volume. Can vary across orbits with the ':' mininotation, e.g. duckonset("0:0.003") . Note: this requires first applying the effect to multiple orbits with e.g. duckorbit("2:3") .
 
 # duckdepth
 
-Strudel pattern method `duckdepth` from the core package with documented parameters.
+The amount of ducking applied to target orbit Can vary across orbits with the ':' mininotation, e.g. duckdepth("0.3:0.1") . Note: this requires first applying the effect to multiple orbits with e.g. duckorbit("2:3") .
 
 # duckonset
 
-Strudel pattern method `duckonset` from the core package with documented parameters.
+The time required for the ducked signal(s) to reach their lowest volume. Can be used to prevent clicking or for creative rhythmic effects. Can vary across orbits with the ':' mininotation, e.g. duckonset("0:0.003") . Note: this requires first applying the effect to multiple orbits with e.g. duckorbit("2:3") .
 
 # duckorbit
 
-Strudel pattern method `duckorbit` from the core package with documented parameters.
+Modulate the amplitude of an orbit to create a "sidechain" like effect. Can be applied to multiple orbits with the ':' mininotation, e.g. duckorbit("2:3")
 
 # duration
 
-Strudel pattern method `duration` from the core package with documented parameters.
+Sets the duration of the event in cycles. Similar to clip / legato, it also cuts samples off at the end if they exceed the duration.
 
 # early
 
@@ -1168,27 +1252,27 @@ Nudge a pattern to start earlier.
 
 # echo
 
-Strudel pattern method `echo` from the core package with documented parameters.
+Superimpose and offset multiple times, gradually decreasing the velocity
 
 # echoWith
 
-Strudel pattern method `echoWith` from the pattern package with documented parameters.
+Superimpose and offset multiple times, applying the given function each time.
 
 # end
 
-Strudel pattern method `end` from the core package with documented parameters.
+The same as .begin, but cuts off the end off each sample.
 
 # env
 
-Strudel pattern method `env` from the core package with documented parameters.
+Configures an envelope. Can be called in sequence like pat.env(...).env(...) to set up multiple envelopes There are two ways to declare which control will be modulated: Explicitly put control in the config (e.g. env({ c: "lpf" }) ) If the control parameter is absent, the control immediately before the env call will be used (e.g. s("saw").lpf(500).env({ a: 1 }) to modulate lpf ) Modulators can be referred to by id so that they can be updated later e.g. inside a sometimes . See example below.
 
 # eq
 
-Strudel pattern method `eq` from the pattern package with documented parameters.
+performs a == b
 
 # eqt
 
-Strudel pattern method `eqt` from the pattern package with documented parameters.
+performs a === b (strictly equal)
 
 # euclid
 
@@ -1196,31 +1280,31 @@ Apply a Euclidean rhythm to a pattern.
 
 # euclidish
 
-Strudel pattern method `euclidish` from the pattern package with documented parameters.
+A 'euclid' variant with an additional parameter that morphs the resulting rhythm from 0 (no morphing) to 1 (completely 'even'). For example sound("bd").euclidish(3,8,0) would be the same as sound("bd").euclid(3,8) , and sound("bd").euclidish(3,8,1) would be the same as sound("bd bd bd") . sound("bd").euclidish(3,8,0.5) would have a groove somewhere between. Inspired by the work of Malcom Braff.
 
 # euclidLegato
 
-Strudel pattern method `euclidLegato` from the pattern package with documented parameters.
+Similar to euclid , but each pulse is held until the next pulse, so there will be no gaps. A negative number of steps changes it into euclid .
 
 # euclidLegatoRot
 
-Strudel pattern method `euclidLegatoRot` from the pattern package with documented parameters.
+Similar to euclid , but each pulse is held until the next pulse, so there will be no gaps, and has an additional parameter for 'rotating' the resulting sequence. A negative number of steps changes it into euclidRot .
 
 # euclidRot
 
-Strudel pattern method `euclidRot` from the pattern package with documented parameters.
+Like euclid , but has an additional parameter for 'rotating' the resulting sequence.
 
 # every
 
-Strudel pattern method `every` from the pattern package with documented parameters.
+An alias for firstOf
 
 # expand
 
-Strudel pattern method `expand` from the pattern package.
+Experimental Expands the step size of the pattern by the given factor.
 
 # extend
 
-Strudel pattern method `extend` from the pattern package.
+Experimental extend is similar to fast in that it increases its density, but it also increases the step count accordingly. So stepcat("a b".extend(2), "c d") would be the same as "a b a b c d" , whereas stepcat("a b".fast(2), "c d") would be the same as "[a b] [a b] c d" .
 
 # fadeTime
 
@@ -1228,7 +1312,7 @@ Strudel pattern method `fadeTime` from the core package with documented paramete
 
 # fanchor
 
-Strudel pattern method `fanchor` from the core package with documented parameters.
+controls the center of the filter envelope. 0 is unipolar positive, .5 is bipolar, 1 is unipolar negative
 
 # fast
 
@@ -1236,207 +1320,215 @@ Speed up a pattern.
 
 # fastChunk
 
-Strudel pattern method `fastChunk` from the pattern package.
+Like chunk , but the cycles of the source pattern aren't repeated for each set of chunks.
 
 # fastGap
 
-Strudel pattern method `fastGap` from the pattern package.
+speeds up a pattern like fast, but rather than it playing multiple times as fast would it instead leaves a gap in the remaining space of the cycle. For example, the following will play the sound pattern "bd sn" only once but compressed into the first half of the cycle, i.e. twice as fast.
 
 # filter
 
-Strudel pattern method `filter` from the pattern package with documented parameters.
+Filters haps using the given function
 
 # filterHaps
 
-Strudel pattern method `filterHaps` from the pattern package with documented parameters.
+Returns a new Pattern, which only returns {@link Hap}s that meet the given test.
 
 # filterValues
 
-Strudel pattern method `filterValues` from the pattern package with documented parameters.
+As with {@link Pattern#filterHaps}, but the function is applied to values inside haps.
 
 # filterWhen
 
-Strudel pattern method `filterWhen` from the pattern package with documented parameters.
+Filters haps by their begin time
 
 # findPeaks
 
-Strudel pattern method `findPeaks` from the superdough package.
+Find peaks in spectrum magnitudes
+
+# firstCycle
+
+Strudel pattern method `firstCycle` from the pattern package with documented parameters.
+
+# firstCycleValues
+
+Strudel pattern method `firstCycleValues` from the pattern package.
 
 # firstOf
 
-Strudel pattern method `firstOf` from the pattern package with documented parameters.
+Applies the given function every n cycles, starting from the first cycle.
 
 # floor
 
-Strudel pattern method `floor` from the pattern package.
+Assumes a numerical pattern. Returns a new pattern with all values set to their mathematical floor. E.g. 3.7 replaced with to 3 , and -4.2 replaced with -5 .
 
 # fm
 
-Strudel pattern method `fm` from the core package with documented parameters.
+Sets the Frequency Modulation of the synth. Controls the modulation index, which defines the brightness of the sound. A number may be added afterwards to control the modulation index of any of the 8 individual FMs (e.g. fm3 ). Also, FMs may be routed into each other with matrix commands like fm13 , which would send fm1 back into fm3
 
 # fmattack
 
-Strudel pattern method `fmattack` from the core package with documented parameters.
+Attack time for the FM envelope: time it takes to reach maximum modulation A number may be added afterwards to control the attack of the envelope of any of the 8 individual FMs (e.g. fmatt5 )
 
 # fmdecay
 
-Strudel pattern method `fmdecay` from the core package with documented parameters.
+Decay time for the FM envelope: seconds until the sustain level is reached after the attack phase. A number may be added afterwards to control the decay of the envelope of any of the 8 individual FMs (e.g. fmdec6 )
 
 # fmenv
 
-Strudel pattern method `fmenv` from the core package with documented parameters.
+Ramp type of fm envelope. Exp might be a bit broken.. A number may be added afterwards to control the envelope of any of the 8 individual FMs (e.g. fmenv4 )
 
 # fmh
 
-Strudel pattern method `fmh` from the core package with documented parameters.
+Sets the Frequency Modulation Harmonicity Ratio. Controls the timbre of the sound. Whole numbers and simple ratios sound more natural, while decimal numbers and complex ratios sound metallic. A number may be added afterwards to control the harmonicity of any of the 8 individual FMs (e.g. fmh2 )
 
 # fmrelease
 
-Strudel pattern method `fmrelease` from the core package with documented parameters.
+Release time for the FM envelope: how much modulation is applied after the note is released A number may be added afterwards to control the release of the envelope of any of the 8 individual FMs (e.g. fmrel8 )
 
 # fmsustain
 
-Strudel pattern method `fmsustain` from the core package with documented parameters.
+Sustain level for the FM envelope: how much modulation is applied after the decay phase A number may be added afterwards to control the sustain of the envelope of any of the 8 individual FMs (e.g. fmsus7 )
 
 # fmwave
 
-Strudel pattern method `fmwave` from the core package with documented parameters.
+Waveform of the fm modulator A number may be added afterwards to control the waveform any of the 8 individual FMs (e.g. fmwave6 )
 
 # freq
 
-Strudel pattern method `freq` from the core package with documented parameters.
+Set frequency of sound.
 
 # fscope
 
-Strudel pattern method `fscope` from the webaudio package with documented parameters.
+Renders an oscilloscope for the frequency domain of the audio signal.
 
 # ftype
 
-Strudel pattern method `ftype` from the core package with documented parameters.
+Sets the filter type. The ladder filter is more aggressive. More types might be added in the future.
 
 # FX
 
-Strudel pattern method `FX` from the pattern package with documented parameters.
+Establishes an FX chain. Can be called by chaining .FX(fx1).FX(fx2).. calls and/or in a single .FX(fx1, fx2, ..) call. The fx1, .. are patterns which establish the controls of the given effect. See examples.
 
 # gain
 
-Strudel pattern method `gain` from the core package with documented parameters.
+Controls the gain by an exponential amount.
 
 # grow
 
-Strudel pattern method `grow` from the pattern package.
+Experimental Progressively grows the pattern by 'n' steps until the full pattern is played, or if a second value is given (using mininotation list syntax with : ), that number of times. A positive number will progressively grow steps from the start of a pattern, and a negative number from the end.
 
 # gt
 
-Strudel pattern method `gt` from the pattern package with documented parameters.
+performs a > b
 
 # gte
 
-Strudel pattern method `gte` from the pattern package with documented parameters.
+performs a >= b
 
 # handleOutputBuffersToRetrieve
 
-Strudel pattern method `handleOutputBuffersToRetrieve` from the superdough package.
+Add contents of output buffers just processed to output buffers
 
 # hpattack
 
-Strudel pattern method `hpattack` from the core package with documented parameters.
+Sets the attack duration for the highpass filter envelope.
 
 # hpdc
 
-Strudel pattern method `hpdc` from the core package with documented parameters.
+DC offset of the LFO for the highpass filter
 
 # hpdecay
 
-Strudel pattern method `hpdecay` from the core package with documented parameters.
+Sets the decay duration for the highpass filter envelope.
 
 # hpdepth
 
-Strudel pattern method `hpdepth` from the core package with documented parameters.
+Depth of the LFO for the highpass filter
 
 # hpdepthfrequency
 
-Strudel pattern method `hpdepthfrequency` from the core package with documented parameters.
+Depth of the LFO for the hipass filter, in hz
 
 # hpenv
 
-Strudel pattern method `hpenv` from the core package with documented parameters.
+Sets the highpass filter envelope modulation depth.
 
 # hpf
 
-Strudel pattern method `hpf` from the core package with documented parameters.
+Applies the cutoff frequency of the h igh- p ass f ilter. When using mininotation, you can also optionally add the 'hpq' parameter, separated by ':'.
 
 # hpq
 
-Strudel pattern method `hpq` from the core package with documented parameters.
+Controls the h igh- p ass q -value.
 
 # hprate
 
-Strudel pattern method `hprate` from the core package with documented parameters.
+Rate of the LFO for the highpass filter
 
 # hprelease
 
-Strudel pattern method `hprelease` from the core package with documented parameters.
+Sets the release time for the highpass filter envelope.
 
 # hpshape
 
-Strudel pattern method `hpshape` from the core package with documented parameters.
+Shape of the LFO for the highpass filter
 
 # hpskew
 
-Strudel pattern method `hpskew` from the core package with documented parameters.
+Skew of the LFO for the highpass filter
 
 # hpsustain
 
-Strudel pattern method `hpsustain` from the core package with documented parameters.
+Sets the sustain amplitude for the highpass filter envelope.
 
 # hpsync
 
-Strudel pattern method `hpsync` from the core package with documented parameters.
+Cycle-synced rate of the LFO for the highpass filter
 
 # hush
 
-Strudel pattern method `hush` from the pattern package.
+Silences a pattern.
 
 # i
 
-Strudel pattern method `i` from the core package with documented parameters.
+Selects the given degree. Currently used in xen and tune :
 
 # inhabit
 
-Strudel pattern method `inhabit` from the pattern package with documented parameters.
+Picks patterns (or plain values) either from a list (by index) or a lookup table (by name). Similar to pick , but cycles are squeezed into the target ('inhabited') pattern.
 
 # inhabitmod
 
-Strudel pattern method `inhabitmod` from the pattern package with documented parameters.
+The same as inhabit , but if you pick a number greater than the size of the list, it wraps around, rather than sticking at the maximum value. For example, if you pick the fifth pattern of a list of three, you'll get the second one.
 
 # inside
 
-Strudel pattern method `inside` from the pattern package.
+Carries out an operation 'inside' a cycle.
 
 # into
 
-Strudel pattern method `into` from the pattern package with documented parameters.
+Breaks a pattern into pieces according to the structure of a given pattern. True values in the given pattern cause the corresponding subcycle of the source pattern to be looped, and for an (optional) given function to be applied. False values result in the corresponding part of the source pattern to be played unchanged.
 
 # invert
 
-Strudel pattern method `invert` from the pattern package.
+Swaps 1s and 0s in a binary pattern.
 
 # irbegin
 
-Strudel pattern method `irbegin` from the core package with documented parameters.
+Sets the beginning of the IR response sample
 
 # iresponse
 
-Strudel pattern method `iresponse` from the core package with documented parameters.
+Sets the sample to use as an impulse response for the reverb.
 
 # irspeed
 
-Strudel pattern method `irspeed` from the core package with documented parameters.
+Sets speed of the sample for the impulse response.
 
 # isobite
 
-Strudel pattern method `isobite` from the pattern package with documented parameters.
+Similar to struct , but every hap in the structure pattern plays the next cycle of the main pattern. With a different number of cycles in the main pattern and haps in the structure pattern, this creates an isorhythm. Note: This function works on the assumption that the structure pattern repeats every cycle. If the structure pattern only repeats after multiple cycles, it may skip or repeat certain parts of the melody.
 
 # iter
 
@@ -1444,7 +1536,7 @@ Increment the starting subdivision each cycle.
 
 # iterBack
 
-Strudel pattern method `iterBack` from the pattern package.
+Like iter , but plays the subdivisions in reverse order. Known as iter' in tidalcycles
 
 # jux
 
@@ -1452,23 +1544,23 @@ Apply a function only in the right channel.
 
 # K
 
-Strudel pattern method `K` from the pattern package with documented parameters.
+Produces a Kabelsalat modular sound engine. This can be used as either an effect (by including audioin() at the beginning of your kabel expression) or as a sound source (via any expression which doesn't start with audioin() ). Some helpers you have available to you: Strudel mini notation works fine in K(..) via "" or `` More complex Strudel expressions (like "0 1 2".fast(4) or irand(24)) can be written by wrapping them in S(..) inside your Kabel code We expose Strudel's note frequency under sFreq and Strudel's gate information under sGate You can use more complex multi-line expressions (like let x = a; let y = b; x.lpf(y); ) by wrapping them inside a function in K (see example).
 
 # keep
 
-Strudel pattern method `keep` from the pattern package with documented parameters.
+When called on a pattern a , with a input pattern b ( a.keep(b) ), combines a and b such that anything defined in a , and anything defined in b that is not defined in a will be in the resulting pattern The structure is maintained from a , because the default pattern alignment is in , see the section on Pattern Alignment in the technical manual in the docs This is the inverse of set See examples below
 
 # keyDown
 
-Strudel pattern method `keyDown` from the pattern package.
+returns true when a key or array of keys is held Key name reference
 
 # label
 
-Strudel pattern method `label` from the core package with documented parameters.
+Sets the displayed text for an event on the pianoroll
 
 # lastOf
 
-Strudel pattern method `lastOf` from the pattern package with documented parameters.
+Applies the given function every n cycles, starting from the last cycle.
 
 # late
 
@@ -1476,175 +1568,183 @@ Nudge a pattern to start later.
 
 # layer
 
-Strudel pattern method `layer` from the pattern package with documented parameters.
+Layers the result of the given function(s). Like superimpose , but without the original pattern:
 
 # lfo
 
-Strudel pattern method `lfo` from the core package with documented parameters.
+Configures an LFO. Can be called in sequence like pat.lfo(...).lfo(...) to set up multiple LFOs. There are two ways to declare which control will be modulated: Explicitly put control in the config (e.g. lfo({ c: "lpf" }) ) If the control parameter is absent, the control immediately before the lfo call will be used (e.g. s("saw").lpf(500).lfo() to modulate lpf ) Modulators can be referred to by id so that they can be updated later e.g. inside a sometimes . See example below.
 
 # linger
 
-Strudel pattern method `linger` from the pattern package with documented parameters.
+Selects the given fraction of the pattern and repeats that part to fill the remainder of the cycle.
 
 # log
 
-Strudel pattern method `log` from the pattern package with documented parameters.
+Writes the content of the current event to the console (visible in the side menu).
 
 # logValues
 
-Strudel pattern method `logValues` from the pattern package with documented parameters.
+A simplified version of log which writes all "values" (various configurable parameters) within the event to the console (visible in the side menu).
 
 # loop
 
-Strudel pattern method `loop` from the core package with documented parameters.
+Loops the sample. Note that the tempo of the loop is not synced with the cycle tempo. To change the loop region, use loopBegin / loopEnd.
 
 # loopAt
 
-Strudel pattern method `loopAt` from the core package with documented parameters.
+Makes the sample fit the given number of cycles by changing the speed.
 
 # loopAtCps
 
-Strudel pattern method `loopAtCps` from the core package.
+Makes the sample fit the given number of cycles and cps value, by changing the speed. deprecated: use loopAt or fit instead, together with setCps / setCpm.
 
 # loopBegin
 
-Strudel pattern method `loopBegin` from the core package with documented parameters.
+Begin to loop at a specific point in the sample (inbetween begin and end ). Note that the loop point must be inbetween begin and end , and before loopEnd ! Note: Samples starting with wt_ will automatically loop! (wt = wavetable)
 
 # loopEnd
 
-Strudel pattern method `loopEnd` from the core package with documented parameters.
+End the looping section at a specific point in the sample (inbetween begin and end ). Note that the loop point must be inbetween begin and end , and after loopBegin !
 
 # lpattack
 
-Strudel pattern method `lpattack` from the core package with documented parameters.
+Sets the attack duration for the lowpass filter envelope.
 
 # lpdc
 
-Strudel pattern method `lpdc` from the core package with documented parameters.
+DC offset of the LFO for the lowpass filter
 
 # lpdecay
 
-Strudel pattern method `lpdecay` from the core package with documented parameters.
+Sets the decay duration for the lowpass filter envelope.
 
 # lpdepth
 
-Strudel pattern method `lpdepth` from the core package with documented parameters.
+Depth of the LFO for the lowpass filter
 
 # lpdepthfrequency
 
-Strudel pattern method `lpdepthfrequency` from the core package with documented parameters.
+Depth of the LFO for the lowpass filter, in HZ
 
 # lpenv
 
-Strudel pattern method `lpenv` from the core package with documented parameters.
+Sets the lowpass filter envelope modulation depth.
 
 # lpf
 
-Strudel pattern method `lpf` from the core package with documented parameters.
+Applies the cutoff frequency of the l ow- p ass f ilter. When using mininotation, you can also optionally add the 'lpq' parameter, separated by ':'.
 
 # lpq
 
-Strudel pattern method `lpq` from the core package with documented parameters.
+Controls the l ow- p ass q -value.
 
 # lprate
 
-Strudel pattern method `lprate` from the core package with documented parameters.
+Rate of the LFO for the lowpass filter
 
 # lprelease
 
-Strudel pattern method `lprelease` from the core package with documented parameters.
+Sets the release time for the lowpass filter envelope.
 
 # lpshape
 
-Strudel pattern method `lpshape` from the core package with documented parameters.
+Shape of the LFO for the lowpass filter
 
 # lpskew
 
-Strudel pattern method `lpskew` from the core package with documented parameters.
+Skew of the LFO for the lowpass filter
 
 # lpsustain
 
-Strudel pattern method `lpsustain` from the core package with documented parameters.
+Sets the sustain amplitude for the lowpass filter envelope.
 
 # lpsync
 
-Strudel pattern method `lpsync` from the core package with documented parameters.
+Cycle-synced rate of the LFO for the lowpass filter
 
 # lt
 
-Strudel pattern method `lt` from the pattern package with documented parameters.
+performs a < b
 
 # lte
 
-Strudel pattern method `lte` from the pattern package with documented parameters.
+performs a <= b
 
 # mask
 
-Strudel pattern method `mask` from the pattern package with documented parameters.
+Returns silence when mask is 0 or "~"
 
 # midibend
 
-Strudel pattern method `midibend` from the core package with documented parameters.
+MIDI pitch bend: Sends a MIDI pitch bend message.
 
 # midichan
 
-Strudel pattern method `midichan` from the core package with documented parameters.
+MIDI channel: Sets the MIDI channel for the event.
 
 # midicmd
 
-Strudel pattern method `midicmd` from the core package with documented parameters.
+MIDI command: Sends a MIDI command message.
 
 # midiport
 
-Strudel pattern method `midiport` from the core package with documented parameters.
+MIDI port: Sets the MIDI port for the event.
 
 # miditouch
 
-Strudel pattern method `miditouch` from the core package with documented parameters.
+MIDI key after touch: Sends a MIDI key after touch message.
 
 # mod
 
-Strudel pattern method `mod` from the pattern package.
+Divides each number by the given factor and returns the remainder
 
 # mode
 
-Strudel pattern method `mode` from the core package with documented parameters.
+How the voicing is aligned to the anchor below : top note <= anchor duck : top note <= anchor, anchor excluded above : bottom note >= anchor root : bottom note is the lowest root of the chord >= anchor oldabove : old (buggy) behavior of above, kept for legacy reason oldroot : old (buggy) behavior of root, kept for legacy reason
 
 # mul
 
-Strudel pattern method `mul` from the pattern package.
+Multiplies each number by the given factor.
 
 # n
 
-Strudel pattern method `n` from the core package with documented parameters.
+Selects the given index: for samples, it picks the sample by index, with wrap around for scales, it picks the scale degree for voicings, it picks the voice index
 
 # ne
 
-Strudel pattern method `ne` from the pattern package with documented parameters.
+performs a != b
+
+# NeoCyclist
+
+Strudel pattern method `NeoCyclist` from the core package with documented parameters.
 
 # net
 
-Strudel pattern method `net` from the pattern package with documented parameters.
+performs a !== b (strictly not equal)
 
 # never
 
-Strudel pattern method `never` from the pattern package.
+Shorthand for .sometimesBy(0, fn) (never calls fn)
 
 # noise
 
-Strudel pattern method `noise` from the core package with documented parameters.
+Adds pink noise to the mix
 
 # note
 
-Strudel pattern method `note` from the core package.
+Plays the given note name or midi number. A note name consists of a letter (a-g or A-G) optional accidentals (b or #) optional (possibly negative) octave number (0-9). Defaults to 3 Examples of valid note names: c , bb , Bb , f# , c3 , A4 , Eb2 , c#5 You can also use midi numbers instead of note names, where 69 is mapped to A4 440Hz in 12EDO.
+
+# now
+
+Strudel pattern method `now` from the core package.
 
 # nrpnn
 
-Strudel pattern method `nrpnn` from the core package with documented parameters.
+MIDI NRPN non-registered parameter number: Sends a MIDI NRPN non-registered parameter number message.
 
 # nrpv
 
-Strudel pattern method `nrpv` from the core package with documented parameters.
+MIDI NRPN non-registered parameter value: Sends a MIDI NRPN non-registered parameter value message.
 
 # octave
 
@@ -1652,51 +1752,55 @@ Strudel pattern method `octave` from the core package with documented parameters
 
 # octaves
 
-Strudel pattern method `octaves` from the core package with documented parameters.
+How many octaves are voicing steps spread apart, defaults to 1
 
 # off
 
-Strudel pattern method `off` from the pattern package with documented parameters.
+Superimposes the function result on top of the original pattern, delayed by the given time.
 
 # offset
 
-Strudel pattern method `offset` from the core package with documented parameters.
+Sets how the voicing is offset from the anchored position
 
 # often
 
-Strudel pattern method `often` from the pattern package.
+Shorthand for .sometimesBy(0.75, fn)
 
 # onSchedule
 
-Strudel pattern method `onSchedule` from the pattern package with documented parameters.
+Attaches a function that is called for each hap onset.
+
+# onsetsOnly
+
+Strudel pattern method `onsetsOnly` from the pattern package.
 
 # onTriggerTime
 
-Strudel pattern method `onTriggerTime` from the core package with documented parameters.
+make something happen on event time uses browser timeout which is innacurate for audio tasks
 
 # or
 
-Strudel pattern method `or` from the pattern package with documented parameters.
+performs a || b
 
 # orbit
 
-Strudel pattern method `orbit` from the core package with documented parameters.
+An orbit is a global parameter context for patterns. Patterns with the same orbit will share the same global effects.
 
 # oschost
 
-Strudel pattern method `oschost` from the core package with documented parameters.
+The host to send open sound control messages to. Requires running the OSC bridge.
 
 # oscport
 
-Strudel pattern method `oscport` from the core package with documented parameters.
+The port to send open sound control messages to. Requires running the OSC bridge.
 
 # outside
 
-Strudel pattern method `outside` from the pattern package.
+Carries out an operation 'outside' a cycle.
 
 # pace
 
-Strudel pattern method `pace` from the pattern package.
+Experimental Speeds a pattern up or down, to fit to the given number of steps per cycle.
 
 # palindrome
 
@@ -1704,11 +1808,11 @@ Alternate a pattern between forward and reversed forms.
 
 # pan
 
-Strudel pattern method `pan` from the core package with documented parameters.
+Sets position in stereo.
 
 # panchor
 
-Strudel pattern method `panchor` from the core package with documented parameters.
+Sets the range anchor of the envelope: anchor 0: range = [note, note + penv] anchor 1: range = [note - penv, note] If you don't set an anchor, the value will default to the psustain value.
 
 # panspan
 
@@ -1720,75 +1824,79 @@ Strudel pattern method `pansplay` from the core package with documented paramete
 
 # partials
 
-Strudel pattern method `partials` from the pattern package with documented parameters.
+Scale the magnitude of the harmonics of one of the core synths ('sine', 'tri', 'saw', ..) Can also be used to create a new synth via s('user').partials(...)
 
 # pattack
 
-Strudel pattern method `pattack` from the core package with documented parameters.
+Attack time of pitch envelope.
+
+# Pattern
+
+Strudel pattern method `Pattern` from the pattern package with documented parameters.
 
 # pcurve
 
-Strudel pattern method `pcurve` from the core package with documented parameters.
+Curve of envelope. Defaults to linear. exponential is good for kicks
 
 # pdecay
 
-Strudel pattern method `pdecay` from the core package with documented parameters.
+Decay time of pitch envelope.
 
 # penv
 
-Strudel pattern method `penv` from the core package with documented parameters.
+Amount of pitch envelope. Negative values will flip the envelope. If you don't set other pitch envelope controls, pattack:.2 will be the default.
 
 # phaser
 
-Strudel pattern method `phaser` from the core package with documented parameters.
+Phaser audio effect that approximates popular guitar pedals.
 
 # phasercenter
 
-Strudel pattern method `phasercenter` from the core package with documented parameters.
+The center frequency of the phaser in HZ. Defaults to 1000
 
 # phaserdepth
 
-Strudel pattern method `phaserdepth` from the core package with documented parameters.
+The amount the signal is affected by the phaser effect. Defaults to 0.75
 
 # phasersweep
 
-Strudel pattern method `phasersweep` from the core package with documented parameters.
+The frequency sweep range of the lfo for the phaser effect. Defaults to 2000
 
 # phases
 
-Strudel pattern method `phases` from the pattern package with documented parameters.
+Rotates the harmonics of one of the core synths ('sine', 'tri', 'saw', 'user', ..) by a list of phases
 
 # pick
 
-Strudel pattern method `pick` from the pattern package with documented parameters.
+Picks patterns (or plain values) either from a list (by index) or a lookup table (by name). Similar to inhabit , but maintains the structure of the original patterns. The lookup can also be a pattern of objects, such as a pattern of controls, in which case each of its events is used as the lookup table.
 
 # pickF
 
-Strudel pattern method `pickF` from the pattern package with documented parameters.
+pickF lets you use a pattern of numbers to pick which function to apply to another pattern.
 
 # pickmod
 
-Strudel pattern method `pickmod` from the pattern package with documented parameters.
+The same as pick , but if you pick a number greater than the size of the list, it wraps around, rather than sticking at the maximum value. For example, if you pick the fifth pattern of a list of three, you'll get the second one.
 
 # pickmodF
 
-Strudel pattern method `pickmodF` from the pattern package with documented parameters.
+The same as pickF , but if you pick a number greater than the size of the functions list, it wraps around, rather than sticking at the maximum value.
 
 # pickmodReset
 
-Strudel pattern method `pickmodReset` from the pattern package with documented parameters.
+The same as pickReset , but if you pick a number greater than the size of the list, it wraps around, rather than sticking at the maximum value.
 
 # pickmodRestart
 
-Strudel pattern method `pickmodRestart` from the pattern package with documented parameters.
+The same as pickRestart , but if you pick a number greater than the size of the list, it wraps around, rather than sticking at the maximum value.
 
 # pickReset
 
-Strudel pattern method `pickReset` from the pattern package with documented parameters.
+Similar to pick , but the choosen pattern is reset when its index is triggered.
 
 # pickRestart
 
-Strudel pattern method `pickRestart` from the pattern package with documented parameters.
+Similar to pick , but the choosen pattern is restarted when its index is triggered.
 
 # ply
 
@@ -1796,87 +1904,95 @@ Repeat each event the given number of times.
 
 # plyForEach
 
-Strudel pattern method `plyForEach` from the pattern package with documented parameters.
+The plyForEach function repeats each event the given number of times, applying the given function to each event. This version of ply uses the iteration index as an argument to the function, similar to echoWith.
 
 # plyWith
 
-Strudel pattern method `plyWith` from the pattern package with documented parameters.
+The plyWith function repeats each event the given number of times, applying the given function to each event.\n
 
 # postgain
 
-Strudel pattern method `postgain` from the core package.
+Gain applied after all effects have been processed.
 
 # pow
 
-Strudel pattern method `pow` from the pattern package.
+Raises each number to the power of the given factor
 
 # prelease
 
-Strudel pattern method `prelease` from the core package with documented parameters.
+Release time of pitch envelope
 
 # prepareInputBuffersToSend
 
-Strudel pattern method `prepareInputBuffersToSend` from the superdough package.
+Copy contents of input buffers to buffer actually sent to process
 
 # progNum
 
-Strudel pattern method `progNum` from the core package with documented parameters.
+MIDI program number: Sends a MIDI program change message.
 
 # pw
 
-Strudel pattern method `pw` from the core package with documented parameters.
+Controls the pulsewidth of the pulse oscillator
 
 # pwrate
 
-Strudel pattern method `pwrate` from the core package with documented parameters.
+Controls the lfo rate for the pulsewidth of the pulse oscillator
 
 # pwsweep
 
-Strudel pattern method `pwsweep` from the core package with documented parameters.
+Controls the lfo sweep for the pulsewidth of the pulse oscillator
+
+# queryArc
+
+Strudel pattern method `queryArc` from the pattern package with documented parameters.
 
 # range
 
-Strudel pattern method `range` from the pattern package.
+Assumes a numerical pattern, containing unipolar values in the range 0 .. 1. Returns a new pattern with values scaled to the given min/max range. Most useful in combination with continuous patterns.
 
 # range2
 
-Strudel pattern method `range2` from the pattern package.
+Assumes a numerical pattern, containing bipolar values in the range -1 .. 1 Returns a new pattern with values scaled to the given min/max range.
 
 # rangex
 
-Strudel pattern method `rangex` from the pattern package.
+Assumes a numerical pattern, containing unipolar values in the range 0 .. 1 Returns a new pattern with values scaled to the given min/max range, following an exponential curve.
 
 # rarely
 
-Strudel pattern method `rarely` from the pattern package.
+Shorthand for .sometimesBy(0.25, fn)
 
 # ratio
 
-Strudel pattern method `ratio` from the pattern package.
+Allows dividing numbers via list notation using ":". Returns a new pattern with just numbers.
 
 # readInputs
 
-Strudel pattern method `readInputs` from the superdough package with documented parameters.
+Read next web audio block to input buffers
 
 # reallocateChannelsIfNeeded
 
-Strudel pattern method `reallocateChannelsIfNeeded` from the superdough package with documented parameters.
+Handles dynamic reallocation of input/output channels buffer (channel numbers may vary during lifecycle)
 
 # release
 
-Strudel pattern method `release` from the core package with documented parameters.
+Amplitude envelope release time: The time it takes after the offset to go from sustain level to zero.
+
+# removeUndefineds
+
+Strudel pattern method `removeUndefineds` from the pattern package.
 
 # repeatCycles
 
-Strudel pattern method `repeatCycles` from the pattern package.
+Repeats each cycle the given number of times.
 
 # reset
 
-Strudel pattern method `reset` from the pattern package with documented parameters.
+Resets the pattern to the start of the cycle for each onset of the reset pattern.
 
 # restart
 
-Strudel pattern method `restart` from the pattern package with documented parameters.
+Restarts the pattern for each onset of the restart pattern. While reset will only reset the current cycle, restart will start from cycle 0.
 
 # rev
 
@@ -1884,59 +2000,59 @@ Reverse each cycle of a pattern.
 
 # revv
 
-Strudel pattern method `revv` from the pattern package.
+Reverse a whole pattern. See also rev for reversing each cycle.
 
 # ribbon
 
-Strudel pattern method `ribbon` from the pattern package with documented parameters.
+Loops the pattern inside an offset for cycles . If you think of the entire span of time in cycles as a ribbon, you can cut a single piece and loop it.
 
 # room
 
-Strudel pattern method `room` from the core package with documented parameters.
+Sets the level of reverb. When using mininotation, you can also optionally add the 'size' parameter, separated by ':'.
 
 # roomdim
 
-Strudel pattern method `roomdim` from the core package with documented parameters.
+Reverb lowpass frequency at -60dB (in hertz). When this property is changed, the reverb will be recaculated, so only change this sparsely..
 
 # roomfade
 
-Strudel pattern method `roomfade` from the core package with documented parameters.
+Reverb fade time (in seconds). When this property is changed, the reverb will be recaculated, so only change this sparsely..
 
 # roomlp
 
-Strudel pattern method `roomlp` from the core package with documented parameters.
+Reverb lowpass starting frequency (in hertz). When this property is changed, the reverb will be recaculated, so only change this sparsely..
 
 # roomsize
 
-Strudel pattern method `roomsize` from the core package with documented parameters.
+Sets the room size of the reverb, see room . When this property is changed, the reverb will be recaculated, so only change this sparsely..
 
 # rootNotes
 
-Strudel pattern method `rootNotes` from the tonal package with documented parameters.
+Maps the chords of the incoming pattern to root notes in the given octave.
 
 # round
 
-Strudel pattern method `round` from the pattern package.
+Assumes a numerical pattern. Returns a new pattern with all values rounded to the nearest integer.
 
 # scale
 
-Strudel pattern method `scale` from the tonal package with documented parameters.
+Turns numbers into notes in the scale (zero indexed) or quantizes notes to a scale. When describing notes via numbers, note that negative numbers can be used to wrap backwards in the scale as well as sharps or flats to produce notes outside of the scale. Also sets scale for other scale operations, like {@link Pattern#scaleTranspose}. A scale consists of a root note (e.g. c4 , c , f# , bb4 ) followed by semicolon (':') and then a scale type . The scale name must be written without spaces (because it would be interpreted as a multi-step pattern otherwise). If your scale name includes spaces, replace them with colons. The root note defaults to octave 3, if no octave number is given.
 
 # scaleTranspose
 
-Strudel pattern method `scaleTranspose` from the tonal package with documented parameters.
+Transposes notes inside the scale by the number of steps. Expected to be called on a Pattern which already has a {@link Pattern#scale}
 
 # scope
 
-Strudel pattern method `scope` from the webaudio package with documented parameters.
+Renders an oscilloscope for the time domain of the audio signal.
 
 # scrub
 
-Strudel pattern method `scrub` from the core package.
+Allows you to scrub an audio file like a tape loop by passing values that represents the position in the audio file in the optional array syntax ex: "0.5:2", the second value controls the speed of playback
 
 # seed
 
-Strudel pattern method `seed` from the pattern package with documented parameters.
+Change the seed for random signals. Normally, random signals depend on time, so two patterns at the same time will have the same random values. Specifying a new seed changes the signal output by rand . This also affects other functions that use randomness, like shuffle and sometimes .
 
 # segment
 
@@ -1944,31 +2060,39 @@ Sample a continuous pattern at a rate.
 
 # set
 
-Strudel pattern method `set` from the pattern package with documented parameters.
+When called on a pattern a , with a input pattern b ( a.set(b) ), combines a and b such that anything defined in b and anything defined in a that is not defined in b will be in the resulting pattern. The structure is maintained from a , because the default pattern alignment is in , see the section on Pattern Alignment in the technical manual in the docs This is the inverse of keep See examples below
+
+# setContext
+
+Strudel pattern method `setContext` from the pattern package with documented parameters.
 
 # shape
 
-Strudel pattern method `shape` from the core package with documented parameters.
+(Deprecated) Wave shaping distortion. WARNING: can suddenly get unpredictably loud. Please use distort instead, which has a more predictable response curve second option in optional array syntax (ex: ".9:.5") applies a postgain to the output
 
 # shiftInputBuffers
 
-Strudel pattern method `shiftInputBuffers` from the superdough package.
+Shift left content of input buffers to receive new web audio block
 
 # shiftOutputBuffers
 
-Strudel pattern method `shiftOutputBuffers` from the superdough package.
+Shift left content of output buffers to receive new web audio block
 
 # shiftPeaks
 
-Strudel pattern method `shiftPeaks` from the superdough package with documented parameters.
+Shift peaks and regions of influence by pitchFactor into new specturm
+
+# showFirstCycle
+
+Strudel pattern method `showFirstCycle` from the pattern package.
 
 # shrink
 
-Strudel pattern method `shrink` from the pattern package.
+Experimental Progressively shrinks the pattern by 'n' steps until there's nothing left, or if a second value is given (using mininotation list syntax with : ), that number of times. A positive number will progressively drop steps from the start of a pattern, and a negative number from the end.
 
 # slice
 
-Strudel pattern method `slice` from the core package.
+Chops samples into the given number of slices, triggering those slices with a given pattern of slice numbers. Instead of a number, it also accepts a list of numbers from 0 to 1 to slice at specific points.
 
 # slow
 
@@ -1976,63 +2100,83 @@ Slow down a pattern.
 
 # someCycles
 
-Strudel pattern method `someCycles` from the pattern package.
+Shorthand for .someCyclesBy(0.5, fn)
 
 # someCyclesBy
 
-Strudel pattern method `someCyclesBy` from the pattern package with documented parameters.
+Randomly applies the given function by the given probability on a cycle by cycle basis. Similar to sometimesBy
 
 # sometimes
 
-Strudel pattern method `sometimes` from the pattern package with documented parameters.
+Applies the given function with a 50% chance
 
 # sometimesBy
 
-Strudel pattern method `sometimesBy` from the pattern package with documented parameters.
+Randomly applies the given function by the given probability. Similar to someCyclesBy
+
+# sortHapsByPart
+
+Strudel pattern method `sortHapsByPart` from the pattern package.
 
 # source
 
-Strudel pattern method `source` from the core package with documented parameters.
+Define a custom webaudio node to use as a sound source.
 
 # spectrum
 
-Strudel pattern method `spectrum` from the webaudio package with documented parameters.
+Renders a spectrum analyzer for the incoming audio signal.
 
 # speed
 
-Strudel pattern method `speed` from the core package with documented parameters.
+Changes the speed of sample playback, i.e. a cheap way of changing pitch.
+
+# splitQueries
+
+Strudel pattern method `splitQueries` from the pattern package.
 
 # spread
 
-Strudel pattern method `spread` from the core package with documented parameters.
+Set the stereo pan spread for supported oscillators
 
 # stack
 
-Strudel pattern method `stack` from the pattern package with documented parameters.
+The given items are played at the same time at the same length.
 
 # stackCenter
 
-Strudel pattern method `stackCenter` from the pattern package with documented parameters.
+The input patterns are aligned to the right, with silence padded to the shorter pattern(s) in the initial steps if there's a stepcount disparity. See also stackLeft and stackRight
 
 # stackLeft
 
-Strudel pattern method `stackLeft` from the pattern package with documented parameters.
+The input patterns are aligned to the left, with silence padded to the shorter pattern(s) in the final steps if there's a stepcount disparity. See also stackRight and stackCenter/stackCentre
 
 # stackRepeat
 
-Strudel pattern method `stackRepeat` from the pattern package with documented parameters.
+Shorthand for pm(patterns).pace(m) where m is the max step count in the input patterns
 
 # stackRight
 
-Strudel pattern method `stackRight` from the pattern package with documented parameters.
+The input patterns are aligned to the right, with silence padded to the shorter pattern(s) in the initial steps if there's a stepcount disparity. See also stackLeft and stackCenter/stackCentre
+
+# stepearly
+
+Strudel pattern method `stepearly` from the pattern package.
+
+# steplate
+
+Strudel pattern method `steplate` from the pattern package.
 
 # stretch
 
-Strudel pattern method `stretch` from the core package with documented parameters.
+Changes the pitch of the sample without changing its speed. The frequencies are multiplied by (factor + 1) for positive numbers and by max(factor / 4 + 1, 0) for negative numbers. So tuning up by octaves can be done with 1, 3, 7, ... and tuning down by octaves with -2, -3, -3.5...
 
 # striate
 
 Striate each sample into interleaved slices.
+
+# stripContext
+
+Strudel pattern method `stripContext` from the pattern package.
 
 # struct
 
@@ -2040,247 +2184,283 @@ Apply a rhythmic structure to a pattern.
 
 # sub
 
-Strudel pattern method `sub` from the pattern package.
+Like add, but the given numbers are subtracted.
 
 # superimpose
 
-Strudel pattern method `superimpose` from the pattern package with documented parameters.
+Superimposes the result of the given function(s) on top of the original pattern:
 
 # sustain
 
-Strudel pattern method `sustain` from the core package with documented parameters.
+Amplitude envelope sustain level: The level which is reached after attack / decay, being sustained until the offset.
 
 # swing
 
-Strudel pattern method `swing` from the pattern package with documented parameters.
+Shorthand for swingBy with 1/3:
 
 # swingBy
 
-Strudel pattern method `swingBy` from the pattern package with documented parameters.
+The function swingBy x n breaks each cycle into n slices, and then delays events in the second half of each slice by the amount x , which is relative to the size of the (half) slice. So if x is 0 it does nothing, 0.5 delays for half the note duration, and 1 will wrap around to doing nothing again. The end result is a shuffle or swing-like rhythm
 
 # sysex
 
-Strudel pattern method `sysex` from the core package with documented parameters.
+MIDI sysex: Sends a MIDI sysex message.
 
 # sysexdata
 
-Strudel pattern method `sysexdata` from the core package with documented parameters.
+MIDI sysex data: Sends a MIDI sysex message.
 
 # sysexid
 
-Strudel pattern method `sysexid` from the core package with documented parameters.
+MIDI sysex ID: Sends a MIDI sysex identifier message.
 
 # tag
 
-Strudel pattern method `tag` from the pattern package with documented parameters.
+Tags each Hap with an identifier. Good for filtering. The function populates Hap.context.tags (Array).
 
 # take
 
-Strudel pattern method `take` from the pattern package.
+Experimental Takes the given number of steps from a pattern (dropping the rest). A positive number will take steps from the start of a pattern, and a negative number from the end.
 
 # tour
 
-Strudel pattern method `tour` from the pattern package with documented parameters.
+Experimental Inserts a pattern into a list of patterns. On the first repetition it will be inserted at the end of the list, then moved backwards through the list on successive repetitions. The patterns are added together stepwise, with all repetitions taking place over a single cycle. Using pace to set the number of steps per cycle is therefore usually recommended.
 
 # transient
 
-Strudel pattern method `transient` from the core package with documented parameters.
+Transient shaper. Gives independent control over the emphasis on transients and sustains
 
 # transpose
 
-Strudel pattern method `transpose` from the tonal package with documented parameters.
+Change the pitch of each value by the given amount. Expects numbers or note strings as values. The amount can be given as a number of semitones or as a string in interval short notation. If you don't care about enharmonic correctness, just use numbers. Otherwise, pass the interval of the form: ST where S is the degree number and T the type of interval with M = major m = minor P = perfect A = augmented d = diminished Examples intervals: 1P = unison 3M = major third 3m = minor third 4P = perfect fourth 4A = augmented fourth 5P = perfect fifth 5d = diminished fifth
 
 # tremolo
 
-Strudel pattern method `tremolo` from the core package with documented parameters.
+Modulate the amplitude of a sound with a continuous waveform
 
 # tremolodepth
 
-Strudel pattern method `tremolodepth` from the core package with documented parameters.
+Depth of amplitude modulation
 
 # tremolophase
 
-Strudel pattern method `tremolophase` from the core package with documented parameters.
+Alter the phase of the modulation waveform
 
 # tremoloshape
 
-Strudel pattern method `tremoloshape` from the core package with documented parameters.
+Shape of amplitude modulation
 
 # tremoloskew
 
-Strudel pattern method `tremoloskew` from the core package with documented parameters.
+Alter the shape of the modulation waveform
 
 # tremolosync
 
-Strudel pattern method `tremolosync` from the core package with documented parameters.
+Modulate the amplitude of a sound with a continuous waveform
 
 # undegrade
 
-Strudel pattern method `undegrade` from the pattern package.
+Inverse of degrade : Randomly removes 50% of events from the pattern. Shorthand for .undegradeBy(0.5) Events that would be removed by degrade are let through by undegrade and vice versa (see second example).
 
 # undegradeBy
 
-Strudel pattern method `undegradeBy` from the pattern package with documented parameters.
+Inverse of degradeBy : Randomly removes events from the pattern by a given amount. 0 = 100% chance of removal 1 = 0% chance of removal Events that would be removed by degradeBy are let through by undegradeBy and vice versa (see second example).
 
 # unison
 
-Strudel pattern method `unison` from the core package with documented parameters.
+Set number of stacked voices for supported oscillators.
 
 # velocity
 
-Strudel pattern method `velocity` from the core package.
+Sets the velocity from 0 to 1. Is multiplied together with gain.
 
 # vib
 
-Strudel pattern method `vib` from the core package with documented parameters.
+Applies a vibrato to the frequency of the oscillator.
 
 # vibmod
 
-Strudel pattern method `vibmod` from the core package with documented parameters.
+Sets the vibrato depth in semitones. Only has an effect if vibrato | vib | v is is also set
 
 # voicing
 
-Strudel pattern method `voicing` from the tonal package.
+Turns chord symbols into voicings. You can use the following control params: chord : Note, followed by chord symbol, e.g. C Am G7 Bb^7 dict : voicing dictionary to use, falls back to default dictionary anchor : the note that is used to align the chord mode : how the voicing is aligned to the anchor below : top note <= anchor duck : top note <= anchor, anchor excluded above : bottom note >= anchor root : bottom note is the lowest root of the chord >= anchor oldabove : old (buggy) behavior of above, kept for legacy reason oldroot : old (buggy) behavior of root, kept for legacy reason offset : whole number that shifts the voicing up or down to the next voicing n : if set, the voicing is played like a scale. Overshooting numbers will be octaved All of the above controls are optional, except chord . If you pass a pattern of strings to voicing, they will be interpreted as chords.
 
 # voicings
 
-Strudel pattern method `voicings` from the tonal package with documented parameters.
+DEPRECATED: still works, but it is recommended you use .voicing instead (without s). Turns chord symbols into voicings, using the smoothest voice leading possible. Uses chord-voicings package .
 
 # vowel
 
-Strudel pattern method `vowel` from the core package with documented parameters.
+Formant filter to make things sound like vowels.
 
 # warp
 
-Strudel pattern method `warp` from the core package with documented parameters.
+Amount of warp (alteration of the waveform) to apply to the wavetable oscillator
 
 # warpattack
 
-Strudel pattern method `warpattack` from the core package with documented parameters.
+Attack time of the wavetable oscillator's warp envelope
 
 # warpdc
 
-Strudel pattern method `warpdc` from the core package with documented parameters.
+DC offset of the LFO for the wavetable oscillator's warp
 
 # warpdecay
 
-Strudel pattern method `warpdecay` from the core package with documented parameters.
+Decay time of the wavetable oscillator's warp envelope
 
 # warpdepth
 
-Strudel pattern method `warpdepth` from the core package with documented parameters.
+Depth of the LFO for the wavetable oscillator's warp
 
 # warpenv
 
-Strudel pattern method `warpenv` from the core package with documented parameters.
+Amount of envelope applied wavetable oscillator's position envelope
 
 # warpmode
 
-Strudel pattern method `warpmode` from the core package with documented parameters.
+Type of warp (alteration of the waveform) to apply to the wavetable oscillator. The current options are: none, asym, bendp, bendm, bendmp, sync, quant, fold, pwm, orbit, spin, chaos, primes, binary, brownian, reciprocal, wormhole, logistic, sigmoid, fractal, flip
 
 # warprate
 
-Strudel pattern method `warprate` from the core package with documented parameters.
+Rate of the LFO for the wavetable oscillator's warp
 
 # warprelease
 
-Strudel pattern method `warprelease` from the core package with documented parameters.
+Release time of the wavetable oscillator's warp envelope
 
 # warpshape
 
-Strudel pattern method `warpshape` from the core package with documented parameters.
+Shape of the LFO for the wavetable oscillator's warp
 
 # warpskew
 
-Strudel pattern method `warpskew` from the core package with documented parameters.
+Skew of the LFO for the wavetable oscillator's warp
 
 # warpsustain
 
-Strudel pattern method `warpsustain` from the core package with documented parameters.
+Sustain time of the wavetable oscillator's warp envelope
 
 # warpsync
 
-Strudel pattern method `warpsync` from the core package with documented parameters.
+cycle synced rate of the LFO for the wavetable warp position
 
 # when
 
-Strudel pattern method `when` from the pattern package with documented parameters.
+Applies the given function whenever the given pattern is in a true state.
 
 # whenKey
 
-Strudel pattern method `whenKey` from the pattern package.
+Do something on a keypress, or array of keypresses Key name reference
+
+# withContext
+
+Strudel pattern method `withContext` from the pattern package with documented parameters.
+
+# withHap
+
+Strudel pattern method `withHap` from the pattern package with documented parameters.
+
+# withHaps
+
+Strudel pattern method `withHaps` from the pattern package with documented parameters.
+
+# withHapSpan
+
+Strudel pattern method `withHapSpan` from the pattern package with documented parameters.
+
+# withHapTime
+
+Strudel pattern method `withHapTime` from the pattern package with documented parameters.
 
 # within
 
-Strudel pattern method `within` from the pattern package with documented parameters.
+Use within to apply a function to only a part of a pattern.
+
+# withLoc
+
+Strudel pattern method `withLoc` from the pattern package with documented parameters.
+
+# withQuerySpan
+
+Strudel pattern method `withQuerySpan` from the pattern package with documented parameters.
+
+# withQueryTime
+
+Strudel pattern method `withQueryTime` from the pattern package with documented parameters.
 
 # withValue
 
-Strudel pattern method `withValue` from the pattern package with documented parameters.
+Returns a new pattern, with the function applied to the value of each {@link Hap}. It has the alias fmap .
 
 # wordfall
 
-Strudel pattern method `wordfall` from the draw package with documented parameters.
+Displays a vertical pianoroll with event labels. Supports all the same options as pianoroll.
+
+# worklet
+
+Strudel pattern method `worklet` from the pattern package with documented parameters.
 
 # writeOutputs
 
-Strudel pattern method `writeOutputs` from the superdough package with documented parameters.
+Write next web audio block from output buffers
 
 # wt
 
-Strudel pattern method `wt` from the core package with documented parameters.
+Position in the wavetable of the wavetable oscillator
 
 # wtattack
 
-Strudel pattern method `wtattack` from the core package with documented parameters.
+Attack time of the wavetable oscillator's position envelope
 
 # wtdc
 
-Strudel pattern method `wtdc` from the core package with documented parameters.
+DC offset of the LFO for the wavetable oscillator's position
 
 # wtdecay
 
-Strudel pattern method `wtdecay` from the core package with documented parameters.
+Decay time of the wavetable oscillator's position envelope
 
 # wtdepth
 
-Strudel pattern method `wtdepth` from the core package with documented parameters.
+Depth of the LFO for the wavetable oscillator's position
 
 # wtenv
 
-Strudel pattern method `wtenv` from the core package with documented parameters.
+Amount of envelope applied wavetable oscillator's position envelope
 
 # wtphaserand
 
-Strudel pattern method `wtphaserand` from the core package with documented parameters.
+Amount of randomness of the initial phase of the wavetable oscillator.
 
 # wtrate
 
-Strudel pattern method `wtrate` from the core package with documented parameters.
+Rate of the LFO for the wavetable oscillator's position
 
 # wtrelease
 
-Strudel pattern method `wtrelease` from the core package with documented parameters.
+Release time of the wavetable oscillator's position envelope
 
 # wtshape
 
-Strudel pattern method `wtshape` from the core package with documented parameters.
+Shape of the LFO for the wavetable oscillator's position
 
 # wtskew
 
-Strudel pattern method `wtskew` from the core package with documented parameters.
+Skew of the LFO for the wavetable oscillator's position
 
 # wtsustain
 
-Strudel pattern method `wtsustain` from the core package with documented parameters.
+Sustain time of the wavetable oscillator's position envelope
 
 # wtsync
 
-Strudel pattern method `wtsync` from the core package with documented parameters.
+cycle synced rate of the LFO for the wavetable oscillator's position
 
 # zoom
 
-Strudel pattern method `zoom` from the pattern package.
+Plays a portion of a pattern, specified by the beginning and end of a time span. The new resulting pattern is played over the time period of the original pattern:
 
 # Alternate
 
@@ -2369,6 +2549,10 @@ Mini notation parser and pattern generator.
 # @strudel/osc
 
 OSC output bindings.
+
+# @strudel/pattern
+
+Pattern representation library for Strudel.
 
 # @strudel/repl
 

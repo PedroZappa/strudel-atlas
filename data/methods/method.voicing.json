@@ -2,7 +2,8 @@
   "id": "method.voicing",
   "entity_type": "method",
   "name": "voicing",
-  "description": "Strudel pattern method `voicing` from the tonal package.",
+  "description": "Turns chord symbols into voicings. You can use the following control params: chord : Note, followed by chord symbol, e.g. C Am G7 Bb^7 dict : voicing dictionary to use, falls back to default dictionary anchor : the note that is used to align the chord mode : how the voicing is aligned to the anchor below : top note <= anchor duck : top note <= anchor, anchor excluded above : bottom note >= anchor root : bottom note is the lowest root of the chord >= anchor oldabove : old (buggy) behavior of above, kept for legacy reason oldroot : old (buggy) behavior of root, kept for legacy reason offset : whole number that shifts the voicing up or down to the next voicing n : if set, the voicing is played like a scale. Overshooting numbers will be octaved All of the above controls are optional, except chord . If you pass a pattern of strings to voicing, they will be interpreted as chords.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "tonal"
@@ -14,6 +15,9 @@
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -39,5 +43,12 @@
   "parameters": [],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "n(\"0 1 2 3\").chord(\"<C Am F G>\").voicing()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

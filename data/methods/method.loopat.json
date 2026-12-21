@@ -2,20 +2,26 @@
   "id": "method.loopat",
   "entity_type": "method",
   "name": "loopAt",
-  "description": "Strudel pattern method `loopAt` from the core package with documented parameters.",
+  "description": "Makes the sample fit the given number of cycles by changing the speed.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "samples",
-    "pitch"
+    "pitch",
+    "core"
   ],
   "tags": [
     "samples",
-    "pitch"
+    "pitch",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "factor",
       "parameter_type": "number",
-      "description": "`factor` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,7 +58,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": "`pat` accepts Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -62,7 +68,7 @@
     {
       "name": "cps",
       "parameter_type": "number",
-      "description": "`cps` accepts number.",
+      "description": null,
       "required": false,
       "default": 0.5,
       "pattern_compatible": null,
@@ -72,5 +78,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "samples({ rhodes: 'https://cdn.freesound.org/previews/132/132051_316502-lq.mp3' })\ns(\"rhodes\").loopAt(2)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

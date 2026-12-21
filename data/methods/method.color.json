@@ -2,20 +2,26 @@
   "id": "method.color",
   "entity_type": "method",
   "name": "color",
-  "description": "Strudel pattern method `color` from the core package with documented parameters.",
+  "description": "Sets the color of the hap in visualizations like pianoroll or highlighting.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "colour"
   ],
   "categories": [
-    "visualization"
+    "visualization",
+    "core"
   ],
   "tags": [
-    "visualization"
+    "visualization",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "color",
       "parameter_type": "string",
-      "description": "`color` accepts string.",
+      "description": "Hexadecimal or CSS color name",
       "required": true,
       "default": null,
       "pattern_compatible": null,

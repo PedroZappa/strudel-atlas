@@ -2,16 +2,22 @@
   "id": "function.getexportcheckpoints",
   "entity_type": "function",
   "name": "getExportCheckpoints",
-  "description": "Strudel function `getExportCheckpoints` from the webaudio package with documented parameters.",
+  "description": "Queries the pattern from begin to end and returns a list of checkpoints that signify the places in the pattern where the cps changes. If maxCheckpointDuration is specified, additional checkpoints will be inserted if the time difference between two checkpoints is longer than the specified value. The returned list of checkpoints will always have at least 2 checkpoints, signifying the start and end of the query.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "api"
+    "untagged"
   ],
-  "tags": [],
+  "tags": [
+    "untagged"
+  ],
   "package": "webaudio",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -38,7 +44,7 @@
     {
       "name": "pattern",
       "parameter_type": "Pattern",
-      "description": "`pattern` accepts Pattern.",
+      "description": "The pattern to query",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -48,7 +54,7 @@
     {
       "name": "cps",
       "parameter_type": "number",
-      "description": "`cps` accepts number.",
+      "description": "The starting cps",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -58,7 +64,7 @@
     {
       "name": "begin",
       "parameter_type": "number",
-      "description": "`begin` accepts number.",
+      "description": "The start of the query",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -68,7 +74,7 @@
     {
       "name": "end",
       "parameter_type": "number",
-      "description": "`end` accepts number.",
+      "description": "The end of the query",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -78,7 +84,7 @@
     {
       "name": "maxCheckpointDuration",
       "parameter_type": "number",
-      "description": "`maxCheckpointDuration` accepts number.",
+      "description": "The maximum time difference between checkpoints",
       "required": true,
       "default": null,
       "pattern_compatible": null,

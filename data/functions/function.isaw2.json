@@ -2,24 +2,30 @@
   "id": "function.isaw2",
   "entity_type": "function",
   "name": "isaw2",
-  "description": "Strudel function `isaw2` from the pattern package.",
+  "description": "A sawtooth signal between 1 and -1 (like saw2 , but flipped).",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "generators"
+    "generators",
+    "pattern"
   ],
   "tags": [
-    "generators"
+    "generators",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",

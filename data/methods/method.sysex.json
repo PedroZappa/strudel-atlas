@@ -2,20 +2,26 @@
   "id": "method.sysex",
   "entity_type": "method",
   "name": "sysex",
-  "description": "Strudel pattern method `sysex` from the core package with documented parameters.",
+  "description": "MIDI sysex: Sends a MIDI sysex message.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "external_io",
-    "midi"
+    "midi",
+    "core"
   ],
   "tags": [
     "external_io",
-    "midi"
+    "midi",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "id",
       "parameter_type": "number | Pattern",
-      "description": "`id` accepts number | Pattern.",
+      "description": "Sysex ID",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,7 +58,7 @@
     {
       "name": "data",
       "parameter_type": "number | Pattern",
-      "description": "`data` accepts number | Pattern.",
+      "description": "Sysex data",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -62,5 +68,12 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c4\").sysex([\"0x77\", \"0x01:0x02:0x03:0x04\"]).midichan(1).midi()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

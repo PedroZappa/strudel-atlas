@@ -2,18 +2,24 @@
   "id": "method.pw",
   "entity_type": "method",
   "name": "pw",
-  "description": "Strudel pattern method `pw` from the core package with documented parameters.",
+  "description": "Controls the pulsewidth of the pulse oscillator",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "pulsewidth",
       "parameter_type": "number | Pattern",
-      "description": "`pulsewidth` accepts number | Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"{f a c e}%16\").s(\"pulse\").pw(\".8:1:.2\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "n(run(8)).scale(\"D:pentatonic\").s(\"pulse\").pw(\"0 .75 .5 1\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

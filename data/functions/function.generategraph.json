@@ -2,18 +2,24 @@
   "id": "function.generategraph",
   "entity_type": "function",
   "name": "generateGraph",
-  "description": "Strudel function `generateGraph` from the superdough package with documented parameters.",
+  "description": "Creates a canvas element showing a graph of the given data.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "internals"
+    "internals",
+    "superdough"
   ],
   "tags": [
-    "internals"
+    "internals",
+    "superdough"
   ],
   "package": "superdough",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "data",
       "parameter_type": "Float32Array",
-      "description": "`data` accepts Float32Array.",
+      "description": "An array of numbers, or a Float32Array.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "width",
       "parameter_type": "number",
-      "description": "`width` accepts number.",
+      "description": "Width in pixels of the canvas.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +66,7 @@
     {
       "name": "height",
       "parameter_type": "number",
-      "description": "`height` accepts number.",
+      "description": "Height in pixels of the canvas.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -70,7 +76,7 @@
     {
       "name": "min",
       "parameter_type": "number",
-      "description": "`min` accepts number.",
+      "description": "Minimum value of data for the graph (lower edge).",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -80,7 +86,7 @@
     {
       "name": "max",
       "parameter_type": "number",
-      "description": "`max` accepts number.",
+      "description": "Maximum value of data in the graph (upper edge).",
       "required": true,
       "default": null,
       "pattern_compatible": null,

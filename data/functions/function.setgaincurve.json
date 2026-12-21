@@ -2,7 +2,8 @@
   "id": "function.setgaincurve",
   "entity_type": "function",
   "name": "setGainCurve",
-  "description": "Strudel function `setGainCurve` from the superdough package with documented parameters.",
+  "description": "Apply a function to all gains provided in patterns. Can be used to rescale gain to be quadratic, exponential, etc. rather than linear",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "amplitude",
@@ -16,6 +17,9 @@
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +46,7 @@
     {
       "name": "newGainCurveFunc",
       "parameter_type": "function",
-      "description": "`newGainCurveFunc` accepts function.",
+      "description": "function to apply to all gain values",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +56,12 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "setGainCurve((x) => x * x) // quadratic gain\ns(\"bd*4\").gain(0.5) // equivalent to 0.25 gain normally",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -2,20 +2,26 @@
   "id": "method.freq",
   "entity_type": "method",
   "name": "freq",
-  "description": "Strudel pattern method `freq` from the core package with documented parameters.",
+  "description": "Set frequency of sound.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "pitch",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "pitch",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "frequency",
       "parameter_type": "number | Pattern",
-      "description": "`frequency` accepts number | Pattern.",
+      "description": "in Hz. the audible range is between 20 and 20000 Hz",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "freq(\"220 110 440 110\").s(\"superzow\").osc()",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "freq(\"110\".mul.out(\".5 1.5 .6 [2 3]\")).s(\"superzow\").osc()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

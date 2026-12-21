@@ -2,7 +2,8 @@
   "id": "method.duckattack",
   "entity_type": "method",
   "name": "duckattack",
-  "description": "Strudel pattern method `duckattack` from the core package with documented parameters.",
+  "description": "The time required for the ducked signal(s) to return to their normal volume. Can vary across orbits with the ':' mininotation, e.g. duckonset(\"0:0.003\") . Note: this requires first applying the effect to multiple orbits with e.g. duckorbit(\"2:3\") .",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "duckatt",
     "datt"
@@ -11,18 +12,23 @@
     "amplitude",
     "envelope",
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "amplitude",
     "envelope",
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -49,7 +55,7 @@
     {
       "name": "time",
       "parameter_type": "number | Pattern",
-      "description": "`time` accepts number | Pattern.",
+      "description": "The attack time in seconds",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -59,5 +65,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "sound: n(run(8)).scale(\"c:minor\").s(\"sawtooth\").delay(.7).orbit(2)\nducker: s(\"bd:4!4\").beat(\"0,4,8,11,14\",16).duckorbit(2).duckattack(\"<0.2 0 0.4>\").duckdepth(1)",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "moreduck: n(run(8)).scale(\"c:minor\").s(\"sawtooth\").delay(.7).orbit(2)\nlessduck: s(\"hh*16\").orbit(5)\nducker: s(\"bd:4!4\").beat(\"0,4,8,11,14\",16).duckorbit(\"2:5\").duckattack(\"0.4:0.1\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

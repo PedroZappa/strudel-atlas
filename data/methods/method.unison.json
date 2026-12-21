@@ -2,18 +2,24 @@
   "id": "method.unison",
   "entity_type": "method",
   "name": "unison",
-  "description": "Strudel pattern method `unison` from the core package with documented parameters.",
+  "description": "Set number of stacked voices for supported oscillators.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "numvoices",
       "parameter_type": "number | Pattern",
-      "description": "`numvoices` accepts number | Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"d f a a# a d3\").fast(2).s(\"supersaw\").unison(\"<1 2 7>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

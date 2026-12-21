@@ -2,24 +2,30 @@
   "id": "method.lte",
   "entity_type": "method",
   "name": "lte",
-  "description": "Strudel pattern method `lte` from the pattern package with documented parameters.",
+  "description": "performs a <= b",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "math"
+    "math",
+    "pattern"
   ],
   "tags": [
-    "math"
+    "math",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "a",
       "parameter_type": "any",
-      "description": "`a` accepts any.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "b",
       "parameter_type": "any",
-      "description": "`b` accepts any.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

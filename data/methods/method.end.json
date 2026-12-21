@@ -2,18 +2,24 @@
   "id": "method.end",
   "entity_type": "method",
   "name": "end",
-  "description": "Strudel pattern method `end` from the core package with documented parameters.",
+  "description": "The same as .begin, but cuts off the end off each sample.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "samples"
+    "samples",
+    "core"
   ],
   "tags": [
-    "samples"
+    "samples",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "length",
       "parameter_type": "number | Pattern",
-      "description": "`length` accepts number | Pattern.",
+      "description": "1 = whole sample, .5 = half sample, .25 = quarter sample etc..",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd*2,oh*4\").end(\"<.1 .2 .5 1>\").fast(2)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

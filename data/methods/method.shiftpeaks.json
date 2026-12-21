@@ -2,18 +2,24 @@
   "id": "method.shiftpeaks",
   "entity_type": "method",
   "name": "shiftPeaks",
-  "description": "Strudel pattern method `shiftPeaks` from the superdough package with documented parameters.",
+  "description": "Shift peaks and regions of influence by pitchFactor into new specturm",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "internals"
+    "internals",
+    "superdough"
   ],
   "tags": [
-    "internals"
+    "internals",
+    "superdough"
   ],
   "package": "superdough",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "pitchFactor",
       "parameter_type": "number",
-      "description": "`pitchFactor` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

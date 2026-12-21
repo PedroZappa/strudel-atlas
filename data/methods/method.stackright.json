@@ -2,28 +2,34 @@
   "id": "method.stackright",
   "entity_type": "method",
   "name": "stackRight",
-  "description": "Strudel pattern method `stackRight` from the pattern package with documented parameters.",
+  "description": "The input patterns are aligned to the right, with silence padded to the shorter pattern(s) in the initial steps if there's a stepcount disparity. See also stackLeft and stackCenter/stackCentre",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "temporal",
     "stepwise",
-    "combiners"
+    "combiners",
+    "pattern"
   ],
   "tags": [
     "temporal",
     "stepwise",
-    "combiners"
+    "combiners",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -44,7 +50,7 @@
     {
       "name": "pats",
       "parameter_type": "any",
-      "description": "`pats` accepts any.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "stackRight(\"0 1 2 3\", \"3 4\", \"[4 5 6] 7 8 9 10\").scale(\"c:minor\").note()",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "// chainable\n\"0 1 2 3\".stackRight(\"3 4\", \"[4 5 6] 7 8 9 10\").scale(\"c:minor\").note()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

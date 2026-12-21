@@ -31,14 +31,9 @@ fn ingests_supported_new_entities() {
 }
 
 #[test]
-fn candidates_use_original_metadata_without_upstream_text() {
+fn candidates_copy_upstream_prose_with_credit() {
     let result = ingest_sample();
     for entity in &result.candidates {
-        let serialized = serde_json::to_string(entity).unwrap();
-        assert!(
-            !serialized.contains("UPSTREAM"),
-            "upstream text leaked: {serialized}"
-        );
         assert_eq!(
             entity.common().verification,
             VerificationStatus::DocumentationDerived
@@ -67,11 +62,16 @@ fn candidates_use_original_metadata_without_upstream_text() {
     );
     assert_eq!(
         function.details.parameters[0].description.as_deref(),
-        Some("`value` accepts number | Pattern.")
+        Some("UPSTREAM_PARAM_SENTINEL")
     );
     assert_eq!(function.details.parameters[1].default, Some(json!(0)));
     assert_eq!(function.details.returns.as_deref(), Some("Pattern"));
-    assert!(function.details.examples.is_empty());
+    assert_eq!(function.details.examples.len(), 1);
+    assert!(
+        function.details.examples[0]
+            .code
+            .contains("UPSTREAM_EXAMPLE_SENTINEL")
+    );
     let method = result
         .candidates
         .iter()
@@ -81,7 +81,12 @@ fn candidates_use_original_metadata_without_upstream_text() {
         panic!("expected method entity");
     };
     assert_eq!(method.details.invocation, InvocationKind::PatternMethod);
-    assert!(method.details.examples.is_empty());
+    assert_eq!(method.details.examples.len(), 1);
+    assert!(
+        method.details.examples[0]
+            .code
+            .contains("UPSTREAM_METHOD_EXAMPLE_SENTINEL")
+    );
 }
 
 #[test]
@@ -101,6 +106,60 @@ fn ingestion_adds_package_relationships() {
         RelationshipType::BelongsToPackage
     );
     assert_eq!(function.common().relationships[0].target, "package.core");
+    let credit = function.common().attribution.as_deref().unwrap();
+    assert!(credit.contains("strudel.cc"));
+    assert!(credit.contains("AGPL-3.0-or-later"));
+}
+
+#[test]
+fn refresh_updates_existing_fields_and_adds_new_entities() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let canonical = Atlas::open(root).unwrap();
+    let existing = ingest_sample()
+        .candidates
+        .into_iter()
+        .find(|entity| entity.id() == "function.testglobal")
+        .unwrap();
+    let atlas = Atlas::from_entities(vec![
+        existing,
+        canonical.get("package.core").unwrap().clone(),
+        canonical.get("package.pattern").unwrap().clone(),
+    ]);
+    let fixture = root.join("tests/fixtures/ingestion/live-docs-refresh.json");
+    let result =
+        ingestion::ingest_live_docs_refresh(&fixture, "official.live-docs-current", &atlas)
+            .unwrap();
+    assert_eq!(result.candidates.len(), 2);
+
+    let updated = result
+        .candidates
+        .iter()
+        .find(|entity| entity.id() == "function.testglobal")
+        .unwrap();
+    let Entity::Function(function) = updated else {
+        panic!("expected function entity");
+    };
+    assert_eq!(function.common.aliases, ["tg2"]);
+    assert_eq!(function.common.tags, ["pattern", "refreshed"]);
+    assert_eq!(function.details.parameters[0].default, Some(json!(5)));
+    assert_eq!(
+        function.details.parameters[0].description.as_deref(),
+        Some("UPSTREAM_PARAM_SENTINEL.")
+    );
+    assert_eq!(function.common.sources.len(), 2);
+    assert_eq!(function.common.relationships[0].target, "package.core");
+    assert!(
+        serde_json::to_string(updated)
+            .unwrap()
+            .contains("UPSTREAM_REFRESH_SENTINEL")
+    );
+
+    let fresh = result
+        .candidates
+        .iter()
+        .find(|entity| entity.id() == "function.freshone")
+        .unwrap();
+    assert_eq!(fresh.common().package.as_deref(), Some("pattern"));
 }
 
 #[test]
@@ -206,12 +265,14 @@ fn promotion_dry_runs_before_applying() {
     ingestion::write_candidates(&entities, &candidates, false).unwrap();
 
     let dry = ingestion::promote_candidates(&candidates, &data, &atlas, false).unwrap();
-    assert_eq!(dry.promoted, 3);
+    assert_eq!(dry.promoted, 2);
+    assert_eq!(dry.updated, 1);
     assert_eq!(dry.removed_candidate_files, 0);
     assert!(!data.join("functions/function.testglobal.json").exists());
 
     let applied = ingestion::promote_candidates(&candidates, &data, &atlas, true).unwrap();
-    assert_eq!(applied.promoted, 3);
+    assert_eq!(applied.promoted, 2);
+    assert_eq!(applied.updated, 1);
     assert_eq!(applied.removed_candidate_files, 3);
     assert!(data.join("functions/function.testglobal.json").exists());
     assert!(data.join("methods/method.testmethod.json").exists());
@@ -220,6 +281,22 @@ fn promotion_dry_runs_before_applying() {
             .join("functions/function.testglobal.json")
             .exists()
     );
+
+    let mut updated = serde_json::to_value(atlas.get("function.jux").unwrap()).unwrap();
+    updated["sources"] = json!([{ "source_id": "official.live-docs-current" }]);
+    fs::create_dir_all(candidates.join("functions")).unwrap();
+    fs::write(
+        candidates.join("functions/function.jux.json"),
+        serde_json::to_string(&updated).unwrap(),
+    )
+    .unwrap();
+    fs::write(data.join("functions/function.jux.json"), "placeholder").unwrap();
+
+    let report = ingestion::promote_candidates(&candidates, &data, &atlas, true).unwrap();
+    assert_eq!(report.updated, 1);
+    assert_eq!(report.promoted, 0);
+    let text = fs::read_to_string(data.join("functions/function.jux.json")).unwrap();
+    assert!(text.contains("official.live-docs-current"));
 
     let _ = fs::remove_dir_all(&base);
 }

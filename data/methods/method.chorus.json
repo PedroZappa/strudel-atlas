@@ -2,18 +2,24 @@
   "id": "method.chorus",
   "entity_type": "method",
   "name": "chorus",
-  "description": "Strudel pattern method `chorus` from the core package with documented parameters.",
+  "description": "mix control for the chorus effect",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "pitch"
+    "pitch",
+    "core"
   ],
   "tags": [
-    "pitch"
+    "pitch",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "chorus",
       "parameter_type": "string | Pattern",
-      "description": "`chorus` accepts string | Pattern.",
+      "description": "mix amount between 0 and 1",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"d d a# a\").s(\"sawtooth\").chorus(.5)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

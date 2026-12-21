@@ -2,24 +2,30 @@
   "id": "method.euclidlegato",
   "entity_type": "method",
   "name": "euclidLegato",
-  "description": "Strudel pattern method `euclidLegato` from the pattern package with documented parameters.",
+  "description": "Similar to euclid , but each pulse is held until the next pulse, so there will be no gaps. A negative number of steps changes it into euclid .",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "pulses",
       "parameter_type": "number",
-      "description": "`pulses` accepts number.",
+      "description": "the number of onsets/beats",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "steps",
       "parameter_type": "number",
-      "description": "`steps` accepts number.",
+      "description": "the number of steps to fill",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +66,7 @@
     {
       "name": "rotation",
       "parameter_type": "any",
-      "description": "`rotation` accepts any.",
+      "description": "offset in steps",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -70,7 +76,7 @@
     {
       "name": "pat",
       "parameter_type": "any",
-      "description": "`pat` accepts any.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -80,5 +86,12 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c3\").euclidLegato(3,8)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -1,0 +1,66 @@
+{
+  "id": "method.withloc",
+  "entity_type": "method",
+  "name": "withLoc",
+  "description": "Strudel pattern method `withLoc` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "internals",
+    "pattern"
+  ],
+  "tags": [
+    "internals",
+    "pattern"
+  ],
+  "package": "pattern",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.pattern"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "withLoc(start, end)",
+  "parameters": [
+    {
+      "name": "start",
+      "parameter_type": "number",
+      "description": "`start` accepts number.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "end",
+      "parameter_type": "number",
+      "description": "`end` accepts number.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

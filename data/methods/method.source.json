@@ -2,22 +2,28 @@
   "id": "method.source",
   "entity_type": "method",
   "name": "source",
-  "description": "Strudel pattern method `source` from the core package with documented parameters.",
+  "description": "Define a custom webaudio node to use as a sound source.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "src"
   ],
   "categories": [
     "external_io",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "external_io",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "getSource",
       "parameter_type": "function",
-      "description": "`getSource` accepts function.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

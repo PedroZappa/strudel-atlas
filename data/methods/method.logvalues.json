@@ -2,24 +2,30 @@
   "id": "method.logvalues",
   "entity_type": "method",
   "name": "logValues",
-  "description": "Strudel pattern method `logValues` from the pattern package with documented parameters.",
+  "description": "A simplified version of log which writes all \"values\" (various configurable parameters) within the event to the console (visible in the side menu).",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "visualization"
+    "visualization",
+    "pattern"
   ],
   "tags": [
-    "visualization"
+    "visualization",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": "`func` accepts function.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd\").gain(\"0.25 0.5 1\").n(\"2 1 0\").logValues()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

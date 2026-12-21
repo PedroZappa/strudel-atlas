@@ -1,0 +1,76 @@
+{
+  "id": "method.queryarc",
+  "entity_type": "method",
+  "name": "queryArc",
+  "description": "Strudel pattern method `queryArc` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "internals",
+    "pattern"
+  ],
+  "tags": [
+    "internals",
+    "pattern"
+  ],
+  "package": "pattern",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.pattern"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "queryArc(begin, end, controls)",
+  "parameters": [
+    {
+      "name": "begin",
+      "parameter_type": "Fraction | number",
+      "description": "`begin` accepts Fraction | number.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "end",
+      "parameter_type": "Fraction | number",
+      "description": "`end` accepts Fraction | number.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "controls",
+      "parameter_type": "object",
+      "description": "`controls` accepts object.",
+      "required": false,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Array.<Hap>",
+  "constraints": [],
+  "examples": []
+}

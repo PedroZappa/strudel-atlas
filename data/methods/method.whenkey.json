@@ -2,24 +2,30 @@
   "id": "method.whenkey",
   "entity_type": "method",
   "name": "whenKey",
-  "description": "Strudel pattern method `whenKey` from the pattern package.",
+  "description": "Do something on a keypress, or array of keypresses Key name reference",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "external_io"
+    "external_io",
+    "pattern"
   ],
   "tags": [
-    "external_io"
+    "external_io",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -39,5 +45,12 @@
   "parameters": [],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd(5,8)\").whenKey(\"Control:j\", x => x.segment(16).color(\"red\")).whenKey(\"Control:i\", x => x.fast(2).color(\"blue\"))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -2,24 +2,30 @@
   "id": "method.pickmodreset",
   "entity_type": "method",
   "name": "pickmodReset",
-  "description": "Strudel pattern method `pickmodReset` from the pattern package with documented parameters.",
+  "description": "The same as pickReset , but if you pick a number greater than the size of the list, it wraps around, rather than sticking at the maximum value.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "combiners"
+    "combiners",
+    "pattern"
   ],
   "tags": [
-    "combiners"
+    "combiners",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": "`pat` accepts Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "xs",
       "parameter_type": "*",
-      "description": "`xs` accepts *.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

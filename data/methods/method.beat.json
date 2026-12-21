@@ -2,24 +2,30 @@
   "id": "method.beat",
   "entity_type": "method",
   "name": "beat",
-  "description": "Strudel pattern method `beat` from the pattern package with documented parameters.",
+  "description": "Changes the structure of a pattern by dividing the cycle into equal segments (total number of beats) and allowing to specify at which segment (beat) the pattern is played.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "beat",
       "parameter_type": "Array.<number> | Pattern",
-      "description": "`beat` accepts Array.<number> | Pattern.",
+      "description": "sections of the beat that should play the sound. Multiple beats can be stacked in a pattern",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "number",
       "parameter_type": "number",
-      "description": "`number` accepts number.",
+      "description": "of total beats to divide the cycle into",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,5 +66,24 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd\").beat(\"0,7,10\", 16)",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "s(\"sd\").beat(\"4,12\", 16)",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "s(\"sd\").beat(\"0,3,6\", 8)\n//same as\ns(\"sd - - sd - - sd -\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

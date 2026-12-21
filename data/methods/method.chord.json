@@ -2,18 +2,24 @@
   "id": "method.chord",
   "entity_type": "method",
   "name": "chord",
-  "description": "Strudel pattern method `chord` from the core package with documented parameters.",
+  "description": "The chord to voice",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "tonal"
+    "tonal",
+    "core"
   ],
   "tags": [
-    "tonal"
+    "tonal",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "symbols",
       "parameter_type": "string | Pattern",
-      "description": "`symbols` accepts string | Pattern.",
+      "description": "chord symbols to voice e.g., C, Eb, Fm7, G7. The symbols can be defined via addVoicings",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "chord(\"<Am C D F Am E Am E>\").voicing()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

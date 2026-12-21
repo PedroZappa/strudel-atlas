@@ -2,22 +2,28 @@
   "id": "function.objectmap",
   "entity_type": "function",
   "name": "objectMap",
-  "description": "Strudel function `objectMap` from the pattern package with documented parameters.",
+  "description": "maps over the entries of an object",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "api"
+    "untagged"
   ],
-  "tags": [],
-  "package": "superdough",
+  "tags": [
+    "untagged"
+  ],
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -38,7 +44,7 @@
     {
       "name": "obj",
       "parameter_type": "object",
-      "description": "`obj` accepts object.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -48,7 +54,7 @@
     {
       "name": "fn",
       "parameter_type": "function",
-      "description": "`fn` accepts function.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

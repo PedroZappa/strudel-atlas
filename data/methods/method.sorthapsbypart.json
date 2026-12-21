@@ -1,0 +1,45 @@
+{
+  "id": "method.sorthapsbypart",
+  "entity_type": "method",
+  "name": "sortHapsByPart",
+  "description": "Strudel pattern method `sortHapsByPart` from the pattern package.",
+  "aliases": [],
+  "categories": [
+    "internals",
+    "pattern"
+  ],
+  "tags": [
+    "internals",
+    "pattern"
+  ],
+  "package": "pattern",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.pattern"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "sortHapsByPart()",
+  "parameters": [],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

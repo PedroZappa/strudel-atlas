@@ -2,21 +2,27 @@
   "id": "method.bytebeatexpression",
   "entity_type": "method",
   "name": "byteBeatExpression",
-  "description": "Strudel pattern method `byteBeatExpression` from the core package with documented parameters.",
+  "description": "Create byte beats with custom expressions",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "bbexpr",
     "bb"
   ],
   "categories": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -43,7 +49,7 @@
     {
       "name": "byteBeatExpression",
       "parameter_type": "number | Pattern",
-      "description": "`byteBeatExpression` accepts number | Pattern.",
+      "description": "bitwise expression for creating bytebeat",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -53,5 +59,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bytebeat\").bbexpr('t*(t>>15^t>>66)')",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

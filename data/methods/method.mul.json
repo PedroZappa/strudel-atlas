@@ -2,24 +2,30 @@
   "id": "method.mul",
   "entity_type": "method",
   "name": "mul",
-  "description": "Strudel pattern method `mul` from the pattern package.",
+  "description": "Multiplies each number by the given factor.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "math"
+    "math",
+    "pattern"
   ],
   "tags": [
-    "math"
+    "math",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -39,5 +45,12 @@
   "parameters": [],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "\"<1 1.5 [1.66, <2 2.33>]>*4\".mul(150).freq()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -2,23 +2,29 @@
   "id": "method.delaysync",
   "entity_type": "method",
   "name": "delaysync",
-  "description": "Strudel pattern method `delaysync` from the core package with documented parameters.",
+  "description": "Sets the time of the delay effect in cycles.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "delays",
     "ds"
   ],
   "categories": [
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -45,7 +51,7 @@
     {
       "name": "cycles",
       "parameter_type": "number | Pattern",
-      "description": "`cycles` accepts number | Pattern.",
+      "description": "delay length in cycles",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,5 +61,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd bd\").delay(.25).delaysync(\"<1 2 3 5>\".div(8))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

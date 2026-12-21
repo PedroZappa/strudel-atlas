@@ -2,24 +2,30 @@
   "id": "method.drop",
   "entity_type": "method",
   "name": "drop",
-  "description": "Strudel pattern method `drop` from the pattern package.",
+  "description": "Experimental Drops the given number of steps from a pattern. A positive number will drop steps from the start of a pattern, and a negative number from the end.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "stepwise"
+    "stepwise",
+    "pattern"
   ],
   "tags": [
-    "stepwise"
+    "stepwise",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -39,5 +45,30 @@
   "parameters": [],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "\"tha dhi thom nam\".drop(\"1\").sound().bank(\"mridangam\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "\"tha dhi thom nam\".drop(\"-1\").sound().bank(\"mridangam\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "\"tha dhi thom nam\".drop(\"0 1 2 3\").sound().bank(\"mridangam\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "\"tha dhi thom nam\".drop(\"0 -1 -2 -3\").sound().bank(\"mridangam\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

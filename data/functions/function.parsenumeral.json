@@ -2,22 +2,28 @@
   "id": "function.parsenumeral",
   "entity_type": "function",
   "name": "parseNumeral",
-  "description": "Strudel function `parseNumeral` from the pattern package with documented parameters.",
+  "description": "parses a number. supports midi notes as strings",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "api"
+    "untagged"
   ],
-  "tags": [],
-  "package": "superdough",
+  "tags": [
+    "untagged"
+  ],
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -38,7 +44,7 @@
     {
       "name": "numOrString",
       "parameter_type": "number | string",
-      "description": "`numOrString` accepts number | string.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

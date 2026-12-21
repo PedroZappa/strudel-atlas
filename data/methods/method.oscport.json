@@ -2,18 +2,24 @@
   "id": "method.oscport",
   "entity_type": "method",
   "name": "oscport",
-  "description": "Strudel pattern method `oscport` from the core package with documented parameters.",
+  "description": "The port to send open sound control messages to. Requires running the OSC bridge.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "external_io"
+    "external_io",
+    "core"
   ],
   "tags": [
-    "external_io"
+    "external_io",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "oscport",
       "parameter_type": "number | Pattern",
-      "description": "`oscport` accepts number | Pattern.",
+      "description": "e.g. 57120",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c4\").oschost('127.0.0.1').oscport(57120).osc();",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

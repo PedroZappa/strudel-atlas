@@ -2,20 +2,26 @@
   "id": "method.midiport",
   "entity_type": "method",
   "name": "midiport",
-  "description": "Strudel pattern method `midiport` from the core package with documented parameters.",
+  "description": "MIDI port: Sets the MIDI port for the event.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "external_io",
-    "midi"
+    "midi",
+    "core"
   ],
   "tags": [
     "external_io",
-    "midi"
+    "midi",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "port",
       "parameter_type": "number | Pattern",
-      "description": "`port` accepts number | Pattern.",
+      "description": "MIDI port",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c a f e\").midiport(\"<0 1 2 3>\").midi()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

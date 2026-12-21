@@ -2,18 +2,24 @@
   "id": "method.echo",
   "entity_type": "method",
   "name": "echo",
-  "description": "Strudel pattern method `echo` from the core package with documented parameters.",
+  "description": "Superimpose and offset multiple times, gradually decreasing the velocity",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "core"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "times",
       "parameter_type": "number",
-      "description": "`times` accepts number.",
+      "description": "how many times to repeat",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "time",
       "parameter_type": "number",
-      "description": "`time` accepts number.",
+      "description": "cycle offset between iterations",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +66,7 @@
     {
       "name": "feedback",
       "parameter_type": "number",
-      "description": "`feedback` accepts number.",
+      "description": "velocity multiplicator for each iteration",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -70,5 +76,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd\").echo(3, 1/6, .8)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

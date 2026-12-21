@@ -2,24 +2,30 @@
   "id": "function.binaryl",
   "entity_type": "function",
   "name": "binaryL",
-  "description": "Strudel function `binaryL` from the pattern package with documented parameters.",
+  "description": "Creates a binary list pattern from a number.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "generators"
+    "generators",
+    "pattern"
   ],
   "tags": [
-    "generators"
+    "generators",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "n",
       "parameter_type": "number",
-      "description": "`n` accepts number.",
+      "description": "input number to convert to binary",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"saw\").seg(8)\n  .partials(binaryL(irand(4096).add(1)))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -126,6 +126,9 @@ pub struct EntityCommon {
     pub name: String,
     #[serde(deserialize_with = "deserialize_required_option")]
     pub description: Option<String>,
+    /// Credit for externally sourced prose or examples, when applicable.
+    #[serde(default)]
+    pub attribution: Option<String>,
     pub aliases: Vec<String>,
     pub categories: Vec<String>,
     pub tags: Vec<String>,
@@ -153,6 +156,8 @@ impl<'de> Deserialize<'de> for EntityCommon {
             name: String,
             #[serde(deserialize_with = "deserialize_required_option")]
             description: Option<String>,
+            #[serde(default)]
+            attribution: Option<String>,
             aliases: Vec<String>,
             categories: Vec<String>,
             tags: Vec<String>,
@@ -177,6 +182,7 @@ impl<'de> Deserialize<'de> for EntityCommon {
             entity_type: fields.entity_type,
             name: fields.name,
             description: fields.description,
+            attribution: fields.attribution,
             aliases: fields.aliases,
             categories: fields.categories,
             tags: fields.tags,

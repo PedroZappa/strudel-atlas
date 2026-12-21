@@ -2,18 +2,24 @@
   "id": "method.prognum",
   "entity_type": "method",
   "name": "progNum",
-  "description": "Strudel pattern method `progNum` from the core package with documented parameters.",
+  "description": "MIDI program number: Sends a MIDI program change message.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "external_io"
+    "external_io",
+    "core"
   ],
   "tags": [
-    "external_io"
+    "external_io",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "program",
       "parameter_type": "number | Pattern",
-      "description": "`program` accepts number | Pattern.",
+      "description": "MIDI program number (0-127)",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c4\").progNum(10).midichan(1).midi()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

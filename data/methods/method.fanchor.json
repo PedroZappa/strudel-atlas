@@ -2,22 +2,28 @@
   "id": "method.fanchor",
   "entity_type": "method",
   "name": "fanchor",
-  "description": "Strudel pattern method `fanchor` from the core package with documented parameters.",
+  "description": "controls the center of the filter envelope. 0 is unipolar positive, .5 is bipolar, 1 is unipolar negative",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "filter",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "filter",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "center",
       "parameter_type": "number | Pattern",
-      "description": "`center` accepts number | Pattern.",
+      "description": "0 to 1",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"{f g g c d a a#}%8\").s(\"sawtooth\").lpf(\"{1000}%2\")\n.lpenv(8).fanchor(\"<0 .5 1>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

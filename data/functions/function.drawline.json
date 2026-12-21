@@ -2,26 +2,32 @@
   "id": "function.drawline",
   "entity_type": "function",
   "name": "drawLine",
-  "description": "Strudel function `drawLine` from the pattern package with documented parameters.",
+  "description": "Intended for a debugging, drawLine renders the pattern as a string, where each character represents the same time span. Should only be used with single characters as values, otherwise the character slots will be messed up. Character legend: \"|\" cycle separator \"-\" hold previous value \".\" silence",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "internal",
-    "visualization"
+    "internals",
+    "visualization",
+    "pattern"
   ],
   "tags": [
-    "internal",
-    "visualization"
+    "internals",
+    "visualization",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -42,7 +48,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": "`pat` accepts Pattern.",
+      "description": "the pattern to use",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,7 +58,7 @@
     {
       "name": "chars",
       "parameter_type": "number",
-      "description": "`chars` accepts number.",
+      "description": "max number of characters (approximately)",
       "required": true,
       "default": 60,
       "pattern_compatible": null,
@@ -62,5 +68,12 @@
   ],
   "returns": "string",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "const line = drawLine(\"0 [1 2 3]\", 10); // |0--123|0--123\nconsole.log(line);\nsilence;",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

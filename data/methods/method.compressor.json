@@ -2,18 +2,24 @@
   "id": "method.compressor",
   "entity_type": "method",
   "name": "compressor",
-  "description": "Strudel pattern method `compressor` from the core package.",
+  "description": "Dynamics Compressor. The params are compressor(\"threshold:ratio:knee:attack:release\") More info here",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -39,5 +45,12 @@
   "parameters": [],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd [~ bd] sd,hh*8\")\n.compressor(\"-20:20:10:.002:.02\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

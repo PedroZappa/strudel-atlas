@@ -2,24 +2,30 @@
   "id": "method.contract",
   "entity_type": "method",
   "name": "contract",
-  "description": "Strudel pattern method `contract` from the pattern package.",
+  "description": "Experimental Contracts the step size of the pattern by the given factor. See also expand .",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "stepwise"
+    "stepwise",
+    "pattern"
   ],
   "tags": [
-    "stepwise"
+    "stepwise",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -39,5 +45,12 @@
   "parameters": [],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "sound(\"tha dhi thom nam\").bank(\"mridangam\").contract(\"3 2 1 1 2 3\").pace(8)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -2,24 +2,30 @@
   "id": "method.keydown",
   "entity_type": "method",
   "name": "keyDown",
-  "description": "Strudel pattern method `keyDown` from the pattern package.",
+  "description": "returns true when a key or array of keys is held Key name reference",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "external_io"
+    "external_io",
+    "pattern"
   ],
   "tags": [
-    "external_io"
+    "external_io",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -39,5 +45,12 @@
   "parameters": [],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "keyDown(\"Control:j\").pick([s(\"bd(5,8)\"), s(\"cp(3,8)\")])",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

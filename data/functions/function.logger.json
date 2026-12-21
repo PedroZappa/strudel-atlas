@@ -1,0 +1,74 @@
+{
+  "id": "function.logger",
+  "entity_type": "function",
+  "name": "logger",
+  "description": "Strudel function `logger` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "untagged"
+  ],
+  "tags": [
+    "untagged"
+  ],
+  "package": "pattern",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.pattern"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "logger(message, type, data)",
+  "parameters": [
+    {
+      "name": "message",
+      "parameter_type": "*",
+      "description": "`message` accepts *.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "type",
+      "parameter_type": "*",
+      "description": "`type` accepts *.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "data",
+      "parameter_type": "*",
+      "description": "`data` accepts *.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

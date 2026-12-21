@@ -2,24 +2,30 @@
   "id": "function.register",
   "entity_type": "function",
   "name": "register",
-  "description": "Strudel function `register` from the pattern package with documented parameters.",
+  "description": "Registers a new pattern method. The method is added to the Pattern class + the standalone function is returned from register.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "functional"
+    "functional",
+    "pattern"
   ],
   "tags": [
-    "functional"
+    "functional",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "name",
       "parameter_type": "string | Array.<string>",
-      "description": "`name` accepts string | Array.<string>.",
+      "description": "name of the function, or an array of names to be used as synonyms",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": "`func` accepts function.",
+      "description": "function with 1 or more params, where last is the current pattern",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +66,7 @@
     {
       "name": "patternify",
       "parameter_type": "boolean",
-      "description": "`patternify` accepts boolean.",
+      "description": "defaults to true; if set to false, you will have more control over the arguments to func as they will be in their raw form and it will be up to you to patternify them and/or query them for values",
       "required": false,
       "default": false,
       "pattern_compatible": null,
@@ -70,7 +76,7 @@
     {
       "name": "preserveSteps",
       "parameter_type": "boolean",
-      "description": "`preserveSteps` accepts boolean.",
+      "description": null,
       "required": false,
       "default": false,
       "pattern_compatible": null,
@@ -80,7 +86,7 @@
     {
       "name": "join",
       "parameter_type": "function",
-      "description": "`join` accepts function.",
+      "description": null,
       "required": false,
       "default": "(x) => x.innerJoin()",
       "pattern_compatible": null,
@@ -90,5 +96,12 @@
   ],
   "returns": "object",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "const vlpf = register('vlpf', (freq, pat) => {\n  return pat.fmap((v) => ({...v, cutoff: freq * (v.velocity ?? 1) }));\n})\ns(\"saw\").seg(8).velocity(rand).vlpf(800)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

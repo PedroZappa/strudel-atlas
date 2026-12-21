@@ -2,20 +2,26 @@
   "id": "function.pianoroll",
   "entity_type": "function",
   "name": "pianoroll",
-  "description": "Strudel function `pianoroll` from the draw package with documented parameters.",
+  "description": "Visualises a pattern as a scrolling 'pianoroll', displayed in the background of the editor. To show a pianoroll for all running patterns, use all(pianoroll) . To have a pianoroll appear below a pattern instead, prefix with _ , e.g.: sound(\"bd sd\")._pianoroll() .",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "punchcard"
   ],
   "categories": [
-    "visualization"
+    "visualization",
+    "draw"
   ],
   "tags": [
-    "visualization"
+    "visualization",
+    "draw"
   ],
   "package": "draw",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "options",
       "parameter_type": "object",
-      "description": "`options` accepts object.",
+      "description": "Object containing all the optional following parameters as key value pairs:",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -52,7 +58,7 @@
     {
       "name": "options.cycles",
       "parameter_type": "number",
-      "description": "`options.cycles` accepts number.",
+      "description": "number of cycles to be displayed at the same time - defaults to 4",
       "required": false,
       "default": 4,
       "pattern_compatible": null,
@@ -62,7 +68,7 @@
     {
       "name": "options.playhead",
       "parameter_type": "number",
-      "description": "`options.playhead` accepts number.",
+      "description": "location of the active notes on the time axis - 0 to 1, defaults to 0.5",
       "required": false,
       "default": 0.5,
       "pattern_compatible": null,
@@ -72,7 +78,7 @@
     {
       "name": "options.vertical",
       "parameter_type": "boolean",
-      "description": "`options.vertical` accepts boolean.",
+      "description": "displays the roll vertically - 0 by default",
       "required": false,
       "default": 0,
       "pattern_compatible": null,
@@ -82,7 +88,7 @@
     {
       "name": "options.labels",
       "parameter_type": "boolean",
-      "description": "`options.labels` accepts boolean.",
+      "description": "displays labels on individual notes (see the label function) - 0 by default",
       "required": false,
       "default": 0,
       "pattern_compatible": null,
@@ -92,7 +98,7 @@
     {
       "name": "options.flipTime",
       "parameter_type": "boolean",
-      "description": "`options.flipTime` accepts boolean.",
+      "description": "reverse the direction of the roll - 0 by default",
       "required": false,
       "default": 0,
       "pattern_compatible": null,
@@ -102,7 +108,7 @@
     {
       "name": "options.flipValues",
       "parameter_type": "boolean",
-      "description": "`options.flipValues` accepts boolean.",
+      "description": "reverse the relative location of notes on the value axis - 0 by default",
       "required": false,
       "default": 0,
       "pattern_compatible": null,
@@ -112,7 +118,7 @@
     {
       "name": "options.overscan",
       "parameter_type": "number",
-      "description": "`options.overscan` accepts number.",
+      "description": "lookup X cycles outside of the cycles window to display notes in advance - 1 by default",
       "required": false,
       "default": 1,
       "pattern_compatible": null,
@@ -122,5 +128,12 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c2 a2 eb2\")\n.euclid(5,8)\n.s('sawtooth')\n.lpenv(4).lpf(300)\n.pianoroll({ labels: 1 })",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

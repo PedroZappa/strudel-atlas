@@ -2,24 +2,30 @@
   "id": "function.choosewith",
   "entity_type": "function",
   "name": "chooseWith",
-  "description": "Strudel function `chooseWith` from the pattern package with documented parameters.",
+  "description": "Choose from the list of values (or patterns of values) using the given pattern of numbers, which should be in the range of 0..1",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": "`pat` accepts Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "xs",
       "parameter_type": "*",
-      "description": "`xs` accepts *.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,5 +66,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c2 g2!2 d2 f1\").s(chooseWith(sine.fast(2), [\"sawtooth\", \"triangle\", \"bd:6\"]))",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "// Compare with chooseInWith\nnote(chooseWith(\"<0 0.5 1>*3\", [\"c3\", \"b3\", \"d3\"]))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

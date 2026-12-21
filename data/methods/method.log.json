@@ -2,24 +2,30 @@
   "id": "method.log",
   "entity_type": "method",
   "name": "log",
-  "description": "Strudel pattern method `log` from the pattern package with documented parameters.",
+  "description": "Writes the content of the current event to the console (visible in the side menu).",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "visualization"
+    "visualization",
+    "pattern"
   ],
   "tags": [
-    "visualization"
+    "visualization",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": "`func` accepts function.",
+      "description": null,
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "getData",
       "parameter_type": "function",
-      "description": "`getData` accepts function.",
+      "description": null,
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -60,5 +66,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd\").log()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -2,23 +2,29 @@
   "id": "method.delaytime",
   "entity_type": "method",
   "name": "delaytime",
-  "description": "Strudel pattern method `delaytime` from the core package with documented parameters.",
+  "description": "Sets the time of the delay effect in seconds.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "delayt",
     "dt"
   ],
   "categories": [
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -45,7 +51,7 @@
     {
       "name": "delay",
       "parameter_type": "number | Pattern",
-      "description": "`delay` accepts number | Pattern.",
+      "description": "in seconds",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,5 +61,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"d d a# a\".fast(2))\n.s(\"sawtooth\")\n.delay(.8)\n.delaytime(1/2)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

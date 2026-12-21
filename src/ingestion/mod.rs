@@ -4,7 +4,7 @@ mod live_docs;
 
 pub use live_docs::{
     IngestReport, IngestResult, IngestionError, PromotionReport, ingest_live_docs,
-    promote_candidates, write_candidates,
+    ingest_live_docs_refresh, promote_candidates, write_candidates,
 };
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -83,7 +83,10 @@ pub fn validate_candidates(
             } else {
                 aliases.insert(alias.clone(), id.clone());
             }
-            if atlas.resolve_alias(alias).is_some() {
+            let self_owned = atlas
+                .get(&id)
+                .is_some_and(|entity| entity.common().aliases.contains(alias));
+            if !self_owned && atlas.resolve_alias(alias).is_some() {
                 report.errors.push(format!(
                     "alias conflicts with canonical data: '{alias}' (in {id})"
                 ));

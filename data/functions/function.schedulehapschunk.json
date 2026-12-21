@@ -2,16 +2,22 @@
   "id": "function.schedulehapschunk",
   "entity_type": "function",
   "name": "scheduleHapsChunk",
-  "description": "Strudel function `scheduleHapsChunk` from the webaudio package with documented parameters.",
+  "description": "Schedule all haps between 2 checkpoints",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "api"
+    "untagged"
   ],
-  "tags": [],
+  "tags": [
+    "untagged"
+  ],
   "package": "webaudio",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -38,7 +44,7 @@
     {
       "name": "pattern",
       "parameter_type": "Pattern",
-      "description": "`pattern` accepts Pattern.",
+      "description": "The pattern to render",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -48,7 +54,7 @@
     {
       "name": "chunkStartTime",
       "parameter_type": "number",
-      "description": "`chunkStartTime` accepts number.",
+      "description": "The time in seconds where the chunk starts",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -58,7 +64,7 @@
     {
       "name": "checkpointA",
       "parameter_type": "ExportCheckpoint",
-      "description": "`checkpointA` accepts ExportCheckpoint.",
+      "description": "The starting checkpoint of the chunk",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -68,7 +74,7 @@
     {
       "name": "checkpointB",
       "parameter_type": "ExportCheckpoint",
-      "description": "`checkpointB` accepts ExportCheckpoint.",
+      "description": "The ending checkpoint of the chunk",
       "required": true,
       "default": null,
       "pattern_compatible": null,

@@ -1,0 +1,62 @@
+{
+  "id": "method.pattern",
+  "entity_type": "method",
+  "name": "Pattern",
+  "description": "Strudel pattern method `Pattern` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "api"
+  ],
+  "tags": [],
+  "package": "pattern",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.pattern"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "Pattern(query, steps)",
+  "parameters": [
+    {
+      "name": "query",
+      "parameter_type": "function",
+      "description": "`query` accepts function.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "steps",
+      "parameter_type": "number | undefined",
+      "description": "`steps` accepts number | undefined.",
+      "required": false,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

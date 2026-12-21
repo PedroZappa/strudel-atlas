@@ -2,24 +2,30 @@
   "id": "method.bpdecay",
   "entity_type": "method",
   "name": "bpdecay",
-  "description": "Strudel pattern method `bpdecay` from the core package with documented parameters.",
+  "description": "Sets the decay duration for the bandpass filter envelope.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "bpd"
   ],
   "categories": [
     "filter",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "filter",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -46,7 +52,7 @@
     {
       "name": "decay",
       "parameter_type": "number | Pattern",
-      "description": "`decay` accepts number | Pattern.",
+      "description": "time of the bandpass filter envelope",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -56,5 +62,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c2 e2 f2 g2\")\n.sound('sawtooth')\n.bpf(500)\n.bpd(\"<.5 .25 .1 0>/4\")\n.bps(0.2)\n.bpenv(4)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

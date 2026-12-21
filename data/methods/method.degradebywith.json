@@ -2,24 +2,30 @@
   "id": "method.degradebywith",
   "entity_type": "method",
   "name": "degradeByWith",
-  "description": "Strudel pattern method `degradeByWith` from the pattern package with documented parameters.",
+  "description": "degradeByWith is like degradeBy , but with control over the signal used to degrade the pattern. It removes events from a pattern given a signal of numbers and a cutoff value for interpreting that pattern as true or false. degradeBy(x) is essentially degradeByWith(rand, x)",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "test",
       "parameter_type": "Pattern | number",
-      "description": "`test` accepts Pattern | number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "testAgainst",
       "parameter_type": "Pattern | number",
-      "description": "`testAgainst` accepts Pattern | number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,5 +66,24 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c a f e\").degradeByWith(sine, .1)",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "note(\"c a f e\").degradeByWith(perlin, .5)",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "note(\"c a f e\").degradeByWith(sine, cosine)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

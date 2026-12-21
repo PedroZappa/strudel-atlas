@@ -2,18 +2,24 @@
   "id": "function.each",
   "entity_type": "function",
   "name": "each",
-  "description": "Strudel function `each` from the core package with documented parameters.",
+  "description": "Applies a function to each of the running patterns separately. This is intended for future use with upcoming 'stepwise' features. See all for a version that applies the function to all the patterns stacked together into a single pattern. Note: Patterns must be labeled (e.g. with $: ) to be picked up by each . An unlabeled pattern such as note(\"c4\") is not registered and will produce no audio when each is present. Use $: note(\"c4\") instead. $: sound(\"bd - cp sd\") $: sound(\"hh*8\") each(fast(\"<2 3 \"))",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "combiners"
+    "combiners",
+    "core"
   ],
   "tags": [
-    "combiners"
+    "combiners",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "transform",
       "parameter_type": "function",
-      "description": "`transform` accepts function.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

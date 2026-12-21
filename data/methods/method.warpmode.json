@@ -2,22 +2,28 @@
   "id": "method.warpmode",
   "entity_type": "method",
   "name": "warpmode",
-  "description": "Strudel pattern method `warpmode` from the core package with documented parameters.",
+  "description": "Type of warp (alteration of the waveform) to apply to the wavetable oscillator. The current options are: none, asym, bendp, bendm, bendmp, sync, quant, fold, pwm, orbit, spin, chaos, primes, binary, brownian, reciprocal, wormhole, logistic, sigmoid, fractal, flip",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "wavetableWarpMode"
   ],
   "categories": [
     "wavetable",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "wavetable",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "mode",
       "parameter_type": "number | string",
-      "description": "`mode` accepts number | string.",
+      "description": "Warp mode",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"morgana\").bank(\"wt_digital\").seg(8).note(\"F1\").warp(\"0 0.25 0.5 0.75 1\")\n  .warpmode(\"<asym bendp spin logistic sync wormhole brownian>*2\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

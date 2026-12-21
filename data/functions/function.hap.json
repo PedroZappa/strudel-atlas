@@ -2,24 +2,30 @@
   "id": "function.hap",
   "entity_type": "function",
   "name": "Hap",
-  "description": "Strudel function `Hap` from the pattern package with documented parameters.",
+  "description": "Create a hap. Create a hap. Haps and patterns are considered immutable, but you can create a new pattern with modified haps with functions like {@link Pattern#withHaps} and {@link Pattern#withValue}.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "internal"
+    "internals",
+    "pattern"
   ],
   "tags": [
-    "internal"
+    "internals",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -40,7 +46,7 @@
     {
       "name": "whole",
       "parameter_type": "TimeSpan | undefined",
-      "description": "`whole` accepts TimeSpan | undefined.",
+      "description": "timespan. If the event represents a continuously changing value then the whole will be returned as None, in which case the given value will have been sampled from the the start of the part timespan.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "part",
       "parameter_type": "TimeSpan",
-      "description": "`part` accepts TimeSpan.",
+      "description": "of the timespan. May never extend outside of the whole .",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +66,7 @@
     {
       "name": "value",
       "parameter_type": "function",
-      "description": "`value` accepts function.",
+      "description": "active during the timespan part . Must be a function if stateful is set to true .",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -70,7 +76,7 @@
     {
       "name": "context",
       "parameter_type": "object",
-      "description": "`context` accepts object.",
+      "description": "The context is to store metadata. When two patterns are combined, their context objects are merged.",
       "required": false,
       "default": "{}",
       "pattern_compatible": null,
@@ -80,7 +86,7 @@
     {
       "name": "context.locations",
       "parameter_type": "Array.<{start: number, end: number}>",
-      "description": "`context.locations` accepts Array.<{start: number, end: number}>.",
+      "description": "list of source code locations causing the event",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -90,7 +96,7 @@
     {
       "name": "context.tags",
       "parameter_type": "Array.<string>",
-      "description": "`context.tags` accepts Array.<string>.",
+      "description": "Metadata about the Hap",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -100,7 +106,7 @@
     {
       "name": "stateful",
       "parameter_type": "boolean",
-      "description": "`stateful` accepts boolean.",
+      "description": "(experimental) if true the value depends on the state.",
       "required": false,
       "default": false,
       "pattern_compatible": null,
@@ -110,5 +116,18 @@
   ],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "// Keep only haps whose full `whole` timespan is at least half a cycle long\ns(\"bd, sd*2, hh*4\")\n.filterHaps((hap) => hap.whole !== undefined && hap.whole.duration >= 0.5);",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "// Keep only haps that begin within the first half of a cycle\nnote(\"c3 d3 e3 f3\")\n.filterHaps((hap) => hap.part.begin < 0.5);",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

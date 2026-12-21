@@ -1,0 +1,56 @@
+{
+  "id": "function.pure",
+  "entity_type": "function",
+  "name": "pure",
+  "description": "Strudel function `pure` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "generators",
+    "pattern"
+  ],
+  "tags": [
+    "generators",
+    "pattern"
+  ],
+  "package": "pattern",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.pattern"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "pure(value)",
+  "parameters": [
+    {
+      "name": "value",
+      "parameter_type": "number",
+      "description": "`value` accepts number.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

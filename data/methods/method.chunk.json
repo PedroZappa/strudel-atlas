@@ -2,29 +2,35 @@
   "id": "method.chunk",
   "entity_type": "method",
   "name": "chunk",
-  "description": "Strudel pattern method `chunk` from the pattern package with documented parameters.",
+  "description": "Divides a pattern into a given number of parts, then cycles through those parts in turn, applying the given function to each part in turn (one part per cycle).",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "slowChunk",
     "slowchunk"
   ],
   "categories": [
     "temporal",
-    "functional"
+    "functional",
+    "pattern"
   ],
   "tags": [
     "temporal",
-    "functional"
+    "functional",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -45,7 +51,7 @@
     {
       "name": "n",
       "parameter_type": "number",
-      "description": "`n` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -55,7 +61,7 @@
     {
       "name": "func",
       "parameter_type": "function",
-      "description": "`func` accepts function.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -65,7 +71,7 @@
     {
       "name": "pat",
       "parameter_type": "Pattern",
-      "description": "`pat` accepts Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -75,7 +81,7 @@
     {
       "name": "back",
       "parameter_type": "boolean",
-      "description": "`back` accepts boolean.",
+      "description": null,
       "required": false,
       "default": false,
       "pattern_compatible": null,
@@ -85,7 +91,7 @@
     {
       "name": "fast",
       "parameter_type": "boolean",
-      "description": "`fast` accepts boolean.",
+      "description": null,
       "required": false,
       "default": false,
       "pattern_compatible": null,
@@ -95,5 +101,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "\"0 1 2 3\".chunk(4, x=>x.add(7))\n.scale(\"A:minor\").note()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

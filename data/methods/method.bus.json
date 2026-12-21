@@ -2,18 +2,24 @@
   "id": "method.bus",
   "entity_type": "method",
   "name": "bus",
-  "description": "Strudel pattern method `bus` from the core package with documented parameters.",
+  "description": "A bus is a send which can be used for mixing patterns. It combines with.. s(\"bus\") to play that bus through another pattern (for, say, applying non-linear effects like distortion to multiple signals) otherPat.bmod(..) (to modulate another pattern with the bus)",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "number",
       "parameter_type": "number | Pattern",
-      "description": "`number` accepts number | Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,

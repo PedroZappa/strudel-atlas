@@ -5,7 +5,7 @@
 //! types) from the pinned JSDoc artifact. Upstream prose and code examples are
 //! deliberately not copied into candidates.
 
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -17,9 +17,9 @@ use thiserror::Error;
 use crate::Atlas;
 use crate::export::entity_json;
 use crate::model::{
-    Entity, EntityCommon, EntityId, EntityType, FunctionDetails, FunctionEntity, InvocationKind,
-    MethodEntity, Parameter, RelationshipRef, RelationshipType, SourceId, SourceRef,
-    VerificationStatus,
+    Entity, EntityCommon, EntityId, EntityType, Example, FunctionDetails, FunctionEntity,
+    InvocationKind, MethodEntity, Parameter, RelationshipRef, RelationshipType, SourceId,
+    SourceRef, VerificationStatus,
 };
 
 const ALLOWED_PACKAGES: &[&str] = &["core", "pattern", "tonal", "webaudio", "superdough", "draw"];
@@ -29,6 +29,8 @@ const MAX_NAME: usize = 64;
 const MAX_ALIASES: usize = 8;
 const MAX_TAGS: usize = 6;
 const MAX_PARAMS: usize = 8;
+const MAX_EXAMPLES: usize = 4;
+const MAX_TEXT: usize = 1200;
 
 /// Failures that can occur while ingesting a pinned documentation artifact.
 #[derive(Debug, Error)]
@@ -51,6 +53,7 @@ pub enum IngestionError {
 pub struct PromotionReport {
     pub candidates: usize,
     pub promoted: usize,
+    pub updated: usize,
     pub skipped_existing: usize,
     pub removed_candidate_files: usize,
 }
@@ -84,6 +87,7 @@ pub fn ingest_live_docs(
 ) -> Result<IngestResult, IngestionError> {
     let source = SourceId::new(source_id.to_string())
         .map_err(|error| IngestionError::InvalidSource(error.to_string()))?;
+    let credit = source_credit(atlas, source_id);
     let text = fs::read_to_string(path)?;
     let value: Value = serde_json::from_str(&text)?;
     let entries = value.as_array().ok_or(IngestionError::NotAnArray)?;
@@ -175,21 +179,8 @@ pub fn ingest_live_docs(
                 .join(", ")
         );
         let returns = return_types(entry);
-        let description = format!(
-            "Strudel {} `{}` from the {} package{}.",
-            if entity_type == EntityType::Method {
-                "pattern method"
-            } else {
-                "function"
-            },
-            name,
-            package,
-            if parameters.is_empty() {
-                ""
-            } else {
-                " with documented parameters"
-            }
-        );
+        let description = plain_text(entry.get("description").and_then(Value::as_str))
+            .unwrap_or_else(|| authored_description(name, entity_type, &package, &parameters));
         let mut aliases = aliases_of(entry, &seen_aliases);
         if aliases.contains(&name.to_string()) {
             aliases.retain(|alias| alias != name);
@@ -211,6 +202,7 @@ pub fn ingest_live_docs(
             entity_type,
             name: name.to_string(),
             description: Some(description),
+            attribution: credit.clone(),
             aliases,
             categories: if tags.is_empty() {
                 vec!["api".to_string()]
@@ -242,7 +234,7 @@ pub fn ingest_live_docs(
             parameters,
             returns,
             constraints: Vec::new(),
-            examples: Vec::new(),
+            examples: examples_of(entry),
         };
 
         let entity = if entity_type == EntityType::Method {
@@ -255,6 +247,168 @@ pub fn ingest_live_docs(
 
     report.candidates = candidates.len();
     Ok(IngestResult { report, candidates })
+}
+
+/// Refresh existing live-docs entities from a newer pinned documentation array.
+///
+/// New entities are produced by the standard ingestion path, which skips IDs
+/// and aliases already present. Existing live-docs records are cloned with
+/// their stable IDs, descriptions, examples and constraints preserved, while
+/// structured fields are rebuilt from the newer source. Both source IDs are
+/// retained so provenance remains honest.
+pub fn ingest_live_docs_refresh(
+    path: &Path,
+    source_id: &str,
+    atlas: &Atlas,
+) -> Result<IngestResult, IngestionError> {
+    let source = SourceId::new(source_id.to_string())
+        .map_err(|error| IngestionError::InvalidSource(error.to_string()))?;
+    let credit = source_credit(atlas, source_id);
+    let mut result = ingest_live_docs(path, source_id, atlas)?;
+
+    let text = fs::read_to_string(path)?;
+    let value: Value = serde_json::from_str(&text)?;
+    let entries = value.as_array().ok_or(IngestionError::NotAnArray)?;
+
+    let known_packages: BTreeSet<String> = atlas
+        .by_type(EntityType::Package)
+        .into_iter()
+        .map(|entity| {
+            entity
+                .id()
+                .strip_prefix("package.")
+                .unwrap_or(entity.id())
+                .to_string()
+        })
+        .collect();
+    let existing: BTreeMap<String, Entity> = atlas
+        .entities()
+        .values()
+        .filter(|entity| {
+            entity
+                .common()
+                .sources
+                .iter()
+                .any(|item| item.source_id.as_str() == "official.live-docs")
+        })
+        .map(|entity| (entity.id().to_string(), entity.clone()))
+        .collect();
+
+    let mut taken_aliases: BTreeSet<String> = atlas.aliases().keys().cloned().collect();
+    for entity in &result.candidates {
+        for alias in &entity.common().aliases {
+            taken_aliases.insert(alias.clone());
+        }
+    }
+
+    for entry in entries {
+        let Some(name) = entry.get("name").and_then(Value::as_str) else {
+            continue;
+        };
+        if name.is_empty() || name.len() > MAX_NAME || EXCLUDED_NAMES.contains(&name) {
+            continue;
+        }
+        let tags = tag_names(entry);
+        if tags.iter().any(|tag| EXCLUDED_TAGS.contains(&tag.as_str())) {
+            continue;
+        }
+        let Some(package) = package_of(entry) else {
+            continue;
+        };
+        if !ALLOWED_PACKAGES.contains(&package.as_str()) {
+            continue;
+        }
+        let id = format!(
+            "{}.{}",
+            if is_pattern_member(entry) {
+                "method"
+            } else {
+                "function"
+            },
+            normalize_local_name(name)
+        );
+        let Some(previous) = existing.get(&id) else {
+            continue;
+        };
+        let (mut common, mut details) = match previous {
+            Entity::Function(entity) => (entity.common.clone(), entity.details.clone()),
+            Entity::Method(entity) => (entity.common.clone(), entity.details.clone()),
+            _ => continue,
+        };
+
+        let parameters = parameters_of(entry);
+        let signature = format!(
+            "{}({})",
+            name,
+            parameters
+                .iter()
+                .map(|parameter| parameter.name.clone())
+                .collect::<Vec<_>>()
+                .join(", ")
+        );
+        common.description =
+            plain_text(entry.get("description").and_then(Value::as_str)).or_else(|| {
+                Some(authored_description(
+                    name,
+                    common.entity_type,
+                    &package,
+                    &parameters,
+                ))
+            });
+        common.attribution = credit.clone();
+
+        let mut available = taken_aliases.clone();
+        for alias in &common.aliases {
+            available.remove(alias);
+        }
+        common.aliases = aliases_of(entry, &available);
+        if common.aliases.contains(&name.to_string()) {
+            common.aliases.retain(|alias| alias != name);
+        }
+        for alias in &common.aliases {
+            taken_aliases.insert(alias.clone());
+        }
+
+        common.categories = if tags.is_empty() {
+            vec!["api".to_string()]
+        } else {
+            tags.iter().take(MAX_TAGS).cloned().collect()
+        };
+        common.tags = tags.into_iter().take(MAX_TAGS).collect();
+        common.package = if known_packages.contains(&package) {
+            Some(package.clone())
+        } else {
+            None
+        };
+        common.sources.retain(|item| item.source_id != source);
+        common.sources.push(SourceRef {
+            source_id: source.clone(),
+        });
+        common
+            .relationships
+            .retain(|item| item.relation != RelationshipType::BelongsToPackage);
+        if known_packages.contains(&package) {
+            common.relationships.push(RelationshipRef {
+                relation: RelationshipType::BelongsToPackage,
+                target: format!("package.{package}"),
+            });
+        }
+
+        details.signature = Some(signature);
+        details.parameters = parameters;
+        details.returns = return_types(entry);
+        details.examples = examples_of(entry);
+
+        let refreshed = if common.entity_type == EntityType::Method {
+            Entity::Method(MethodEntity { common, details })
+        } else {
+            Entity::Function(FunctionEntity { common, details })
+        };
+        result.candidates.push(refreshed);
+    }
+
+    result.report.candidates = result.candidates.len();
+    Ok(result)
 }
 
 /// Write candidates to `<out>/<domain>/<id>.json` without touching `data/`.
@@ -292,6 +446,147 @@ pub fn write_candidates(
     Ok((written, skipped))
 }
 
+fn source_credit(atlas: &Atlas, source_id: &str) -> Option<String> {
+    let record = atlas
+        .sources()
+        .iter()
+        .find(|item| item.source_id.as_str() == source_id)?;
+    let mut parts = vec![record.name.clone()];
+    if let Some(url) = &record.url
+        && !url.is_empty()
+    {
+        parts.push(url.clone());
+    }
+    if let Some(license) = &record.license {
+        parts.push(license.clone());
+    }
+    if let Some(attribution) = &record.attribution
+        && !attribution.is_empty()
+    {
+        parts.push(attribution.clone());
+    }
+    Some(parts.join(" — "))
+}
+
+fn plain_text(value: Option<&str>) -> Option<String> {
+    let raw = value?;
+    if raw.trim().is_empty() {
+        return None;
+    }
+    let mut out = String::new();
+    let mut chars = raw.chars().peekable();
+    let mut in_tag = false;
+    while let Some(character) = chars.next() {
+        if character == '<' {
+            in_tag = true;
+            continue;
+        }
+        if character == '>' {
+            in_tag = false;
+            out.push(' ');
+            continue;
+        }
+        if in_tag {
+            continue;
+        }
+        if character == '&' {
+            let mut entity = String::new();
+            while let Some(&next) = chars.peek() {
+                if next == ';' || entity.len() >= 12 {
+                    break;
+                }
+                entity.push(chars.next().unwrap_or(next));
+            }
+            if chars.peek() == Some(&';') {
+                chars.next();
+            }
+            match decode_entity(&entity) {
+                Some(decoded) => out.push(decoded),
+                None => {
+                    out.push('&');
+                    out.push_str(&entity);
+                    out.push(';');
+                }
+            }
+        } else {
+            out.push(character);
+        }
+    }
+    let collapsed = out.split_whitespace().collect::<Vec<_>>().join(" ");
+    let bounded: String = collapsed.chars().take(MAX_TEXT).collect();
+    (!bounded.is_empty()).then_some(bounded)
+}
+
+fn decode_entity(entity: &str) -> Option<char> {
+    match entity {
+        "quot" => Some('"'),
+        "amp" => Some('&'),
+        "lt" => Some('<'),
+        "gt" => Some('>'),
+        "apos" | "#39" => Some('\''),
+        "nbsp" => Some(' '),
+        "hellip" => Some('…'),
+        "mdash" => Some('—'),
+        "ndash" => Some('–'),
+        other => {
+            if let Some(hex) = other
+                .strip_prefix("#x")
+                .or_else(|| other.strip_prefix("#X"))
+            {
+                u32::from_str_radix(hex, 16).ok().and_then(char::from_u32)
+            } else {
+                other
+                    .strip_prefix('#')
+                    .and_then(|digits| digits.parse::<u32>().ok())
+                    .and_then(char::from_u32)
+            }
+        }
+    }
+}
+
+fn examples_of(entry: &Value) -> Vec<Example> {
+    entry
+        .get("examples")
+        .and_then(Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .take(MAX_EXAMPLES)
+                .filter_map(Value::as_str)
+                .map(|code| Example {
+                    name: None,
+                    code: code.chars().take(MAX_TEXT).collect(),
+                    description: None,
+                    verification: Some(VerificationStatus::DocumentationDerived),
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn authored_description(
+    name: &str,
+    entity_type: EntityType,
+    package: &str,
+    parameters: &[Parameter],
+) -> String {
+    format!(
+        "Strudel {} `{}` from the {} package{}.",
+        if entity_type == EntityType::Method {
+            "pattern method"
+        } else {
+            "function"
+        },
+        name,
+        package,
+        if parameters.is_empty() {
+            ""
+        } else {
+            " with documented parameters"
+        }
+    )
+}
+
 pub(crate) fn domain_for(entity: &Entity) -> &'static str {
     match entity.common().entity_type {
         EntityType::Function => "functions",
@@ -304,9 +599,10 @@ pub(crate) fn domain_for(entity: &Entity) -> &'static str {
 /// Promote validated candidates into `data_root`.
 ///
 /// With `apply = false` this is a dry run: nothing is written or removed.
-/// With `apply = true`, existing canonical files are never overwritten, and
-/// successfully promoted candidate files are removed so no duplicate knowledge
-/// remains under `candidates/`.
+/// With `apply = true`, an existing canonical file is overwritten only when the
+/// candidate content differs from the loaded canonical entity — the explicit
+/// update path. Identical records are skipped. Successfully
+/// promoted candidate files are removed so no duplicate knowledge remains.
 pub fn promote_candidates(
     candidates_root: &Path,
     data_root: &Path,
@@ -327,19 +623,34 @@ pub fn promote_candidates(
     for entity in &candidates {
         let dir = data_root.join(domain_for(entity));
         let path = dir.join(format!("{}.json", entity.id()));
-        if path.exists() {
+        let is_update = atlas.get(entity.id()).is_some_and(|canonical| {
+            serde_json::to_value(canonical).ok() != serde_json::to_value(entity).ok()
+        });
+        if path.exists() && !is_update {
             report.skipped_existing += 1;
             continue;
         }
         if apply {
             fs::create_dir_all(&dir)?;
-            let mut file = OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .open(&path)?;
+            let mut file = if is_update {
+                OpenOptions::new()
+                    .write(true)
+                    .create(true)
+                    .truncate(true)
+                    .open(&path)?
+            } else {
+                OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .open(&path)?
+            };
             writeln!(file, "{}", entity_json(entity))?;
         }
-        report.promoted += 1;
+        if is_update {
+            report.updated += 1;
+        } else {
+            report.promoted += 1;
+        }
     }
 
     if apply {
@@ -485,7 +796,7 @@ fn parameters_of(entry: &Value) -> Vec<Parameter> {
         let parameter_type = type_names(param.get("type"));
         out.push(Parameter {
             name: name.to_string(),
-            description: Some(format!("`{name}` accepts {parameter_type}.")),
+            description: plain_text(param.get("description").and_then(Value::as_str)),
             parameter_type,
             required: !optional,
             default: param.get("defaultvalue").cloned(),

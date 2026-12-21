@@ -2,26 +2,32 @@
   "id": "method.keep",
   "entity_type": "method",
   "name": "keep",
-  "description": "Strudel pattern method `keep` from the pattern package with documented parameters.",
+  "description": "When called on a pattern a , with a input pattern b ( a.keep(b) ), combines a and b such that anything defined in a , and anything defined in b that is not defined in a will be in the resulting pattern The structure is maintained from a , because the default pattern alignment is in , see the section on Pattern Alignment in the technical manual in the docs This is the inverse of set See examples below",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "internals",
-    "combiners"
+    "combiners",
+    "pattern"
   ],
   "tags": [
     "internals",
-    "combiners"
+    "combiners",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -42,7 +48,7 @@
     {
       "name": "a",
       "parameter_type": "Pattern",
-      "description": "`a` accepts Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "// notes, already defined, will stay \"c a f e\",\n// while \"s\", not defined, will be set to \"piano\"\nnote(\"c a f e\").keep(note(\"e f a c\").s(\"piano\"))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

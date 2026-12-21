@@ -2,7 +2,8 @@
   "id": "method.transpose",
   "entity_type": "method",
   "name": "transpose",
-  "description": "Strudel pattern method `transpose` from the tonal package with documented parameters.",
+  "description": "Change the pitch of each value by the given amount. Expects numbers or note strings as values. The amount can be given as a number of semitones or as a string in interval short notation. If you don't care about enharmonic correctness, just use numbers. Otherwise, pass the interval of the form: ST where S is the degree number and T the type of interval with M = major m = minor P = perfect A = augmented d = diminished Examples intervals: 1P = unison 3M = major third 3m = minor third 4P = perfect fourth 4A = augmented fourth 5P = perfect fifth 5d = diminished fifth",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "trans"
   ],
@@ -16,6 +17,9 @@
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +46,7 @@
     {
       "name": "amount",
       "parameter_type": "string | number",
-      "description": "`amount` accepts string | number.",
+      "description": "Either number of semitones or interval string.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +56,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "\"c2 c3\".fast(2).transpose(\"<0 -2 5 3>\".slow(2)).note()",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "\"c2 c3\".fast(2).transpose(\"<1P -2M 4P 3m>\".slow(2)).note()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

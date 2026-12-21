@@ -2,20 +2,26 @@
   "id": "method.duration",
   "entity_type": "method",
   "name": "duration",
-  "description": "Strudel pattern method `duration` from the core package with documented parameters.",
+  "description": "Sets the duration of the event in cycles. Similar to clip / legato, it also cuts samples off at the end if they exceed the duration.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "dur"
   ],
   "categories": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "seconds",
       "parameter_type": "number | Pattern",
-      "description": "`seconds` accepts number | Pattern.",
+      "description": "= 0",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c a f e\").s(\"piano\").dur(\"<.5 1 2>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

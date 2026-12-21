@@ -2,22 +2,28 @@
   "id": "method.iresponse",
   "entity_type": "method",
   "name": "iresponse",
-  "description": "Strudel pattern method `iresponse` from the core package with documented parameters.",
+  "description": "Sets the sample to use as an impulse response for the reverb.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "ir"
   ],
   "categories": [
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "sample",
       "parameter_type": "string | Pattern",
-      "description": "`sample` accepts string | Pattern.",
+      "description": "to use as an impulse response",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd [~ bd] sd\").room(.8).ir(\"<shaker_large:0 shaker_large:2>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

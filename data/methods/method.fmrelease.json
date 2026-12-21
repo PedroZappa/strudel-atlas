@@ -2,24 +2,30 @@
   "id": "method.fmrelease",
   "entity_type": "method",
   "name": "fmrelease",
-  "description": "Strudel pattern method `fmrelease` from the core package with documented parameters.",
+  "description": "Release time for the FM envelope: how much modulation is applied after the note is released A number may be added afterwards to control the release of the envelope of any of the 8 individual FMs (e.g. fmrel8 )",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "fmrel"
   ],
   "categories": [
     "fm",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "fm",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -46,7 +52,7 @@
     {
       "name": "time",
       "parameter_type": "number | Pattern",
-      "description": "`time` accepts number | Pattern.",
+      "description": "release time",
       "required": true,
       "default": null,
       "pattern_compatible": null,

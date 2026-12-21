@@ -2,18 +2,24 @@
   "id": "method.coarse",
   "entity_type": "method",
   "name": "coarse",
-  "description": "Strudel pattern method `coarse` from the core package with documented parameters.",
+  "description": "Fake-resampling for lowering the sample rate. Caution: This effect seems to only work in chromium based browsers",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "factor",
       "parameter_type": "number | Pattern",
-      "description": "`factor` accepts number | Pattern.",
+      "description": "1 for original 2 for half, 3 for a third and so on.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd [~ bd] sd,hh*8\").coarse(\"<1 4 8 16 32>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

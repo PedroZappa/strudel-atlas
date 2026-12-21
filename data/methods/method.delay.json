@@ -2,20 +2,26 @@
   "id": "method.delay",
   "entity_type": "method",
   "name": "delay",
-  "description": "Strudel pattern method `delay` from the core package with documented parameters.",
+  "description": "Sets the level of the delay signal. When using mininotation, you can also optionally add the 'delaytime' and 'delayfeedback' parameter, separated by ':'.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "orbit",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "level",
       "parameter_type": "number | Pattern",
-      "description": "`level` accepts number | Pattern.",
+      "description": "between 0 and 1",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd bd\").delay(\"<0 .25 .5 1>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "s(\"bd bd\").delay(\"0.65:0.25:0.9 0.65:0.125:0.7\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

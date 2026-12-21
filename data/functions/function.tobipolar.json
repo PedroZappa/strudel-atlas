@@ -1,0 +1,45 @@
+{
+  "id": "function.tobipolar",
+  "entity_type": "function",
+  "name": "toBipolar",
+  "description": "Strudel function `toBipolar` from the pattern package.",
+  "aliases": [],
+  "categories": [
+    "math",
+    "pattern"
+  ],
+  "tags": [
+    "math",
+    "pattern"
+  ],
+  "package": "pattern",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.pattern"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "toBipolar()",
+  "parameters": [],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

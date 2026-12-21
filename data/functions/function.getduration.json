@@ -2,20 +2,26 @@
   "id": "function.getduration",
   "entity_type": "function",
   "name": "getDuration",
-  "description": "Strudel function `getDuration` from the superdough package with documented parameters.",
+  "description": "Returns the duration, in seconds, of the given sample. Has optional param n (for instance, the 2 in s(\"casio:2\") ) Note: must be called with await, otherwise you'll get a pending Promise object.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "getDur"
   ],
   "categories": [
-    "samples"
+    "samples",
+    "superdough"
   ],
   "tags": [
-    "samples"
+    "samples",
+    "superdough"
   ],
   "package": "superdough",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "s",
       "parameter_type": "string",
-      "description": "`s` accepts string.",
+      "description": "sampleName",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,7 +58,7 @@
     {
       "name": "n",
       "parameter_type": "number",
-      "description": "`n` accepts number.",
+      "description": null,
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -62,5 +68,12 @@
   ],
   "returns": "Promise.<object>",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "// Set a patterns cycle length to exactly the length of the sample\nsamples('github:tidalcycles/dirt-samples')\nlet k = await getDuration('sax')\ns(\"sax\").cps(1/k)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

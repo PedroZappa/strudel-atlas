@@ -2,22 +2,28 @@
   "id": "method.phasersweep",
   "entity_type": "method",
   "name": "phasersweep",
-  "description": "Strudel pattern method `phasersweep` from the core package with documented parameters.",
+  "description": "The frequency sweep range of the lfo for the phaser effect. Defaults to 2000",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "phs"
   ],
   "categories": [
     "superdough",
-    "lfo"
+    "lfo",
+    "core"
   ],
   "tags": [
     "superdough",
-    "lfo"
+    "lfo",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "phasersweep",
       "parameter_type": "number | Pattern",
-      "description": "`phasersweep` accepts number | Pattern.",
+      "description": "most useful values are between 0 and 4000",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "n(run(8)).scale(\"D:pentatonic\").s(\"sawtooth\").release(0.5)\n.phaser(2).phasersweep(\"<800 2000 4000>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

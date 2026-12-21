@@ -1,0 +1,54 @@
+{
+  "id": "function.createparam",
+  "entity_type": "function",
+  "name": "createParam",
+  "description": "Strudel function `createParam` from the core package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "untagged"
+  ],
+  "tags": [
+    "untagged"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "createParam(names)",
+  "parameters": [
+    {
+      "name": "names",
+      "parameter_type": "string | Array.<string>",
+      "description": "`names` accepts string | Array.<string>.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "function",
+  "constraints": [],
+  "examples": []
+}

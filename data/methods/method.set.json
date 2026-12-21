@@ -2,26 +2,32 @@
   "id": "method.set",
   "entity_type": "method",
   "name": "set",
-  "description": "Strudel pattern method `set` from the pattern package with documented parameters.",
+  "description": "When called on a pattern a , with a input pattern b ( a.set(b) ), combines a and b such that anything defined in b and anything defined in a that is not defined in b will be in the resulting pattern. The structure is maintained from a , because the default pattern alignment is in , see the section on Pattern Alignment in the technical manual in the docs This is the inverse of keep See examples below",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "internals",
-    "combiners"
+    "combiners",
+    "pattern"
   ],
   "tags": [
     "internals",
-    "combiners"
+    "combiners",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -42,7 +48,7 @@
     {
       "name": "a",
       "parameter_type": "Pattern",
-      "description": "`a` accepts Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,7 +58,7 @@
     {
       "name": "b",
       "parameter_type": "Pattern",
-      "description": "`b` accepts Pattern.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -62,5 +68,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "// because input pattern has `s` set,\n// it overrides the \"sine\" declared earlier\nnote(\"c a f e\").s(\"sine\").set(s(\"triangle\"))",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

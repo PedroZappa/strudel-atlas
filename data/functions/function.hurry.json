@@ -2,18 +2,24 @@
   "id": "function.hurry",
   "entity_type": "function",
   "name": "hurry",
-  "description": "Strudel function `hurry` from the core package.",
+  "description": "Both speeds up the pattern (like 'fast') and the sample playback (like 'speed').",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "temporal"
+    "temporal",
+    "core"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -39,5 +45,12 @@
   "parameters": [],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd:2\").hurry(\"<1 2 4 3>\").slow(1.5)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

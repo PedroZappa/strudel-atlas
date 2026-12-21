@@ -2,18 +2,24 @@
   "id": "method.note",
   "entity_type": "method",
   "name": "note",
-  "description": "Strudel pattern method `note` from the core package.",
+  "description": "Plays the given note name or midi number. A note name consists of a letter (a-g or A-G) optional accidentals (b or #) optional (possibly negative) octave number (0-9). Defaults to 3 Examples of valid note names: c , bb , Bb , f# , c3 , A4 , Eb2 , c#5 You can also use midi numbers instead of note names, where 69 is mapped to A4 440Hz in 12EDO.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "tonal"
+    "tonal",
+    "core"
   ],
   "tags": [
-    "tonal"
+    "tonal",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -39,5 +45,30 @@
   "parameters": [],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"c a f e\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "note(\"c4 a4 f4 e4\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "note(\"60 69 65 64\")",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "note(\"fbb1 a#0 cbbb-1 e##-2\").sound(\"saw\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

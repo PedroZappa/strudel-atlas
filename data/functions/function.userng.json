@@ -2,26 +2,32 @@
   "id": "function.userng",
   "entity_type": "function",
   "name": "useRNG",
-  "description": "Strudel function `useRNG` from the pattern package with documented parameters.",
+  "description": "Sets which random number generator to use. Historically Strudel would use useRNG('legacy') , which remains the default. To use a new more statistically precise RNG, try useRNG('precise') .",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "generators",
-    "math"
+    "math",
+    "pattern"
   ],
   "tags": [
     "generators",
-    "math"
+    "math",
+    "pattern"
   ],
-  "package": "superdough",
+  "package": "pattern",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
     {
       "relation": "belongs_to_package",
-      "target": "package.superdough"
+      "target": "package.pattern"
     }
   ],
   "verification": "documentation_derived",
@@ -42,7 +48,7 @@
     {
       "name": "mode",
       "parameter_type": "string",
-      "description": "`mode` accepts string.",
+      "description": "One of 'legacy', 'precise'",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "void",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "useRNG('legacy')\n// Repeats every 300 cycles\n$: n(irand(50)).seg(16).scale(\"C:minor\").ribbon(88, 32)\n$: n(irand(50)).seg(16).scale(\"C:minor\").ribbon(388, 32)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

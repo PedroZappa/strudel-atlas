@@ -2,7 +2,8 @@
   "id": "method.vib",
   "entity_type": "method",
   "name": "vib",
-  "description": "Strudel pattern method `vib` from the core package with documented parameters.",
+  "description": "Applies a vibrato to the frequency of the oscillator.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "vibrato",
     "v"
@@ -10,17 +11,22 @@
   "categories": [
     "pitch",
     "lfo",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "pitch",
     "lfo",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -47,7 +53,7 @@
     {
       "name": "frequency",
       "parameter_type": "number | Pattern",
-      "description": "`frequency` accepts number | Pattern.",
+      "description": "of the vibrato in hertz",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -57,5 +63,18 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"a e\")\n.vib(\"<.5 1 2 4 8 16>\")\n._scope()",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "// change the modulation depth with \":\"\nnote(\"a e\")\n.vib(\"<.5 1 2 4 8 16>:12\")\n._scope()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

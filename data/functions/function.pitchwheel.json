@@ -2,18 +2,24 @@
   "id": "function.pitchwheel",
   "entity_type": "function",
   "name": "pitchwheel",
-  "description": "Strudel function `pitchwheel` from the draw package with documented parameters.",
+  "description": "Renders a pitch circle to visualize frequencies within one octave",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "visualization"
+    "visualization",
+    "draw"
   ],
   "tags": [
-    "visualization"
+    "visualization",
+    "draw"
   ],
   "package": "draw",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "options",
       "parameter_type": "object",
-      "description": "`options` accepts object.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "options.hapcircles",
       "parameter_type": "number",
-      "description": "`options.hapcircles` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +66,7 @@
     {
       "name": "options.circle",
       "parameter_type": "number",
-      "description": "`options.circle` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -70,7 +76,7 @@
     {
       "name": "options.edo",
       "parameter_type": "number",
-      "description": "`options.edo` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -80,7 +86,7 @@
     {
       "name": "options.root",
       "parameter_type": "string",
-      "description": "`options.root` accepts string.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -90,7 +96,7 @@
     {
       "name": "options.thickness",
       "parameter_type": "number",
-      "description": "`options.thickness` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -100,7 +106,7 @@
     {
       "name": "options.hapRadius",
       "parameter_type": "number",
-      "description": "`options.hapRadius` accepts number.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -110,7 +116,7 @@
     {
       "name": "options.mode",
       "parameter_type": "string",
-      "description": "`options.mode` accepts string.",
+      "description": null,
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -120,5 +126,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "n(\"0 .. 12\").scale(\"C:chromatic\")\n.s(\"sawtooth\")\n.lpf(500)\n._pitchwheel()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

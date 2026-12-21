@@ -2,22 +2,28 @@
   "id": "method.lpdepth",
   "entity_type": "method",
   "name": "lpdepth",
-  "description": "Strudel pattern method `lpdepth` from the core package with documented parameters.",
+  "description": "Depth of the LFO for the lowpass filter",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "filter",
     "lfo",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "filter",
     "lfo",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "depth",
       "parameter_type": "number | Pattern",
-      "description": "`depth` accepts number | Pattern.",
+      "description": "depth of modulation",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"<c c c# c c c4>*16\").s(\"sawtooth\").lpf(600).lpdepth(\"<1 .5 1.8 0>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

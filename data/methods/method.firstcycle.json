@@ -1,0 +1,56 @@
+{
+  "id": "method.firstcycle",
+  "entity_type": "method",
+  "name": "firstCycle",
+  "description": "Strudel pattern method `firstCycle` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "internals",
+    "pattern"
+  ],
+  "tags": [
+    "internals",
+    "pattern"
+  ],
+  "package": "pattern",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.pattern"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "firstCycle(with_context)",
+  "parameters": [
+    {
+      "name": "with_context",
+      "parameter_type": "boolean",
+      "description": "`with_context` accepts boolean.",
+      "required": true,
+      "default": false,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Array.<Hap>",
+  "constraints": [],
+  "examples": []
+}

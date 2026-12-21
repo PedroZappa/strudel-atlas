@@ -1,0 +1,43 @@
+{
+  "id": "function.cleanupui",
+  "entity_type": "function",
+  "name": "cleanupUi",
+  "description": "Strudel function `cleanupUi` from the core package.",
+  "aliases": [],
+  "categories": [
+    "untagged"
+  ],
+  "tags": [
+    "untagged"
+  ],
+  "package": "core",
+  "sources": [
+    {
+      "source_id": "official.live-docs-current"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.core"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "cleanupUi()",
+  "parameters": [],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

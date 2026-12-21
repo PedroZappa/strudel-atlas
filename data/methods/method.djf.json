@@ -2,20 +2,26 @@
   "id": "method.djf",
   "entity_type": "method",
   "name": "djf",
-  "description": "Strudel pattern method `djf` from the core package with documented parameters.",
+  "description": "DJ filter, below 0.5 is low pass filter, above is high pass filter.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "filter",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "filter",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "cutoff",
       "parameter_type": "number | Pattern",
-      "description": "`cutoff` accepts number | Pattern.",
+      "description": "below 0.5 is low pass filter, above is high pass filter",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "n(irand(16).seg(8)).scale(\"d:phrygian\").s(\"supersaw\").djf(\"<.5 .3 .2 .75>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

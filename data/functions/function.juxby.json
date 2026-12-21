@@ -2,20 +2,26 @@
   "id": "function.juxby",
   "entity_type": "function",
   "name": "juxBy",
-  "description": "Strudel function `juxBy` from the core package.",
+  "description": "Jux with adjustable stereo width. 0 = mono, 1 = full stereo.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [
     "juxby"
   ],
   "categories": [
-    "temporal"
+    "temporal",
+    "core"
   ],
   "tags": [
-    "temporal"
+    "temporal",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -41,5 +47,12 @@
   "parameters": [],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd lt [~ ht] mt cp ~ bd hh\").juxBy(\"<0 .5 1>/2\", rev)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

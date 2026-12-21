@@ -2,20 +2,26 @@
   "id": "method.loopatcps",
   "entity_type": "method",
   "name": "loopAtCps",
-  "description": "Strudel pattern method `loopAtCps` from the core package.",
+  "description": "Makes the sample fit the given number of cycles and cps value, by changing the speed. deprecated: use loopAt or fit instead, together with setCps / setCpm.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "samples",
-    "pitch"
+    "pitch",
+    "core"
   ],
   "tags": [
     "samples",
-    "pitch"
+    "pitch",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -41,5 +47,12 @@
   "parameters": [],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "samples({ rhodes: 'https://cdn.freesound.org/previews/132/132051_316502-lq.mp3' })\ns(\"rhodes\").loopAtCps(4,1.5).cps(1.5)",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

@@ -2,18 +2,24 @@
   "id": "method.bmod",
   "entity_type": "method",
   "name": "bmod",
-  "description": "Strudel pattern method `bmod` from the core package with documented parameters.",
+  "description": "Modulates with the output from a given bus . Can be called in sequence like pat.bmod(...).bmod(...) to set up multiple modulators Send to an audio bus with otherPat.bus(..) . There are two ways to declare which control will be modulated: Explicitly put control in the config (e.g. bmod({ id: 2, c: \"lpf\" }) ) If the control parameter is absent, the control immediately before the bmod call will be used (e.g. s(\"saw\").lpf(500).bmod({ id: 2 }) to modulate lpf ) Modulators can be referred to by id so that they can be updated later e.g. inside a sometimes . See example below.",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "config",
       "parameter_type": "object",
-      "description": "`config` accepts object.",
+      "description": "Bus modulation configuration.",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,7 +56,7 @@
     {
       "name": "config.bus",
       "parameter_type": "string | Pattern",
-      "description": "`config.bus` accepts string | Pattern.",
+      "description": "Bus to get modulation signal from",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -60,7 +66,7 @@
     {
       "name": "config.control",
       "parameter_type": "string | Pattern",
-      "description": "`config.control` accepts string | Pattern.",
+      "description": "Node to modulate. Aliases: c",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -70,7 +76,7 @@
     {
       "name": "config.subControl",
       "parameter_type": "string | Pattern",
-      "description": "`config.subControl` accepts string | Pattern.",
+      "description": "Sub-control name to append to the control key. Aliases: sc",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -80,7 +86,7 @@
     {
       "name": "config.depth",
       "parameter_type": "number | Pattern",
-      "description": "`config.depth` accepts number | Pattern.",
+      "description": "Relative modulation depth. Aliases: dep, dr",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -90,7 +96,7 @@
     {
       "name": "config.depthabs",
       "parameter_type": "number | Pattern",
-      "description": "`config.depthabs` accepts number | Pattern.",
+      "description": "Absolute modulation depth. Aliases: da",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -100,7 +106,7 @@
     {
       "name": "config.dc",
       "parameter_type": "number | Pattern",
-      "description": "`config.dc` accepts number | Pattern.",
+      "description": "DC offset prior to application",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -110,7 +116,7 @@
     {
       "name": "config.fxi",
       "parameter_type": "number | Pattern",
-      "description": "`config.fxi` accepts number | Pattern.",
+      "description": "FX index to target",
       "required": false,
       "default": null,
       "pattern_compatible": null,
@@ -120,5 +126,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "modulator: s(\"one\").seg(64).gain(slider(0, 0, 1)).bus(1).dry(0)\ncarrier: s(\"saw\").bmod({ b: 1 })",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

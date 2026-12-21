@@ -2,22 +2,28 @@
   "id": "method.pcurve",
   "entity_type": "method",
   "name": "pcurve",
-  "description": "Strudel pattern method `pcurve` from the core package with documented parameters.",
+  "description": "Curve of envelope. Defaults to linear. exponential is good for kicks",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "pitch",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "pitch",
     "envelope",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -44,7 +50,7 @@
     {
       "name": "type",
       "parameter_type": "number | Pattern",
-      "description": "`type` accepts number | Pattern.",
+      "description": "0 = linear, 1 = exponential",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -54,5 +60,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"g1*4\")\n.s(\"sine\").pdec(.5)\n.penv(32)\n.pcurve(\"<0 1>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

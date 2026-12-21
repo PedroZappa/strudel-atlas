@@ -2,18 +2,24 @@
   "id": "method.mode",
   "entity_type": "method",
   "name": "mode",
-  "description": "Strudel pattern method `mode` from the core package with documented parameters.",
+  "description": "How the voicing is aligned to the anchor below : top note <= anchor duck : top note <= anchor, anchor excluded above : bottom note >= anchor root : bottom note is the lowest root of the chord >= anchor oldabove : old (buggy) behavior of above, kept for legacy reason oldroot : old (buggy) behavior of root, kept for legacy reason",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
-    "tonal"
+    "tonal",
+    "core"
   ],
   "tags": [
-    "tonal"
+    "tonal",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -40,7 +46,7 @@
     {
       "name": "modeName",
       "parameter_type": "string | Pattern",
-      "description": "`modeName` accepts string | Pattern.",
+      "description": "one of {below | above | duck | root | oldabove | oldroot}",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -50,5 +56,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "mode(\"<below above duck root>\").chord(\"C\").voicing()",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }

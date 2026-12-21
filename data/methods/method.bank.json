@@ -2,20 +2,26 @@
   "id": "method.bank",
   "entity_type": "method",
   "name": "bank",
-  "description": "Strudel pattern method `bank` from the core package with documented parameters.",
+  "description": "Select the sound bank to use. To be used together with s . The bank name (+ \"_\") will be prepended to the value of s .",
+  "attribution": "Strudel REPL documentation (strudel.cc, fetched 2026-12-21) — https://strudel.cc/ — AGPL-3.0-or-later — Strudel contributors; extracted from the REPL page docs prop into sources/strudel-docs-current.json; the site does not publish a version",
   "aliases": [],
   "categories": [
     "samples",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "tags": [
     "samples",
-    "superdough"
+    "superdough",
+    "core"
   ],
   "package": "core",
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "official.live-docs-current"
     }
   ],
   "relationships": [
@@ -42,7 +48,7 @@
     {
       "name": "bank",
       "parameter_type": "string | Pattern",
-      "description": "`bank` accepts string | Pattern.",
+      "description": "the name of the bank",
       "required": true,
       "default": null,
       "pattern_compatible": null,
@@ -52,5 +58,12 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"bd sd [~ bd] sd\").bank('RolandTR909') // = s(\"RolandTR909_bd RolandTR909_sd\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ]
 }
