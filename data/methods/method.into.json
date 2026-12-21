@@ -1,0 +1,64 @@
+{
+  "id": "method.into",
+  "entity_type": "method",
+  "name": "into",
+  "description": "Strudel pattern method `into` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "temporal"
+  ],
+  "tags": [
+    "temporal"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "into(pieces, func)",
+  "parameters": [
+    {
+      "name": "pieces",
+      "parameter_type": "Pattern",
+      "description": "`pieces` accepts Pattern.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "func",
+      "parameter_type": "Pattern",
+      "description": "`func` accepts Pattern.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,52 @@
+{
+  "id": "function.code2hash",
+  "entity_type": "function",
+  "name": "code2hash",
+  "description": "Strudel function `code2hash` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "api"
+  ],
+  "tags": [],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "code2hash(code)",
+  "parameters": [
+    {
+      "name": "code",
+      "parameter_type": "string",
+      "description": "`code` accepts string.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "string",
+  "constraints": [],
+  "examples": []
+}

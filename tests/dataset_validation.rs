@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::Value;
 
+use strudel_atlas::Atlas;
 use strudel_atlas::model::{Entity, SourceRecord};
 
 fn deserialize_entity(value: &Value) -> Result<Entity, String> {
@@ -191,4 +192,44 @@ fn dataset_validates() {
     );
 
     assert!(errors.is_empty(), "dataset validation errors: {errors:#?}");
+}
+
+#[test]
+fn promoted_live_docs_entities_have_resolvable_package_owners() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let atlas = Atlas::open(root).expect("open dataset");
+    let mut checked = 0;
+
+    for entity in atlas.entities().values() {
+        let from_live_docs = entity
+            .common()
+            .sources
+            .iter()
+            .any(|source| source.source_id.as_str() == "official.live-docs");
+        if !from_live_docs {
+            continue;
+        }
+        checked += 1;
+        let package = entity
+            .common()
+            .package
+            .as_deref()
+            .unwrap_or_else(|| panic!("{} has no package owner", entity.id()));
+        assert!(
+            atlas.get(&format!("package.{package}")).is_some(),
+            "{} references unknown package {package}",
+            entity.id()
+        );
+        assert!(
+            entity
+                .common()
+                .relationships
+                .iter()
+                .any(|relationship| { relationship.target == format!("package.{package}") }),
+            "{} has no belongs_to_package relationship",
+            entity.id()
+        );
+    }
+
+    assert!(checked > 0, "no promoted live-docs entities found");
 }

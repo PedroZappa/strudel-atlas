@@ -1,0 +1,58 @@
+{
+  "id": "method.stackleft",
+  "entity_type": "method",
+  "name": "stackLeft",
+  "description": "Strudel pattern method `stackLeft` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "temporal",
+    "stepwise",
+    "combiners"
+  ],
+  "tags": [
+    "temporal",
+    "stepwise",
+    "combiners"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "stackLeft(pats)",
+  "parameters": [
+    {
+      "name": "pats",
+      "parameter_type": "any",
+      "description": "`pats` accepts any.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

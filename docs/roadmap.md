@@ -14,16 +14,11 @@ Short index of active and blocked work. The authoritative specification is [`../
 
 Phases 0–10 and 12–16 are complete; see the [archive](roadmap-archive.md). Phase 11 (external integrations) was intentionally deferred: integrations are owned by consumer projects, not Atlas core.
 
-The canonical dataset has 91 entities across 11 domains from 15 recorded sources, all marked `documentation_derived`. `atlas ingest` has produced 514 unreviewed candidates from the pinned 616-entry JSDoc extract without modifying `data/`. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy, type-check and 75 tests).
+The canonical dataset has 606 entities across 11 domains from 16 recorded sources; all entity records are `documentation_derived` except the pinned `superdough` package record, which is `source_verified`. The 514 candidates from the pinned JSDoc extract were promoted with `atlas candidates promote --apply` after validation; `candidates/` is now empty. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy, type-check and 78 tests).
 
 ## Active work
 
-### A-03 — Candidate review and promotion
-
-- [ ] Status: Proposed (P1).
-- Outcome: a reviewed selection of the 514 generated candidates promoted into `data/` after schema and relationship validation.
-- Blocked on: review of generated descriptions and scope; canonical data must not be promoted automatically.
-- Review is manual: candidate files under `candidates/` are inspected directly and checked with `atlas candidates validate`; nothing is promoted automatically.
+No active implementation item. The next decisions and deferred items are listed below.
 
 ## Blocked / awaiting owner
 
@@ -48,3 +43,4 @@ The canonical dataset has 91 entities across 11 domains from 15 recorded sources
 | 16 — consumer readiness | 2026-12-21 | [roadmap-archive.md](roadmap-archive.md) |
 | A-01 — forward-compatible loading | 2026-12-21 | model fixtures and mixed-dataset loading tests; [data-model.md](data-model.md) |
 | A-02 — pinned-source ingestion | 2026-12-21 | `tests/ingestion.rs`, 514 generated candidates; [ingestion.md](ingestion.md) |
+| A-03 — candidate promotion | 2026-12-21 | 514 candidates validated and promoted; 606-entity dataset |

@@ -1,0 +1,64 @@
+{
+  "id": "function.pickmodout",
+  "entity_type": "function",
+  "name": "pickmodOut",
+  "description": "Strudel function `pickmodOut` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "combiners"
+  ],
+  "tags": [
+    "combiners"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "pickmodOut(pat, xs)",
+  "parameters": [
+    {
+      "name": "pat",
+      "parameter_type": "Pattern",
+      "description": "`pat` accepts Pattern.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "xs",
+      "parameter_type": "*",
+      "description": "`xs` accepts *.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

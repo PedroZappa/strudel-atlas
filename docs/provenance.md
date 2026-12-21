@@ -53,6 +53,8 @@ Source metadata is represented by a `SourceRef` containing a validated lowercase
 
 The catalog currently records the official generated reference, Mini-Notation and package documentation, the technical manuals, the Codeberg monorepo and pinned npm package manifests. Upstream Strudel sources are licensed `AGPL-3.0-or-later`; pin exact upstream versions when ingesting, because package versions differ across the monorepo.
 
+Entity descriptions and examples were derived from the Strudel 1.2.5 live documentation extract, while package `upstream_version` values were refreshed from the npm registry on 2026-12-21 (mostly 1.3.0/1.4.0). These version sets are deliberately distinct: a package-version refresh does not re-verify the documentation-derived entity fields. `upstream.reference` remains pinned at 1.2.2 because that is still the latest published `@strudel/reference`.
+
 `VerificationStatus` is a strict snake_case enum with the following meanings:
 
 - `verified`: reviewed and confirmed against available authoritative evidence.

@@ -90,6 +90,11 @@ enum Commands {
 enum CandidatesCmd {
     List,
     Validate,
+    Promote {
+        /// Write candidates into data/ and remove the promoted candidate files.
+        #[arg(long)]
+        apply: bool,
+    },
 }
 
 #[derive(Subcommand)]
@@ -360,6 +365,36 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                         for error in &report.errors {
                             println!("error: {error}");
                         }
+                    }
+                }
+                Ok(())
+            }
+            CandidatesCmd::Promote { apply } => {
+                let report = strudel_atlas::ingestion::promote_candidates(
+                    &cli.root.join("candidates"),
+                    &cli.root.join("data"),
+                    atlas,
+                    *apply,
+                )
+                .map_err(|e| e.to_string())?;
+                match cli.format {
+                    OutputFormat::Json => println!(
+                        "{}",
+                        serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?
+                    ),
+                    OutputFormat::Compact => println!(
+                        "{}",
+                        serde_json::to_string(&report).map_err(|e| e.to_string())?
+                    ),
+                    OutputFormat::Human => {
+                        println!("mode: {}", if *apply { "apply" } else { "dry-run" });
+                        println!("candidates: {}", report.candidates);
+                        println!("promoted: {}", report.promoted);
+                        println!("skipped existing: {}", report.skipped_existing);
+                        println!(
+                            "removed candidate files: {}",
+                            report.removed_candidate_files
+                        );
                     }
                 }
                 Ok(())

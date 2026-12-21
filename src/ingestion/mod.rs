@@ -3,7 +3,8 @@
 mod live_docs;
 
 pub use live_docs::{
-    IngestReport, IngestResult, IngestionError, ingest_live_docs, write_candidates,
+    IngestReport, IngestResult, IngestionError, PromotionReport, ingest_live_docs,
+    promote_candidates, write_candidates,
 };
 
 use std::collections::{BTreeMap, BTreeSet};

@@ -1,0 +1,54 @@
+{
+  "id": "function.brandby",
+  "entity_type": "function",
+  "name": "brandBy",
+  "description": "Strudel function `brandBy` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "generators"
+  ],
+  "tags": [
+    "generators"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "brandBy(pPat)",
+  "parameters": [
+    {
+      "name": "pPat",
+      "parameter_type": "number",
+      "description": "`pPat` accepts number.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

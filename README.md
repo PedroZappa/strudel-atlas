@@ -8,7 +8,7 @@ The authoritative specification is [AGENTS.md](AGENTS.md); the topic split lives
 
 ## Status
 
-Active early development. The package is at `0.1.0`, the dataset manifest declares `dataset_version: 0.1.0` and `schema_version: 1`, and the current dataset contains 91 entities across 11 domains. Planned capabilities are tracked in [docs/roadmap.md](docs/roadmap.md); finished phases are archived in [docs/roadmap-archive.md](docs/roadmap-archive.md).
+Active early development. The package is at `0.1.0`, the dataset manifest declares `dataset_version: 0.1.0` and `schema_version: 1`, and the canonical dataset contains 606 entities across 11 domains. Planned capabilities are tracked in [docs/roadmap.md](docs/roadmap.md); finished phases are archived in [docs/roadmap-archive.md](docs/roadmap-archive.md).
 
 ## Requirements
 
@@ -49,7 +49,7 @@ cargo run -- --format json search fast --limit 5
 
 `search` also accepts `--type`, `--category`, `--package`, `--tag` and `--limit`. Shell completion scripts are generated with `atlas completions <shell>` (see `atlas completions --help` for supported shells).
 
-CLI command families: `search`, `info`, `mini`, `package`, `related`, `examples`, `validate`, `export`, `dataset info|stats`, `candidates list|validate`, `ingest`, and `completions`. See [docs/cli.md](docs/cli.md) for the intended command surface.
+CLI command families: `search`, `info`, `mini`, `package`, `related`, `examples`, `validate`, `export`, `dataset info|stats`, `candidates list|validate|promote`, `ingest`, and `completions`. See [docs/cli.md](docs/cli.md) for the intended command surface.
 
 ## Using the library
 
@@ -86,7 +86,7 @@ For consumers that embed the generated dataset instead of shipping a data direct
 | `sources/sources.json` | Source catalog referenced by entity `sources` fields. |
 | `schemas/` | Versioned JSON Schemas for common metadata and entity types. |
 | `src/` | Library modules (`model`, `atlas`, `search`, `export`, `ingestion`, `maintenance`) and the `atlas` binary. |
-| `candidates/` | Unreviewed ingestion candidates; not part of the published dataset. `atlas ingest` writes them and `atlas candidates list` lists them. |
+| `candidates/` | Staging area for unreviewed ingestion candidates; empty after promotion. `atlas ingest` writes them, `atlas candidates validate` checks them and `atlas candidates promote --apply` moves reviewed records into `data/`. |
 | `generated/` | Reproducible, generated exports: `dataset.json`, `dataset.compact.json`, `reference.md`, `dataset.meta.json` (version and counts) and `sources.json` (licenses and attribution). Do not edit by hand. |
 | `tests/` | Unit-style fixture tests plus integration tests for loading, validation, search, CLI, exports, maintenance and performance. |
 | `docs/` | Topic documentation, the [implementation roadmap](docs/roadmap.md), and [architecture decision records](docs/decisions/README.md). |
@@ -108,7 +108,7 @@ make verify      # fmt-check, lint, check, test
 make doc         # build Rust API docs
 ```
 
-Ingestion treats upstream content as untrusted: candidates are normalized and validated before promotion, provenance is preserved, and examples are never executed. Verification values are recorded honestly (for example, `documentation_derived` is not presented as independently verified). Candidate review is a manual task; the candidate files are unreviewed until you promote them deliberately. See [docs/ingestion.md](docs/ingestion.md), [docs/provenance.md](docs/provenance.md) and [docs/validation.md](docs/validation.md).
+Ingestion treats upstream content as untrusted: candidates are normalized and validated before promotion, provenance is preserved, and examples are never executed. Verification values are recorded honestly (for example, `documentation_derived` is not presented as independently verified). Candidate review is a manual task; `atlas candidates promote` is a dry run by default and only writes to `data/` with `--apply`. See [docs/ingestion.md](docs/ingestion.md), [docs/provenance.md](docs/provenance.md) and [docs/validation.md](docs/validation.md).
 
 ## Known limitations
 

@@ -1,0 +1,54 @@
+{
+  "id": "method.applyhannwindow",
+  "entity_type": "method",
+  "name": "applyHannWindow",
+  "description": "Strudel pattern method `applyHannWindow` from the superdough package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "internals"
+  ],
+  "tags": [
+    "internals"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "applyHannWindow(input)",
+  "parameters": [
+    {
+      "name": "input",
+      "parameter_type": "Array.<number>",
+      "description": "`input` accepts Array.<number>.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,64 @@
+{
+  "id": "method.gt",
+  "entity_type": "method",
+  "name": "gt",
+  "description": "Strudel pattern method `gt` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "math"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "gt(a, b)",
+  "parameters": [
+    {
+      "name": "a",
+      "parameter_type": "any",
+      "description": "`a` accepts any.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "b",
+      "parameter_type": "any",
+      "description": "`b` accepts any.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

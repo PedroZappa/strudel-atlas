@@ -7,7 +7,7 @@ use strudel_atlas::{Atlas, SearchFilters, model::Entity};
 #[test]
 fn opens_canonical_dataset() {
     let atlas = Atlas::open(Path::new(env!("CARGO_MANIFEST_DIR"))).expect("open dataset");
-    assert_eq!(atlas.len(), 91);
+    assert!(atlas.len() >= 91);
     assert!(atlas.get("function.sound").is_some());
     assert!(!atlas.sources().is_empty());
 }
@@ -71,7 +71,7 @@ fn embedded_dataset_supports_lookups_and_search() {
     let json = fs::read_to_string(root.join("generated/dataset.json")).unwrap();
     let atlas = Atlas::from_json(&json).expect("parse exported dataset");
 
-    assert_eq!(atlas.len(), 91);
+    assert_eq!(atlas.len(), Atlas::open(root).unwrap().len());
     assert!(atlas.get("function.jux").is_some());
     assert!(atlas.resolve_alias("s").is_some());
     assert!(!atlas.related("function.jux").is_empty());

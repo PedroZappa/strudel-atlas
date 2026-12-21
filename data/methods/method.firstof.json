@@ -1,0 +1,64 @@
+{
+  "id": "method.firstof",
+  "entity_type": "method",
+  "name": "firstOf",
+  "description": "Strudel pattern method `firstOf` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "temporal"
+  ],
+  "tags": [
+    "temporal"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "firstOf(n, func)",
+  "parameters": [
+    {
+      "name": "n",
+      "parameter_type": "number",
+      "description": "`n` accepts number.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "func",
+      "parameter_type": "function",
+      "description": "`func` accepts function.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

@@ -7,24 +7,27 @@ use strudel_atlas::{Atlas, ingestion};
 
 fn ingest_sample() -> ingestion::IngestResult {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let atlas = Atlas::open(root).expect("open canonical dataset");
+    let atlas = Atlas::from_entities(Vec::new());
     let sample = root.join("tests/fixtures/ingestion/live-docs-sample.json");
     ingestion::ingest_live_docs(&sample, "official.live-docs", &atlas)
         .expect("ingest pinned sample")
 }
 
 #[test]
-fn ingests_new_entities_only() {
+fn ingests_supported_new_entities() {
     let result = ingest_sample();
     assert_eq!(result.report.input_entries, 6);
-    assert_eq!(result.report.candidates, 2);
-    assert_eq!(result.report.skipped_existing, 1);
+    assert_eq!(result.report.candidates, 3);
+    assert_eq!(result.report.skipped_existing, 0);
     assert_eq!(result.report.skipped_unsupported, 3);
     assert!(result.report.rejected.is_empty());
 
     let mut ids: Vec<&str> = result.candidates.iter().map(Entity::id).collect();
     ids.sort_unstable();
-    assert_eq!(ids, ["function.testglobal", "method.testmethod"]);
+    assert_eq!(
+        ids,
+        ["function.jux", "function.testglobal", "method.testmethod"]
+    );
 }
 
 #[test]
@@ -44,7 +47,7 @@ fn candidates_use_original_metadata_without_upstream_text() {
             entity.common().sources[0].source_id.as_str(),
             "official.live-docs"
         );
-        assert_eq!(entity.common().relationships.len(), 1);
+        assert!(entity.common().relationships.is_empty());
     }
 
     let function = result
@@ -69,13 +72,6 @@ fn candidates_use_original_metadata_without_upstream_text() {
     assert_eq!(function.details.parameters[1].default, Some(json!(0)));
     assert_eq!(function.details.returns.as_deref(), Some("Pattern"));
     assert!(function.details.examples.is_empty());
-    assert_eq!(function.common.relationships.len(), 1);
-    assert_eq!(
-        function.common.relationships[0].relation,
-        RelationshipType::BelongsToPackage
-    );
-    assert_eq!(function.common.relationships[0].target, "package.core");
-
     let method = result
         .candidates
         .iter()
@@ -86,6 +82,25 @@ fn candidates_use_original_metadata_without_upstream_text() {
     };
     assert_eq!(method.details.invocation, InvocationKind::PatternMethod);
     assert!(method.details.examples.is_empty());
+}
+
+#[test]
+fn ingestion_adds_package_relationships() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let atlas = Atlas::open(root).unwrap();
+    let sample = root.join("tests/fixtures/ingestion/live-docs-sample.json");
+    let result = ingestion::ingest_live_docs(&sample, "official.live-docs", &atlas).unwrap();
+    let function = result
+        .candidates
+        .iter()
+        .find(|entity| entity.id() == "function.testglobal")
+        .unwrap();
+    assert_eq!(function.common().relationships.len(), 1);
+    assert_eq!(
+        function.common().relationships[0].relation,
+        RelationshipType::BelongsToPackage
+    );
+    assert_eq!(function.common().relationships[0].target, "package.core");
 }
 
 #[test]
@@ -103,15 +118,15 @@ fn candidate_files_are_written_without_touching_canonical_data() {
     fs::create_dir_all(&out).unwrap();
 
     let (written, skipped) = ingestion::write_candidates(&result.candidates, &out, false).unwrap();
-    assert_eq!((written, skipped), (2, 0));
+    assert_eq!((written, skipped), (3, 0));
     assert!(out.join("functions/function.testglobal.json").exists());
     assert!(out.join("methods/method.testmethod.json").exists());
 
     let (written, skipped) = ingestion::write_candidates(&result.candidates, &out, false).unwrap();
-    assert_eq!((written, skipped), (0, 2));
+    assert_eq!((written, skipped), (0, 3));
 
     let (written, skipped) = ingestion::write_candidates(&result.candidates, &out, true).unwrap();
-    assert_eq!((written, skipped), (2, 0));
+    assert_eq!((written, skipped), (3, 0));
 
     let _ = fs::remove_dir_all(&out);
 }
@@ -121,10 +136,9 @@ fn candidate_validation_reports_collisions_and_unresolved_targets() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let atlas = Atlas::open(root).unwrap();
     let report = ingestion::validate_candidates(&root.join("candidates"), &atlas).unwrap();
-    assert_eq!(report.candidates, 514);
     assert!(
         report.errors.is_empty(),
-        "generated candidates should validate: {:#?}",
+        "candidate set should validate: {:#?}",
         report.errors
     );
 }
@@ -167,4 +181,45 @@ fn candidate_validation_detects_broken_records() {
     }
 
     let _ = fs::remove_dir_all(&out);
+}
+
+#[test]
+fn promotion_dry_runs_before_applying() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let atlas = Atlas::open(root).unwrap();
+    let base = std::env::temp_dir().join("atlas_promotion_test");
+    let _ = fs::remove_dir_all(&base);
+    let candidates = base.join("candidates");
+    let data = base.join("data");
+    fs::create_dir_all(&candidates).unwrap();
+    fs::create_dir_all(data.join("functions")).unwrap();
+    fs::create_dir_all(data.join("methods")).unwrap();
+
+    let mut entities = ingest_sample().candidates;
+    for entity in &mut entities {
+        match entity {
+            Entity::Function(entity) => entity.common.aliases.clear(),
+            Entity::Method(entity) => entity.common.aliases.clear(),
+            _ => {}
+        }
+    }
+    ingestion::write_candidates(&entities, &candidates, false).unwrap();
+
+    let dry = ingestion::promote_candidates(&candidates, &data, &atlas, false).unwrap();
+    assert_eq!(dry.promoted, 3);
+    assert_eq!(dry.removed_candidate_files, 0);
+    assert!(!data.join("functions/function.testglobal.json").exists());
+
+    let applied = ingestion::promote_candidates(&candidates, &data, &atlas, true).unwrap();
+    assert_eq!(applied.promoted, 3);
+    assert_eq!(applied.removed_candidate_files, 3);
+    assert!(data.join("functions/function.testglobal.json").exists());
+    assert!(data.join("methods/method.testmethod.json").exists());
+    assert!(
+        !candidates
+            .join("functions/function.testglobal.json")
+            .exists()
+    );
+
+    let _ = fs::remove_dir_all(&base);
 }

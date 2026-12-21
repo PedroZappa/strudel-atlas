@@ -1,0 +1,37 @@
+{
+  "id": "package.superdough",
+  "entity_type": "package",
+  "name": "superdough",
+  "description": "Web Audio synth and sampler used by Strudel for live coding.",
+  "aliases": [],
+  "categories": [
+    "ecosystem",
+    "package"
+  ],
+  "tags": [
+    "strudel",
+    "npm",
+    "audio"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "upstream.superdough-package"
+    }
+  ],
+  "relationships": [],
+  "verification": "source_verified",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "package_id": "superdough",
+  "responsibility": "Web Audio synth and sampler for live-coded patterns.",
+  "repository": "https://codeberg.org/uzu/strudel",
+  "dependencies": [
+    "nanostores"
+  ],
+  "exports": [],
+  "documentation": [],
+  "maintenance_status": "active",
+  "upstream_version": "1.4.0"
+}

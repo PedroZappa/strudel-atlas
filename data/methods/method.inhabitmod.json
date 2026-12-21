@@ -1,0 +1,66 @@
+{
+  "id": "method.inhabitmod",
+  "entity_type": "method",
+  "name": "inhabitmod",
+  "description": "Strudel pattern method `inhabitmod` from the pattern package with documented parameters.",
+  "aliases": [
+    "pickmodSqueeze"
+  ],
+  "categories": [
+    "combiners"
+  ],
+  "tags": [
+    "combiners"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "inhabitmod(pat, xs)",
+  "parameters": [
+    {
+      "name": "pat",
+      "parameter_type": "Pattern",
+      "description": "`pat` accepts Pattern.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "xs",
+      "parameter_type": "*",
+      "description": "`xs` accepts *.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,64 @@
+{
+  "id": "function.withseed",
+  "entity_type": "function",
+  "name": "withSeed",
+  "description": "Strudel function `withSeed` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "math"
+  ],
+  "tags": [
+    "math"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "withSeed(func, pat)",
+  "parameters": [
+    {
+      "name": "func",
+      "parameter_type": "function",
+      "description": "`func` accepts function.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "pat",
+      "parameter_type": "Pattern",
+      "description": "`pat` accepts Pattern.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

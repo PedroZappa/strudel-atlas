@@ -1,0 +1,64 @@
+{
+  "id": "function.pickandrename",
+  "entity_type": "function",
+  "name": "pickAndRename",
+  "description": "Strudel function `pickAndRename` from the superdough package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "internals"
+  ],
+  "tags": [
+    "internals"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "pickAndRename(source, map)",
+  "parameters": [
+    {
+      "name": "source",
+      "parameter_type": "object",
+      "description": "`source` accepts object.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "map",
+      "parameter_type": "*",
+      "description": "`map` accepts *.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "*",
+  "constraints": [],
+  "examples": []
+}

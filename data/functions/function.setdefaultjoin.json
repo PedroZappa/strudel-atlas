@@ -1,0 +1,54 @@
+{
+  "id": "function.setdefaultjoin",
+  "entity_type": "function",
+  "name": "setDefaultJoin",
+  "description": "Strudel function `setDefaultJoin` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "combiners"
+  ],
+  "tags": [
+    "combiners"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "setDefaultJoin(alignment)",
+  "parameters": [
+    {
+      "name": "alignment",
+      "parameter_type": "string",
+      "description": "`alignment` accepts string.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

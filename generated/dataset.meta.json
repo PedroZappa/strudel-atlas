@@ -1,11 +1,11 @@
 {
   "compact_export": "generated/dataset.compact.json",
   "dataset_version": "0.1.0",
-  "entity_count": 91,
+  "entity_count": 606,
   "entity_export": "generated/dataset.json",
   "export_format": "entity-array",
   "markdown_export": "generated/reference.md",
   "schema_version": "1",
-  "source_count": 15,
+  "source_count": 16,
   "sources_export": "generated/sources.json"
 }

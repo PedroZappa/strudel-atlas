@@ -1,0 +1,94 @@
+{
+  "id": "function.generategraph",
+  "entity_type": "function",
+  "name": "generateGraph",
+  "description": "Strudel function `generateGraph` from the superdough package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "internals"
+  ],
+  "tags": [
+    "internals"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "generateGraph(data, width, height, min, max)",
+  "parameters": [
+    {
+      "name": "data",
+      "parameter_type": "Float32Array",
+      "description": "`data` accepts Float32Array.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "width",
+      "parameter_type": "number",
+      "description": "`width` accepts number.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "height",
+      "parameter_type": "number",
+      "description": "`height` accepts number.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "min",
+      "parameter_type": "number",
+      "description": "`min` accepts number.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "max",
+      "parameter_type": "number",
+      "description": "`max` accepts number.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "CanvasElement",
+  "constraints": [],
+  "examples": []
+}

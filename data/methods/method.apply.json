@@ -1,0 +1,43 @@
+{
+  "id": "method.apply",
+  "entity_type": "method",
+  "name": "apply",
+  "description": "Strudel pattern method `apply` from the pattern package.",
+  "aliases": [],
+  "categories": [
+    "combiners"
+  ],
+  "tags": [
+    "combiners"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "apply()",
+  "parameters": [],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,66 @@
+{
+  "id": "function.getduration",
+  "entity_type": "function",
+  "name": "getDuration",
+  "description": "Strudel function `getDuration` from the superdough package with documented parameters.",
+  "aliases": [
+    "getDur"
+  ],
+  "categories": [
+    "samples"
+  ],
+  "tags": [
+    "samples"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "getDuration(s, n)",
+  "parameters": [
+    {
+      "name": "s",
+      "parameter_type": "string",
+      "description": "`s` accepts string.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    },
+    {
+      "name": "n",
+      "parameter_type": "number",
+      "description": "`n` accepts number.",
+      "required": false,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "Promise.<object>",
+  "constraints": [],
+  "examples": []
+}

@@ -1,0 +1,43 @@
+{
+  "id": "function.tri",
+  "entity_type": "function",
+  "name": "tri",
+  "description": "Strudel function `tri` from the pattern package.",
+  "aliases": [],
+  "categories": [
+    "generators"
+  ],
+  "tags": [
+    "generators"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "tri()",
+  "parameters": [],
+  "returns": "Pattern",
+  "constraints": [],
+  "examples": []
+}

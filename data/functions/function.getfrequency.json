@@ -1,0 +1,56 @@
+{
+  "id": "function.getfrequency",
+  "entity_type": "function",
+  "name": "getFrequency",
+  "description": "Strudel function `getFrequency` from the pattern package with documented parameters.",
+  "aliases": [
+    "getFreq"
+  ],
+  "categories": [
+    "pitch"
+  ],
+  "tags": [
+    "pitch"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "global_function",
+  "signature": "getFrequency(hap)",
+  "parameters": [
+    {
+      "name": "hap",
+      "parameter_type": "Hap | note",
+      "description": "`hap` accepts Hap | note.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": "number",
+  "constraints": [],
+  "examples": []
+}

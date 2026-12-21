@@ -1,0 +1,56 @@
+{
+  "id": "method.filter",
+  "entity_type": "method",
+  "name": "filter",
+  "description": "Strudel pattern method `filter` from the pattern package with documented parameters.",
+  "aliases": [],
+  "categories": [
+    "temporal",
+    "functional"
+  ],
+  "tags": [
+    "temporal",
+    "functional"
+  ],
+  "package": "superdough",
+  "sources": [
+    {
+      "source_id": "official.live-docs"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.superdough"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "invocation": "pattern_method",
+  "signature": "filter(test)",
+  "parameters": [
+    {
+      "name": "test",
+      "parameter_type": "function",
+      "description": "`test` accepts function.",
+      "required": true,
+      "default": null,
+      "pattern_compatible": null,
+      "units": null,
+      "examples": []
+    }
+  ],
+  "returns": null,
+  "constraints": [],
+  "examples": []
+}

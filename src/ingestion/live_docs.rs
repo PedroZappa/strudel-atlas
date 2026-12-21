@@ -8,7 +8,7 @@
 use std::collections::{BTreeSet, HashSet};
 use std::fs::{self, OpenOptions};
 use std::io::Write;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -41,6 +41,18 @@ pub enum IngestionError {
     NotAnArray,
     #[error("invalid source id: {0}")]
     InvalidSource(String),
+    #[error("candidate validation failed: {}", .0.join("; "))]
+    ValidationFailed(Vec<String>),
+}
+
+/// Result of promoting reviewed candidates into the canonical dataset.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PromotionReport {
+    pub candidates: usize,
+    pub promoted: usize,
+    pub skipped_existing: usize,
+    pub removed_candidate_files: usize,
 }
 
 /// Counts describing one ingestion run.
@@ -256,13 +268,7 @@ pub fn write_candidates(
     let mut written = 0;
     let mut skipped = 0;
     for entity in candidates {
-        let domain = match entity.common().entity_type {
-            EntityType::Function => "functions",
-            EntityType::Method => "methods",
-            EntityType::MiniNotationOperator | EntityType::MiniNotationConstruct => "mini-notation",
-            _ => "other",
-        };
-        let dir = out_root.join(domain);
+        let dir = out_root.join(domain_for(entity));
         fs::create_dir_all(&dir)?;
         let path = dir.join(format!("{}.json", entity.id()));
         let mut options = OpenOptions::new();
@@ -284,6 +290,83 @@ pub fn write_candidates(
         }
     }
     Ok((written, skipped))
+}
+
+pub(crate) fn domain_for(entity: &Entity) -> &'static str {
+    match entity.common().entity_type {
+        EntityType::Function => "functions",
+        EntityType::Method => "methods",
+        EntityType::MiniNotationOperator | EntityType::MiniNotationConstruct => "mini-notation",
+        _ => "other",
+    }
+}
+
+/// Promote validated candidates into `data_root`.
+///
+/// With `apply = false` this is a dry run: nothing is written or removed.
+/// With `apply = true`, existing canonical files are never overwritten, and
+/// successfully promoted candidate files are removed so no duplicate knowledge
+/// remains under `candidates/`.
+pub fn promote_candidates(
+    candidates_root: &Path,
+    data_root: &Path,
+    atlas: &Atlas,
+    apply: bool,
+) -> Result<PromotionReport, IngestionError> {
+    let validation = super::validate_candidates(candidates_root, atlas)?;
+    if !validation.errors.is_empty() {
+        return Err(IngestionError::ValidationFailed(validation.errors));
+    }
+
+    let candidates = super::load_candidates(candidates_root)?;
+    let mut report = PromotionReport {
+        candidates: candidates.len(),
+        ..Default::default()
+    };
+
+    for entity in &candidates {
+        let dir = data_root.join(domain_for(entity));
+        let path = dir.join(format!("{}.json", entity.id()));
+        if path.exists() {
+            report.skipped_existing += 1;
+            continue;
+        }
+        if apply {
+            fs::create_dir_all(&dir)?;
+            let mut file = OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&path)?;
+            writeln!(file, "{}", entity_json(entity))?;
+        }
+        report.promoted += 1;
+    }
+
+    if apply {
+        for path in candidate_files(candidates_root)? {
+            fs::remove_file(path)?;
+            report.removed_candidate_files += 1;
+        }
+    }
+
+    Ok(report)
+}
+
+fn candidate_files(root: &Path) -> Result<Vec<PathBuf>, std::io::Error> {
+    let mut out = Vec::new();
+    if !root.exists() {
+        return Ok(out);
+    }
+    for entry in fs::read_dir(root)? {
+        let entry = entry?;
+        let path = entry.path();
+        if path.is_dir() {
+            out.extend(candidate_files(&path)?);
+        } else if path.extension().and_then(|value| value.to_str()) == Some("json") {
+            out.push(path);
+        }
+    }
+    Ok(out)
 }
 
 fn normalize_local_name(name: &str) -> String {

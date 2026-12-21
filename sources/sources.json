@@ -160,6 +160,22 @@
     "schema_version": "1"
   },
   {
+    "source_id": "upstream.superdough-package",
+    "name": "superdough package manifest (1.4.0)",
+    "url": "https://registry.npmjs.org/superdough/1.4.0",
+    "source_type": "package_manifest",
+    "publisher_or_project": "strudel",
+    "upstream_package": "superdough",
+    "upstream_version": "1.4.0",
+    "retrieval": {
+      "retrieved_at": "2026-12-21",
+      "method": "registry_http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned tarball integrity sha512-AGcPub70kcY2ZckoC57xJU3QzKSKJVnXt5T2Yqje0uvy2FYJd9KPc78WNrQ/Euq1v2XePatii1GSp5Xo6OTc0w==",
+    "schema_version": "1"
+  },
+  {
     "source_id": "upstream.repository",
     "name": "Strudel upstream monorepo",
     "url": "https://codeberg.org/uzu/strudel",
