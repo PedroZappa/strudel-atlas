@@ -22,7 +22,7 @@ Schemas must be versioned.
 
 Schema changes must be deliberate and validated against existing data.
 
-Resolved decision: Serde typed deserialization is runtime validation; JSON Schema files are published contracts and CI/external validation artifacts. No runtime `jsonschema` dependency is planned. See [roadmap](roadmap.md#resolved-architecture-decisions).
+Resolved decision: Serde typed deserialization is runtime validation; JSON Schema files are published contracts and CI/external validation artifacts. No runtime `jsonschema` dependency is planned. See [ADR-0002](decisions/0002-runtime-schema-validation.md) and [ADR-0008](decisions/0008-initial-dependency-set.md).
 
 ## Serialization
 
@@ -83,4 +83,4 @@ Do not add dependencies without justification.
 
 Installing new dependencies requires approval under the project's permission policy.
 
-Approved initial set: `serde`, `serde_json`, `thiserror`, and `clap` when the CLI phase begins. See [ADR-0008](decisions/0008-initial-dependency-set.md).
+Approved initial set: `serde`, `serde_json`, `thiserror`, `clap` for the CLI, and `clap_complete` for generated shell completions. See [ADR-0008](decisions/0008-initial-dependency-set.md).

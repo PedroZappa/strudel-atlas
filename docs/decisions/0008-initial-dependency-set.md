@@ -39,3 +39,11 @@ Each approved dependency has a direct requirement. Deferred dependencies lack a 
 - 2026-11-30 — Phase 1: `serde_json` 1 was added as a dev-dependency for shared metadata tests; `Cargo.lock` resolved `serde_json` 1.0.154.
 - 2026-11-30 — Phase 1: `serde_json` 1 was promoted to a runtime dependency for domain-specific parameter default values. The resolved version remains 1.0.154.
 - `thiserror` and `clap` remain unadded until their implementation phases.
+
+## Later additions (2026-12-21)
+
+- `thiserror` was added for explicit error types (`AtlasError`, `IngestionError`).
+- `clap` was added for the `atlas` binary.
+- `clap_complete` was added for generated shell completions; the opt-in review wizard that also used it was later removed.
+
+No other runtime dependencies were introduced. The lockfile still resolves `serde` 1.0.229, which the registry now marks as yanked; updating it requires explicit approval.

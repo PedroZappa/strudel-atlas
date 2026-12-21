@@ -85,7 +85,7 @@ For consumers that embed the generated dataset instead of shipping a data direct
 | `data/` | Canonical dataset: one JSON file per entity, grouped by domain (`functions/`, `methods/`, `mini-notation/`, `packages/`, `concepts/`, `synthesis/`, `effects/`, `tonal/`, `samples/`, `protocols/`, `examples/`). `manifest.json` declares the dataset and schema versions. |
 | `sources/sources.json` | Source catalog referenced by entity `sources` fields. |
 | `schemas/` | Versioned JSON Schemas for common metadata and entity types. |
-| `src/` | Library modules (`model`, `atlas`, `search`, `export`, `ingestion`, `maintenance`) and the `atlas` binary. |
+| `src/` | Library modules (`model`, `atlas`, `search`, `validation`, `export`, `ingestion`, `maintenance`) and the `atlas` binary. |
 | `candidates/` | Staging area for unreviewed ingestion candidates; empty after promotion. `atlas ingest` writes them, `atlas candidates validate` checks them and `atlas candidates promote --apply` moves reviewed records into `data/`. |
 | `generated/` | Reproducible, generated exports: `dataset.json`, `dataset.compact.json`, `reference.md`, `dataset.meta.json` (version and counts) and `sources.json` (licenses and attribution). Do not edit by hand. |
 | `tests/` | Unit-style fixture tests plus integration tests for loading, validation, search, CLI, exports, maintenance and performance. |
@@ -113,9 +113,9 @@ Ingestion treats upstream content as untrusted: candidates are normalized and va
 ## Known limitations
 
 - Version-aware queries are not implemented; version strings are currently opaque metadata.
-- The CLI `search --type` option is accepted but not applied; use `SearchFilters::entity_type` through the library for type filtering.
-- `atlas validate` confirms the dataset loads successfully but does not yet run the full schema/relationship validation suite.
-- Maintenance change detection compares entity IDs between dataset snapshots; content-hash comparison of modified entities is deferred. Candidate review is limited to listing.
+- `atlas validate` now runs full dataset checks; three upstream aliases shared by a function and method of the same name are reported as warnings.
+- Maintenance change detection compares canonical JSON values, not just IDs; if both sides are available, the crate packages offline with `cargo package --allow-dirty --offline`.
+- Thirteen entities absent from the latest upstream docs remain unchanged; their IDs are listed in [docs/roadmap.md](docs/roadmap.md).
 - Search is local and deterministic (exact, alias, prefix, Levenshtein fuzzy, symbol, category, package, description and example matching). No embeddings, external search services or database backend are used.
 - Shell completions are generated but not installed automatically.
 

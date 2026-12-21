@@ -67,3 +67,9 @@ Support:
 - Relationship validation.
 - Full validation.
 - CI validation.
+
+## Implemented validation
+
+`validation::validate_dataset(&Atlas)` and `atlas validate` check schema versions, duplicate IDs loaded from disk, duplicate and colliding aliases, unknown sources, unknown package owners, duplicate relationships, missing relationship targets, self-references and cycles for relationship types that prohibit cycles. Results are a `ValidationReport` with counts, errors and warnings, available in human, JSON and compact output. Errors produce a non-zero CLI exit code.
+
+Upstream synonyms shared by a global function and a pattern method of the same name (for example `fast`/`fast`) are reported as warnings rather than errors, because they are distinct canonical entities with an intentional shared alias. `resolve_alias` still returns the first match in canonical ID order.

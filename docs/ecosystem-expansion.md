@@ -16,12 +16,10 @@ Scope: notes, scales, chords, intervals, voicings, tuning systems. Records use `
 Scope: protocol/output backend records using `BasicEntity` or new domain types; define schemas before adding.
 
 ## External packages
-Scope: additional npm packages beyond the 18 core; reuse `PackageEntity`.
+Scope: additional npm packages beyond the current catalogue; reuse `PackageEntity`.
 
 ## Advanced concepts, recipes and workflows
 Scope: concept, recipe, example, tutorial, workflow records using `BasicEntity`/`RecipeEntity`/`ExampleEntity`.
 
 ## Coverage measurement
-Count entities per domain and verification status; report in `atlas dataset stats` (future).
-EOF
-echo done
+`atlas dataset stats` currently reports the entity count only. Per-domain and per-verification-status coverage reports remain future work.

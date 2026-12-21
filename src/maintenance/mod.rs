@@ -1,10 +1,10 @@
 //! Upstream maintenance helpers: dataset comparison and change reporting.
 
-use std::collections::BTreeSet;
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use crate::model::Entity;
+use serde_json::Value;
 
 #[derive(Debug, Clone)]
 pub struct EntityChange {
@@ -32,14 +32,14 @@ impl ChangeReport {
     }
 }
 
-/// Load entity IDs from a dataset directory (data/ root).
-fn load_ids(dir: &Path) -> Result<BTreeSet<String>, std::io::Error> {
-    let mut ids = BTreeSet::new();
-    collect(dir, &mut ids)?;
-    Ok(ids)
+/// Load canonical records from a dataset directory, keyed by entity ID.
+fn load_records(dir: &Path) -> Result<BTreeMap<String, Value>, std::io::Error> {
+    let mut records = BTreeMap::new();
+    collect(dir, &mut records)?;
+    Ok(records)
 }
 
-fn collect(dir: &Path, ids: &mut BTreeSet<String>) -> Result<(), std::io::Error> {
+fn collect(dir: &Path, records: &mut BTreeMap<String, Value>) -> Result<(), std::io::Error> {
     if !dir.exists() {
         return Ok(());
     }
@@ -47,37 +47,42 @@ fn collect(dir: &Path, ids: &mut BTreeSet<String>) -> Result<(), std::io::Error>
         let entry = entry?;
         let path = entry.path();
         if path.is_dir() {
-            collect(&path, ids)?;
+            collect(&path, records)?;
         } else if path.extension().and_then(|s| s.to_str()) == Some("json")
             && path.file_name().and_then(|s| s.to_str()) != Some("manifest.json")
         {
             let text = fs::read_to_string(&path)?;
-            if let Ok(e) = serde_json::from_str::<Entity>(&text) {
-                ids.insert(e.id().to_string());
+            if let Ok(value) = serde_json::from_str::<Value>(&text)
+                && let Some(id) = value.get("id").and_then(Value::as_str)
+            {
+                records.insert(id.to_string(), value);
             }
         }
     }
     Ok(())
 }
 
-/// Compare two dataset directories and report added/removed IDs.
+/// Compare two dataset directories and report added, removed and modified IDs.
+///
+/// Modification is determined by comparing the canonical JSON value of records
+/// with the same ID, so formatting-only differences are ignored.
 pub fn compare_datasets(old_dir: &Path, new_dir: &Path) -> ChangeReport {
-    let old_ids = load_ids(old_dir).unwrap_or_default();
-    let new_ids = load_ids(new_dir).unwrap_or_default();
+    let old = load_records(old_dir).unwrap_or_default();
+    let new = load_records(new_dir).unwrap_or_default();
 
     let mut report = ChangeReport::default();
-    for id in &new_ids {
-        if !old_ids.contains(id) {
-            report.added.push(id.clone());
+    for (id, value) in &new {
+        match old.get(id) {
+            None => report.added.push(id.clone()),
+            Some(previous) if previous != value => report.modified.push(id.clone()),
+            Some(_) => {}
         }
     }
-    for id in &old_ids {
-        if !new_ids.contains(id) {
+    for id in old.keys() {
+        if !new.contains_key(id) {
             report.removed.push(id.clone());
         }
     }
-    // Modified: present in both but content differs.
-    // Compare file content by id is complex; report none here (content hash comparison deferred).
     report
 }
 

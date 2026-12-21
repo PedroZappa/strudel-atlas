@@ -3,6 +3,7 @@ use std::path::PathBuf;
 use clap::{CommandFactory, Parser, Subcommand, ValueEnum};
 use serde_json::json;
 
+use strudel_atlas::model::EntityType;
 use strudel_atlas::{Atlas, SearchFilters};
 
 #[derive(Parser)]
@@ -145,8 +146,10 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
         } => {
             let mut filters = SearchFilters::default();
             if let Some(t) = r#type {
-                // best-effort: parse via serde? skip, leave None
-                let _ = t;
+                let parsed: EntityType =
+                    serde_json::from_value(serde_json::Value::String(t.clone()))
+                        .map_err(|_| format!("unknown entity type: {t}"))?;
+                filters.entity_type = Some(parsed);
             }
             filters.category = category.clone();
             filters.package = package.clone();
@@ -290,9 +293,34 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             Ok(())
         }
         Commands::Validate => {
-            // Re-run basic validation by loading; if load succeeded, ok.
-            println!("dataset valid: {} entities", atlas.len());
-            Ok(())
+            let report = strudel_atlas::validation::validate_dataset(atlas);
+            match cli.format {
+                OutputFormat::Json => println!(
+                    "{}",
+                    serde_json::to_string_pretty(&report).map_err(|error| error.to_string())?
+                ),
+                OutputFormat::Compact => println!(
+                    "{}",
+                    serde_json::to_string(&report).map_err(|error| error.to_string())?
+                ),
+                OutputFormat::Human => {
+                    println!("entities: {}", report.entities);
+                    println!("sources: {}", report.sources);
+                    println!("errors: {}", report.errors.len());
+                    for error in &report.errors {
+                        println!("error: {error}");
+                    }
+                    println!("warnings: {}", report.warnings.len());
+                    for warning in &report.warnings {
+                        println!("warning: {warning}");
+                    }
+                }
+            }
+            if report.is_valid() {
+                Ok(())
+            } else {
+                Err("dataset validation failed".to_string())
+            }
         }
         Commands::Export { format } => {
             match format.as_str() {

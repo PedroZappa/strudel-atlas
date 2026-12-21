@@ -79,7 +79,7 @@ Do not build an elaborate web-based review interface in the initial phases.
 
 A CLI-based inspection and review workflow is sufficient initially.
 
-Resolved decision: implement the ingestion core in Rust; use external scripts only when a concrete source requires it, with per-dependency approval. See [roadmap](roadmap.md#resolved-architecture-decisions).
+Resolved decision: implement the ingestion core in Rust; use external scripts only when a concrete source requires it, with per-dependency approval. See [ADR-0004](decisions/0004-ingestion-implementation-language.md).
 
 ## Ingestion contract
 
@@ -99,7 +99,7 @@ Upstream prose and code examples **are** copied, bounded and converted from HTML
 
 Ingestion skips entities already present by canonical ID or alias and unsupported packages/tags/names. The first pass produced 514 candidates (357 methods, 157 functions): 21 skipped as existing, 81 unsupported, 0 rejected. `atlas candidates validate` checks duplicate IDs, alias collisions, unknown sources and packages, and unresolved relationship targets.
 
-`atlas candidates promote` is a dry run by default and reports how many records would be written. With `--apply`, it refuses to promote if validation reports any error, overwrites an existing canonical file only when the candidate carries a new source for the same ID, and removes the promoted candidate files so no duplicate knowledge remains. All 514 candidates were validated and promoted: the canonical dataset now contains 652 entities and `candidates/` is empty. The 255 promoted `superdough` records were assigned a pinned package entity (`package.superdough`, npm 1.4.0) with `belongs_to_package` relationships.
+`atlas candidates promote` is a dry run by default and reports how many records would be written. With `--apply`, it refuses to promote if validation reports any error, overwrites an existing canonical file only when the candidate content differs from the loaded canonical entity, and removes the promoted candidate files so no duplicate knowledge remains. All 514 candidates were validated and promoted: the canonical dataset now contains 652 entities and `candidates/` is empty. The 255 promoted `superdough` records were assigned a pinned package entity (`package.superdough`, npm 1.4.0) with `belongs_to_package` relationships.
 
 ### Latest-docs field refresh
 

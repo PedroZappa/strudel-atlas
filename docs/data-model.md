@@ -32,7 +32,7 @@ Phase 1 implements a reusable `EntityCommon` Rust type for the required common f
 
 Unknown scalar metadata is represented explicitly with JSON `null`; missing common fields are rejected during deserialization. Empty arrays are used only when a collection is genuinely empty. Records that reproduce upstream prose or examples carry an optional `attribution` string naming the source, URL and license in addition to their `sources` references.
 
-`entity_type`, `verification`, source types and relationship types use strict snake_case Rust enums. Unknown enum values are rejected. `SourceRef` values point to full `SourceRecord` entries in the source catalog; relationship references remain minimal until the validation engine is implemented. `VersionMetadata` is embedded in `EntityCommon` and uses opaque version strings for introduction, deprecation, removal, signature changes, behavior changes, compatibility and version-specific examples.
+`entity_type`, `verification`, source types and relationship types use strict snake_case Rust enums. Unknown enum values are rejected. `SourceRef` values point to full `SourceRecord` entries in the source catalog; relationship references remain intentionally minimal; the validation engine resolves them without duplicating relationship metadata. `VersionMetadata` is embedded in `EntityCommon` and uses opaque version strings for introduction, deprecation, removal, signature changes, behavior changes, compatibility and version-specific examples.
 
 ### JSON Schemas
 
@@ -80,7 +80,7 @@ Declared `entity_type` values without a dedicated variant (for example `recipe`,
 - `relation`: strict `RelationshipType` enum.
 - `target`: validated canonical entity ID string.
 
-The accepted cycle policy is available through `RelationshipType::allows_cycles()`: `true` for `related_to`, `uses` and `requires`; `false` for all other relationship types. Graph-level validation remains future work.
+The accepted cycle policy is available through `RelationshipType::allows_cycles()`: `true` for `related_to`, `uses` and `requires`; `false` for all other relationship types. Graph-level cycle validation is implemented in `validation::validate_dataset`; contradictory replacement checks remain future work.
 
 ### Implemented version metadata
 
@@ -233,7 +233,7 @@ Canonical IDs are lowercase, dot-separated ASCII identifiers. Each segment start
 
 Representative prefixes are `function`, `method`, `operator.mini`, `construct.mini`, `package`, `effect`, `concept`, `recipe` and `sample.bank`; the complete mapping is in ADR-0010. For example, `function.jux` is valid for a function, `operator.mini.euclidean` for a Mini-Notation operator, and `recipe.generative-bassline` for a recipe. `function.jux` is rejected for a method because its prefix conflicts with the declared entity type.
 
-The `EntityId` type validates ID syntax and serializes as a plain JSON string. `EntityCommon` deserialization validates the relationship between the ID prefix and `entity_type`. Dataset-wide uniqueness remains a later validation concern.
+The `EntityId` type validates ID syntax and serializes as a plain JSON string. `EntityCommon` deserialization validates the relationship between the ID prefix and `entity_type`. Dataset-wide ID uniqueness is checked by `validation::validate_dataset`.
 
 Requirements:
 

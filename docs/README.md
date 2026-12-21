@@ -6,7 +6,7 @@ This directory splits the authoritative specification into topic-oriented docume
 - These documents are the human-readable topic split of that specification.
 - Where wording differs, `AGENTS.md` governs.
 - The implementation status is tracked in [`roadmap.md`](roadmap.md).
-- Planned features are labeled as planned. No implementation is claimed by these documents.
+- Implemented behavior is labeled as implemented in the relevant topic document; planned items remain labeled as planned.
 
 ## Index
 
@@ -19,6 +19,7 @@ This directory splits the authoritative specification into topic-oriented docume
 - [Version-aware knowledge](versioning.md)
 - [Source ingestion](ingestion.md)
 - [Validation engine](validation.md)
+- [Automated upstream maintenance](maintenance.md)
 - [Search and query engine](search.md)
 - [Rust library API](rust-api.md)
 - [CLI](cli.md)
@@ -28,6 +29,7 @@ This directory splits the authoritative specification into topic-oriented docume
 - [Quality, security and error handling](quality.md)
 - [Documentation, agent workflow and definition of done](workflow.md)
 - [Implementation roadmap](roadmap.md)
+- [Archived roadmap phases](roadmap-archive.md)
 - [Architecture decision records](decisions/README.md)
 
 Formal ADRs are in [`decisions/`](decisions/README.md). The roadmap also summarizes resolved decisions.

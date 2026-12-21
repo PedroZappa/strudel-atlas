@@ -9,6 +9,7 @@ pub mod ingestion;
 pub mod maintenance;
 pub mod model;
 pub mod search;
+pub mod validation;
 
 pub use atlas::{Atlas, AtlasError};
 pub use search::{SearchFilters, SearchResult};

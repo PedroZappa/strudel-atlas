@@ -18,7 +18,7 @@ Support:
 
 Do not assume the Strudel ecosystem uses a single version number for all packages.
 
-Resolved decision: version values are opaque strings in the schema; semver parsing is optional and used only when comparison queries need ordering. See [roadmap](roadmap.md#resolved-architecture-decisions).
+Resolved decision: version values are opaque strings in the schema; semver parsing is optional and used only when comparison queries need ordering. See [ADR-0003](decisions/0003-version-string-representation.md).
 
 ### Implemented version metadata
 

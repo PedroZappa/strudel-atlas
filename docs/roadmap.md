@@ -14,7 +14,7 @@ Short index of active and blocked work. The authoritative specification is [`../
 
 Phases 0–10 and 12–16 are complete; see the [archive](roadmap-archive.md). Phase 11 (external integrations) was intentionally deferred: integrations are owned by consumer projects, not Atlas core.
 
-The canonical dataset has 652 entities across 11 domains from 18 recorded sources; entity records are `documentation_derived`, while pinned package records for `superdough` and `pattern` are `source_verified`. The 514 candidates from the pinned JSDoc extract were promoted with `atlas candidates promote --apply` after validation, and 501 records were later refreshed with bounded upstream prose and examples carrying per-entity attribution. `candidates/` is now empty. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy, type-check and 79 tests).
+The canonical dataset has 652 entities across 11 domains from 18 recorded sources; entity records are `documentation_derived`, while pinned package records for `superdough` and `pattern` are `source_verified`. The 514 candidates from the pinned JSDoc extract were promoted with `atlas candidates promote --apply` after validation, and 501 records were later refreshed with bounded upstream prose and examples carrying per-entity attribution. `candidates/` is now empty. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy, type-check and 81 tests). `atlas validate` runs full dataset checks with zero errors, and `cargo package --allow-dirty --offline` verifies the crate for publication.
 
 ## Active work
 
@@ -28,11 +28,18 @@ No active implementation item. The next decisions and deferred items are listed 
 
 - **Version-aware queries.** Version strings are stored but not queryable. Reason: no consumer requires version-specific answers yet. Trigger: a concrete version-compatibility query from an integration.
 - **Packaged dataset loading.** `Atlas::from_json` covers embedded datasets; bundling a dataset inside the crate remains deferred. Reason: consumers can embed `generated/dataset.json` themselves. Trigger: a distribution requirement that needs a self-contained crate.
-- **CLI polish.** `search --type` is parsed but ignored, `validate` is load-based only, and change detection compares IDs without content hashes. Reason: library APIs cover these needs. Trigger: explicit CLI consumer demand.
 - **Embeddings, vector search and external search services.** Reason: deterministic local search is sufficient. Trigger: measured failure of deterministic search on a larger dataset.
 - **Database backends.** Reason: the canonical store is file-based. Trigger: a scale or concurrency requirement files cannot satisfy.
 - **MCP or local-service dependency in the core.** Reason: integrations stay outside Atlas. Trigger: none; this would require an explicit specification change.
 - **Shell completion installation.** Generation is implemented; deployment remains downstream. Trigger: a packaging request.
+
+## Known limitations
+
+Thirteen promoted entities were absent from the latest upstream docs and were deliberately left untouched:
+
+`function.applygraduallowpass`, `function.euclidrot`, `function.exportcheckpoint`, `function.getallchanneldata`, `function.keydown`, `function.olaprocessor`, `function.randomsample`, `method.choose`, `method.cpm`, `method.fadetime`, `method.octave`, `method.panspan`, `method.pansplay`.
+
+`cargo package --allow-dirty --offline` succeeds, but the lockfile contains yanked `serde 1.0.229` entries; updating them needs explicit approval.
 
 ## Completed
 
@@ -46,3 +53,4 @@ No active implementation item. The next decisions and deferred items are listed 
 | A-03 — candidate promotion | 2026-12-21 | 514 candidates validated and promoted |
 | A-04 — latest docs refresh | 2026-12-21 | 45 new entities and 501 field updates; 652-entity dataset |
 | A-05 — credited upstream prose | 2026-12-21 | 501 records with bounded prose/examples and `attribution`; [provenance.md](provenance.md) |
+| A-06 — validation and release prep | 2026-12-21 | `search --type`, full `validate` ([validation.md](validation.md)), content change detection ([maintenance.md](maintenance.md)); crates.io metadata and package dry run |

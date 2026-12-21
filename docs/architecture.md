@@ -60,7 +60,7 @@ Initially, a single library crate with well-separated modules is acceptable. Spl
 - A different compilation or distribution requirement.
 - A substantial isolated subsystem.
 
-Resolved decision: the CLI lives in the same crate initially and is split only if a concrete build or distribution need appears. See [roadmap](roadmap.md#resolved-architecture-decisions).
+Resolved decision: the CLI lives in the same crate initially and is split only if a concrete build or distribution need appears. See [ADR-0005](decisions/0005-cli-packaging.md).
 
 ## Proposed initial project structure
 
@@ -144,6 +144,10 @@ Create components as they become part of the active implementation phase.
 Avoid empty placeholder modules.
 
 Avoid splitting the project into numerous crates without a demonstrated need.
+
+### Implemented layout
+
+The current crate has library modules `atlas`, `export`, `ingestion`, `maintenance`, `model`, `search` and `validation`, plus the `atlas` binary. Generated artifacts are `dataset.json`, `dataset.compact.json`, `dataset.meta.json`, `sources.json` and `reference.md`. Integration tests live as top-level files under `tests/`. The proposed layout above remains the specification; these are the components that actually exist.
 
 ## Architectural decisions
 
