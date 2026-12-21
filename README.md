@@ -1,0 +1,118 @@
+# Strudel Atlas
+
+Structured, searchable reference knowledge for the [Strudel](https://strudel.cc/) ecosystem.
+
+Atlas is one canonical knowledge source consumed by many tools: a Rust library, a standalone CLI, and language-independent JSON exports. It holds entity descriptions, parameters, aliases, relationships, provenance, verification status and version metadata. It does **not** execute Strudel code, parse source files, or implement editor UI. Queries work entirely offline.
+
+The authoritative specification is [AGENTS.md](AGENTS.md); the topic split lives in [docs/](docs/README.md).
+
+## Status
+
+Active early development. The package is at `0.1.0`, the dataset manifest declares `dataset_version: 0.1.0` and `schema_version: 1`, and the current dataset contains 91 entities across 11 domains. Planned capabilities are tracked in [docs/roadmap.md](docs/roadmap.md); finished phases are archived in [docs/roadmap-archive.md](docs/roadmap-archive.md).
+
+## Requirements
+
+- Stable Rust and Cargo (edition 2024).
+- No network access is needed for queries; normal builds fetch dependencies from crates.io once.
+
+## Quick start
+
+Build the library and CLI:
+
+```sh
+cargo build
+```
+
+Run CLI queries from the repository root:
+
+```sh
+cargo run -- search jux
+cargo run -- info function.jux          # canonical ID or alias also works
+cargo run -- mini '*'                   # Mini-Notation symbol lookup
+cargo run -- package core
+cargo run -- related function.jux
+cargo run -- examples polymeter
+cargo run -- dataset info
+cargo run -- validate
+cargo run -- export --format json
+```
+
+The binary is named `atlas`. Two global options can be set before the subcommand:
+`--root <PATH>` (defaults to `.`) and `--format human|json|compact`. For example:
+
+```sh
+cargo run -- --format json search fast --limit 5
+```
+
+`search` also accepts `--type`, `--category`, `--package`, `--tag` and `--limit`. Shell completion scripts are generated with `atlas completions <shell>` (see `atlas completions --help` for supported shells).
+
+CLI command families: `search`, `info`, `mini`, `package`, `related`, `examples`, `validate`, `export`, `dataset info|stats`, `candidates list`, and `completions`. See [docs/cli.md](docs/cli.md) for the intended command surface.
+
+## Using the library
+
+```rust
+use strudel_atlas::{Atlas, SearchFilters};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let atlas = Atlas::open(".")?;
+
+    let entity = atlas.get("function.jux").expect("known entity");
+    println!("{}: {}", entity.id(), entity.common().name);
+
+    for result in atlas.search("jux", &SearchFilters::default(), 20) {
+        println!("{} ({:?})", result.entity_id, result.match_type);
+    }
+
+    for (rel, target) in atlas.related("function.jux") {
+        println!("{:?} -> {}", rel.relation, target.id());
+    }
+
+    Ok(())
+}
+```
+
+`Atlas` also provides alias resolution (`resolve_alias`, `alias_targets`), filtered iteration (`by_type`, `by_package`, `by_category`, `by_tag`, `by_verification`, `by_domain`, `by_version`), and direct search helpers (`find_by_id`, `find_by_name`, `prefix_search`, `fuzzy_search`). Errors are explicit via `AtlasError`. See [docs/rust-api.md](docs/rust-api.md) for the API contract.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `data/` | Canonical dataset: one JSON file per entity, grouped by domain (`functions/`, `methods/`, `mini-notation/`, `packages/`, `concepts/`, `synthesis/`, `effects/`, `tonal/`, `samples/`, `protocols/`, `examples/`). `manifest.json` declares the dataset and schema versions. |
+| `sources/sources.json` | Source catalog referenced by entity `sources` fields. |
+| `schemas/` | Versioned JSON Schemas for common metadata and entity types. |
+| `src/` | Library modules (`model`, `atlas`, `search`, `export`, `ingestion`, `maintenance`) and the `atlas` binary. |
+| `candidates/` | Unreviewed ingestion candidates; not part of the published dataset. `atlas candidates list` lists them. |
+| `generated/` | Reproducible, generated exports: `dataset.json`, `dataset.compact.json`, `reference.md`. Do not edit by hand. |
+| `tests/` | Unit-style fixture tests plus integration tests for loading, validation, search, CLI, exports, maintenance and performance. |
+| `docs/` | Topic documentation, the [implementation roadmap](docs/roadmap.md), and [architecture decision records](docs/decisions/README.md). |
+
+The canonical data lives in `data/`; `generated/` is derived output. JSON Schemas are external contracts — typed Serde deserialization performs validation at load time, without a runtime schema dependency.
+
+## Exports and consumers
+
+`generated/dataset.json` is the primary offline data source for consumers such as a Neovim inspector or an LSP: they read Atlas knowledge without embedding a reference database of their own. Exports are deterministic and preserve entity IDs. Editor-specific behavior (buffers, keymaps, hover, completion) belongs to the consumer, not to Atlas. See [docs/integrations.md](docs/integrations.md) and [docs/INTEGRATION_TASKS.md](docs/INTEGRATION_TASKS.md).
+
+## Development
+
+```sh
+make help        # list all targets
+make check       # cargo check
+make test        # cargo test
+make verify      # fmt-check, lint, check, test
+make doc         # build Rust API docs
+```
+
+Ingestion treats upstream content as untrusted: candidates are normalized and validated before promotion, provenance is preserved, and examples are never executed. Verification values are recorded honestly (for example, `documentation_derived` is not presented as independently verified). See [docs/ingestion.md](docs/ingestion.md), [docs/provenance.md](docs/provenance.md) and [docs/validation.md](docs/validation.md).
+
+## Known limitations
+
+- Version-aware queries are not implemented; version strings are currently opaque metadata.
+- The CLI `search --type` option is accepted but not applied; use `SearchFilters::entity_type` through the library for type filtering.
+- `atlas validate` confirms the dataset loads successfully but does not yet run the full schema/relationship validation suite.
+- Maintenance change detection compares entity IDs between dataset snapshots; content-hash comparison of modified entities is deferred. Candidate review is limited to listing.
+- Search is local and deterministic (exact, alias, prefix, Levenshtein fuzzy, symbol, category, package, description and example matching). No embeddings, external search services or database backend are used.
+- Shell completions are generated but not installed automatically.
+
+## License
+
+AGPL-3.0-only, the same license family used by Strudel packages. See [LICENSE](LICENSE).
