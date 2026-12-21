@@ -376,7 +376,7 @@ Do not pursue exhaustive coverage at the expense of accuracy.
 
 **Deliverable:** stable, attributable artifacts for external consumers. Closed 2026-12-21.
 
-- [x] AGPL-3.0-only `LICENSE`, Cargo license metadata and README (`91075fa`).
+- [x] AGPL-3.0-or-later `LICENSE`, Cargo license metadata and README (`91075fa`).
 - [x] 14 verified source records with URLs, versions, licenses and attribution (`0967b9f`).
 - [x] Package `upstream_version` preserved through model, schema and exports.
 - [x] Deterministic export metadata and source-catalog sidecars; `make generate` (`37397e8`).

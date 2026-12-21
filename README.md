@@ -95,7 +95,7 @@ The canonical data lives in `data/`; `generated/` is derived output. JSON Schema
 
 ## Exports and consumers
 
-`generated/dataset.json` is the primary offline data source for consumers such as a Neovim inspector or an LSP: they read Atlas knowledge without embedding a reference database of their own. Exports are deterministic and preserve entity IDs. Editor-specific behavior (buffers, keymaps, hover, completion) belongs to the consumer, not to Atlas. See [docs/integrations.md](docs/integrations.md) and [docs/INTEGRATION_TASKS.md](docs/INTEGRATION_TASKS.md).
+`generated/dataset.json` is the primary offline data source for consumers such as a Neovim inspector or an LSP: they read Atlas knowledge without embedding a reference database of their own. The optional `embedded-data` feature exposes this artifact, the source catalog and the manifest as compile-time constants so standalone consumers do not need build-time paths into this checkout. Exports are deterministic and preserve entity IDs. Editor-specific behavior (buffers, keymaps, hover, completion) belongs to the consumer, not to Atlas. See [docs/integrations.md](docs/integrations.md) and [docs/INTEGRATION_TASKS.md](docs/INTEGRATION_TASKS.md).
 
 ## Development
 
@@ -121,4 +121,4 @@ Ingestion treats upstream content as untrusted: candidates are normalized and va
 
 ## License
 
-AGPL-3.0-only, the same license family used by Strudel packages. See [LICENSE](LICENSE).
+AGPL-3.0-or-later, the same license used by Strudel packages. See [LICENSE](LICENSE).

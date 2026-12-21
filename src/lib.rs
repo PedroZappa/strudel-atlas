@@ -4,6 +4,8 @@
 //! validation, search, export and CLI APIs are planned but not implemented yet.
 
 pub mod atlas;
+#[cfg(feature = "embedded-data")]
+pub mod embedded;
 pub mod export;
 pub mod ingestion;
 pub mod maintenance;

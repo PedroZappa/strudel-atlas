@@ -154,11 +154,9 @@ The architecture must accommodate:
 
 ### MCP
 
-MCP support is a future integration, not an initial core requirement.
+MCP support is an external consumer, not a core requirement. The library must not depend on MCP.
 
-If implemented later, it should expose Atlas queries rather than duplicate the knowledge model.
-
-Do not make the core library dependent on MCP.
+Implemented consumption contract: enable the `embedded-data` feature and use `embedded::DATASET_JSON`, `embedded::SOURCES_JSON`, `embedded::MANIFEST_JSON` or `embedded::open()`. These compile-time constants let a consumer build a standalone binary without an `include_str!` path into the Atlas checkout. `strudel-mcp` uses this contract.
 
 ## Neovim integration contract
 
