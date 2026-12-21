@@ -134,11 +134,22 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             let lim = limit.unwrap_or(20);
             let res = atlas.search(query, &filters, lim);
             match cli.format {
-                OutputFormat::Json => println!("{}", serde_json::to_string_pretty(&res_to_json(&res)).unwrap()),
-                OutputFormat::Compact => println!("{}", serde_json::to_string(&res_to_json(&res)).unwrap()),
+                OutputFormat::Json => println!(
+                    "{}",
+                    serde_json::to_string_pretty(&res_to_json(&res)).unwrap()
+                ),
+                OutputFormat::Compact => {
+                    println!("{}", serde_json::to_string(&res_to_json(&res)).unwrap())
+                }
                 OutputFormat::Human => {
                     for r in &res {
-                        println!("{}  {}  [{}]  {}", r.entity_id, r.name, r.match_type_priority(), r.description.clone().unwrap_or_default());
+                        println!(
+                            "{}  {}  [{}]  {}",
+                            r.entity_id,
+                            r.name,
+                            r.match_type_priority(),
+                            r.description.clone().unwrap_or_default()
+                        );
                     }
                     println!("{} results", res.len());
                 }
@@ -151,11 +162,14 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                 Some(ent) => {
                     let v = serde_json::to_value(ent).unwrap();
                     match cli.format {
-                        OutputFormat::Json | OutputFormat::Compact => println!("{}", if matches!(cli.format, OutputFormat::Compact) {
-                            serde_json::to_string(&v).unwrap()
-                        } else {
-                            serde_json::to_string_pretty(&v).unwrap()
-                        }),
+                        OutputFormat::Json | OutputFormat::Compact => println!(
+                            "{}",
+                            if matches!(cli.format, OutputFormat::Compact) {
+                                serde_json::to_string(&v).unwrap()
+                            } else {
+                                serde_json::to_string_pretty(&v).unwrap()
+                            }
+                        ),
                         OutputFormat::Human => {
                             println!("{}", ent.id());
                             println!("name: {}", ent.common().name);
@@ -320,18 +334,19 @@ impl MatchTypeExt for strudel_atlas::SearchResult {
 }
 
 fn res_to_json(res: &[strudel_atlas::SearchResult]) -> serde_json::Value {
-    json!(res
-        .iter()
-        .map(|r| json!({
-            "entity_id": r.entity_id,
-            "name": r.name,
-            "entity_type": format!("{:?}", r.entity_type),
-            "description": r.description,
-            "match_type": format!("{:?}", r.match_type),
-            "score": r.score,
-            "category": r.category,
-            "package": r.package,
-            "verification": format!("{:?}", r.verification),
-        }))
-        .collect::<Vec<_>>())
+    json!(
+        res.iter()
+            .map(|r| json!({
+                "entity_id": r.entity_id,
+                "name": r.name,
+                "entity_type": format!("{:?}", r.entity_type),
+                "description": r.description,
+                "match_type": format!("{:?}", r.match_type),
+                "score": r.score,
+                "category": r.category,
+                "package": r.package,
+                "verification": format!("{:?}", r.verification),
+            }))
+            .collect::<Vec<_>>()
+    )
 }

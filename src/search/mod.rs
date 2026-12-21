@@ -97,7 +97,11 @@ fn passes_filters(common: &EntityCommon, filters: &SearchFilters) -> bool {
         }
     }
     if let Some(cat) = &filters.category {
-        if !common.categories.iter().any(|c| c.eq_ignore_ascii_case(cat)) {
+        if !common
+            .categories
+            .iter()
+            .any(|c| c.eq_ignore_ascii_case(cat))
+        {
             return false;
         }
     }
@@ -152,14 +156,22 @@ pub fn search_entities<'a>(
         // Exact name
         if name_l == q {
             let cand = (MatchType::ExactName, 900);
-            if best.as_ref().map(|b| cand.0.priority() < b.0.priority()).unwrap_or(true) {
+            if best
+                .as_ref()
+                .map(|b| cand.0.priority() < b.0.priority())
+                .unwrap_or(true)
+            {
                 best = Some(cand);
             }
         }
         // Exact alias
         if common.aliases.iter().any(|a| lower(a) == q) {
             let cand = (MatchType::ExactAlias, 850);
-            if best.as_ref().map(|b| cand.0.priority() < b.0.priority()).unwrap_or(true) {
+            if best
+                .as_ref()
+                .map(|b| cand.0.priority() < b.0.priority())
+                .unwrap_or(true)
+            {
                 best = Some(cand);
             }
         }
@@ -168,11 +180,18 @@ pub fn search_entities<'a>(
         if let Some(sym) = entity_symbol(entity) {
             if lower(sym) == q {
                 let cand = (MatchType::Symbol, 950);
-                if best.as_ref().map(|b| cand.0.priority() <= b.0.priority()).unwrap_or(true)
+                if best
+                    .as_ref()
+                    .map(|b| cand.0.priority() <= b.0.priority())
+                    .unwrap_or(true)
                     && best.as_ref().map(|b| cand.1 > b.1).unwrap_or(true)
                 {
                     // prefer symbol exact over exact name? keep exact id priority
-                    if best.as_ref().map(|b| b.0.priority() > cand.0.priority()).unwrap_or(true) {
+                    if best
+                        .as_ref()
+                        .map(|b| b.0.priority() > cand.0.priority())
+                        .unwrap_or(true)
+                    {
                         best = Some(cand);
                     }
                 }
@@ -182,7 +201,11 @@ pub fn search_entities<'a>(
         // Prefix
         if id_l.starts_with(&q) || name_l.starts_with(&q) {
             let cand = (MatchType::Prefix, 800);
-            if best.as_ref().map(|b| b.0.priority() > cand.0.priority()).unwrap_or(true) {
+            if best
+                .as_ref()
+                .map(|b| b.0.priority() > cand.0.priority())
+                .unwrap_or(true)
+            {
                 best = Some(cand);
             }
         }
@@ -191,11 +214,19 @@ pub fn search_entities<'a>(
         let dist_name = edit_distance(&q, &name_l);
         let dist_id = edit_distance(&q, &id_l);
         let dist = dist_name.min(dist_id);
-        let threshold = if q.chars().count() <= 4 { 1 } else { (q.chars().count() / 3).max(1).min(3) };
+        let threshold = if q.chars().count() <= 4 {
+            1
+        } else {
+            (q.chars().count() / 3).max(1).min(3)
+        };
         if dist > 0 && dist <= threshold {
             let score = 700 - (dist as i32 * 50);
             let cand = (MatchType::Fuzzy, score);
-            if best.as_ref().map(|b| b.0.priority() > cand.0.priority()).unwrap_or(true) {
+            if best
+                .as_ref()
+                .map(|b| b.0.priority() > cand.0.priority())
+                .unwrap_or(true)
+            {
                 best = Some(cand);
             }
         }
@@ -203,28 +234,54 @@ pub fn search_entities<'a>(
         // Category match
         if common.categories.iter().any(|c| lower(c).contains(&q)) {
             let cand = (MatchType::Category, 600);
-            if best.as_ref().map(|b| b.0.priority() > cand.0.priority()).unwrap_or(true) {
+            if best
+                .as_ref()
+                .map(|b| b.0.priority() > cand.0.priority())
+                .unwrap_or(true)
+            {
                 best = Some(cand);
             }
         }
         // Package match
-        if common.package.as_deref().map(|p| lower(p).contains(&q)).unwrap_or(false) {
+        if common
+            .package
+            .as_deref()
+            .map(|p| lower(p).contains(&q))
+            .unwrap_or(false)
+        {
             let cand = (MatchType::Package, 580);
-            if best.as_ref().map(|b| b.0.priority() > cand.0.priority()).unwrap_or(true) {
+            if best
+                .as_ref()
+                .map(|b| b.0.priority() > cand.0.priority())
+                .unwrap_or(true)
+            {
                 best = Some(cand);
             }
         }
         // Description match
-        if common.description.as_deref().map(|d| lower(d).contains(&q)).unwrap_or(false) {
+        if common
+            .description
+            .as_deref()
+            .map(|d| lower(d).contains(&q))
+            .unwrap_or(false)
+        {
             let cand = (MatchType::Description, 500);
-            if best.as_ref().map(|b| b.0.priority() > cand.0.priority()).unwrap_or(true) {
+            if best
+                .as_ref()
+                .map(|b| b.0.priority() > cand.0.priority())
+                .unwrap_or(true)
+            {
                 best = Some(cand);
             }
         }
         // Example match (code)
         if entity_examples_contain(entity, &q) {
             let cand = (MatchType::Example, 400);
-            if best.as_ref().map(|b| b.0.priority() > cand.0.priority()).unwrap_or(true) {
+            if best
+                .as_ref()
+                .map(|b| b.0.priority() > cand.0.priority())
+                .unwrap_or(true)
+            {
                 best = Some(cand);
             }
         }
@@ -264,7 +321,7 @@ pub fn search_entities<'a>(
 }
 
 fn entity_symbol(entity: &Entity) -> Option<&str> {
-    // MiniNotationEntity has symbol field but Entity variant doesn't expose; use common? 
+    // MiniNotationEntity has symbol field but Entity variant doesn't expose; use common?
     // We stored as MiniNotationOperator/Construct -> MiniNotationEntity. Need access.
     match entity {
         Entity::MiniNotationOperator(e) => Some(&e.symbol),

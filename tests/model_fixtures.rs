@@ -37,24 +37,32 @@ fn invalid_common_fixtures_fail() {
 
 #[test]
 fn invalid_domain_fixtures_fail() {
-    assert!(serde_json::from_str::<FunctionEntity>(
-        include_str!("fixtures/invalid/function-missing-invocation.json")
-    )
-    .is_err());
-    assert!(serde_json::from_str::<MiniNotationEntity>(
-        include_str!("fixtures/invalid/mini-notation-missing-symbol.json")
-    )
-    .is_err());
-    assert!(serde_json::from_str::<PackageEntity>(
-        include_str!("fixtures/invalid/package-missing-package-id.json")
-    )
-    .is_err());
-    assert!(serde_json::from_str::<RecipeEntity>(
-        include_str!("fixtures/invalid/recipe-missing-code.json")
-    )
-    .is_err());
-    assert!(serde_json::from_str::<SourceRecord>(
-        include_str!("fixtures/invalid/source-invalid.json")
-    )
-    .is_err());
+    assert!(
+        serde_json::from_str::<FunctionEntity>(include_str!(
+            "fixtures/invalid/function-missing-invocation.json"
+        ))
+        .is_err()
+    );
+    assert!(
+        serde_json::from_str::<MiniNotationEntity>(include_str!(
+            "fixtures/invalid/mini-notation-missing-symbol.json"
+        ))
+        .is_err()
+    );
+    assert!(
+        serde_json::from_str::<PackageEntity>(include_str!(
+            "fixtures/invalid/package-missing-package-id.json"
+        ))
+        .is_err()
+    );
+    assert!(
+        serde_json::from_str::<RecipeEntity>(include_str!(
+            "fixtures/invalid/recipe-missing-code.json"
+        ))
+        .is_err()
+    );
+    assert!(
+        serde_json::from_str::<SourceRecord>(include_str!("fixtures/invalid/source-invalid.json"))
+            .is_err()
+    );
 }

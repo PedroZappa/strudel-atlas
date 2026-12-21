@@ -20,9 +20,7 @@ fn schema_files_are_valid_json_with_expected_metadata() {
             "{path} should declare JSON Schema 2020-12"
         );
         assert!(
-            schema["$id"]
-                .as_str()
-                .is_some_and(|id| id.contains("/v1/")),
+            schema["$id"].as_str().is_some_and(|id| id.contains("/v1/")),
             "{path} should have a versioned $id"
         );
         assert!(
@@ -51,6 +49,9 @@ fn common_schema_defines_shared_contracts() {
         "VersionMetadata",
         "EntityCommon",
     ] {
-        assert!(defs.contains_key(name), "common schema should define {name}");
+        assert!(
+            defs.contains_key(name),
+            "common schema should define {name}"
+        );
     }
 }

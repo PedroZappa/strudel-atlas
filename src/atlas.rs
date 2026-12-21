@@ -8,7 +8,7 @@ use serde_json::Value;
 use thiserror::Error;
 
 use crate::model::{Entity, EntityType, RelationshipRef, SourceRecord, VerificationStatus};
-use crate::search::{search_entities, SearchFilters, SearchResult};
+use crate::search::{SearchFilters, SearchResult, search_entities};
 
 /// Errors that can occur while loading a local Atlas dataset.
 #[derive(Debug, Error)]
@@ -68,8 +68,15 @@ impl Atlas {
             let id = entity.id().to_string();
             // Domain is the first path component under data_root.
             if let Ok(relative) = file.strip_prefix(&data_root) {
-                if let Some(domain) = relative.components().next().and_then(|c| c.as_os_str().to_str()) {
-                    domain_index.entry(domain.to_string()).or_default().push(id.clone());
+                if let Some(domain) = relative
+                    .components()
+                    .next()
+                    .and_then(|c| c.as_os_str().to_str())
+                {
+                    domain_index
+                        .entry(domain.to_string())
+                        .or_default()
+                        .push(id.clone());
                 }
             }
             entities.insert(id, entity);
@@ -78,7 +85,10 @@ impl Atlas {
         let mut alias_index: BTreeMap<String, Vec<String>> = BTreeMap::new();
         for (id, entity) in &entities {
             for alias in &entity.common().aliases {
-                alias_index.entry(alias.clone()).or_default().push(id.clone());
+                alias_index
+                    .entry(alias.clone())
+                    .or_default()
+                    .push(id.clone());
             }
         }
 
@@ -236,7 +246,10 @@ impl Atlas {
                 let common = entity.common();
                 common.id.as_str().to_lowercase().starts_with(&needle)
                     || common.name.to_lowercase().starts_with(&needle)
-                    || common.aliases.iter().any(|alias| alias.to_lowercase().starts_with(&needle))
+                    || common
+                        .aliases
+                        .iter()
+                        .any(|alias| alias.to_lowercase().starts_with(&needle))
             })
             .collect()
     }
@@ -260,12 +273,7 @@ impl Atlas {
     }
 
     /// Search entities using a deterministic ranked query.
-    pub fn search(
-        &self,
-        query: &str,
-        filters: &SearchFilters,
-        limit: usize,
-    ) -> Vec<SearchResult> {
+    pub fn search(&self, query: &str, filters: &SearchFilters, limit: usize) -> Vec<SearchResult> {
         search_entities(self.entities.values(), query, filters, limit)
     }
 
@@ -295,9 +303,7 @@ fn levenshtein(a: &str, b: &str) -> usize {
         curr[0] = i + 1;
         for (j, cb) in b_chars.iter().enumerate() {
             let cost = if ca == *cb { 0 } else { 1 };
-            curr[j + 1] = (prev[j + 1] + 1)
-                .min(curr[j] + 1)
-                .min(prev[j] + cost);
+            curr[j + 1] = (prev[j + 1] + 1).min(curr[j] + 1).min(prev[j] + cost);
         }
         std::mem::swap(&mut prev, &mut curr);
     }

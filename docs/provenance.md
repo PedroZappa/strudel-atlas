@@ -49,7 +49,9 @@ Verification must never be implied merely because a record was ingested automati
 
 ### Implemented source and verification model
 
-Source metadata is represented by a `SourceRef` containing a validated lowercase dot-separated `source_id`. Full source metadata lives in the planned `sources/sources.json` catalog as `SourceRecord`, including name, URL, source type, publisher or project, upstream package, upstream version, retrieval details, license and attribution.
+Source metadata is represented by a `SourceRef` containing a validated lowercase dot-separated `source_id`. Full source metadata lives in the version-controlled `sources/sources.json` catalog as `SourceRecord`, including name, URL, source type, publisher or project, upstream package, upstream version, retrieval details, license and attribution.
+
+The catalog currently records the official generated reference, Mini-Notation and package documentation, the technical manuals, the Codeberg monorepo and pinned npm package manifests. Upstream Strudel sources are licensed `AGPL-3.0-or-later`; pin exact upstream versions when ingesting, because package versions differ across the monorepo.
 
 `VerificationStatus` is a strict snake_case enum with the following meanings:
 

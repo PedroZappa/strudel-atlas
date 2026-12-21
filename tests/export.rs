@@ -17,7 +17,13 @@ fn export_files_exist_and_valid() {
 fn export_reproducible() {
     let bin = env!("CARGO_BIN_EXE_atlas");
     let root = env!("CARGO_MANIFEST_DIR");
-    let a = Command::new(bin).args(["--root", root, "export", "--format", "compact-json"]).output().unwrap();
-    let b = Command::new(bin).args(["--root", root, "export", "--format", "compact-json"]).output().unwrap();
+    let a = Command::new(bin)
+        .args(["--root", root, "export", "--format", "compact-json"])
+        .output()
+        .unwrap();
+    let b = Command::new(bin)
+        .args(["--root", root, "export", "--format", "compact-json"])
+        .output()
+        .unwrap();
     assert_eq!(a.stdout, b.stdout);
 }

@@ -49,12 +49,16 @@ fn deserialize_entity(value: &Value) -> Result<Entity, String> {
         "method" => serde_json::from_value(value.clone())
             .map(Entity::Method)
             .map_err(|e| e.to_string()),
-        "mini_notation_operator" | "mini_notation_construct" => serde_json::from_value(value.clone())
-            .map(Entity::MiniNotation)
-            .map_err(|e| e.to_string()),
-        "package" | "module" | "protocol" | "output_backend" => serde_json::from_value(value.clone())
-            .map(Entity::Package)
-            .map_err(|e| e.to_string()),
+        "mini_notation_operator" | "mini_notation_construct" => {
+            serde_json::from_value(value.clone())
+                .map(Entity::MiniNotation)
+                .map_err(|e| e.to_string())
+        }
+        "package" | "module" | "protocol" | "output_backend" => {
+            serde_json::from_value(value.clone())
+                .map(Entity::Package)
+                .map_err(|e| e.to_string())
+        }
         "synthesizer" | "oscillator" | "instrument" | "sample" | "sample_bank" | "effect"
         | "filter" | "envelope" | "modulator" => serde_json::from_value(value.clone())
             .map(Entity::Audio)
@@ -95,10 +99,9 @@ fn collect_json_files(root: &Path) -> Vec<PathBuf> {
 fn dataset_validates() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let manifest_path = root.join("data/manifest.json");
-    let manifest: Value = serde_json::from_str(
-        &fs::read_to_string(&manifest_path).expect("read manifest"),
-    )
-    .expect("parse manifest");
+    let manifest: Value =
+        serde_json::from_str(&fs::read_to_string(&manifest_path).expect("read manifest"))
+            .expect("parse manifest");
 
     assert_eq!(manifest["schema_version"].as_str(), Some("1"));
 
@@ -107,7 +110,10 @@ fn dataset_validates() {
     let sources: Vec<SourceRecord> =
         serde_json::from_str(&fs::read_to_string(&sources_path).expect("read sources"))
             .expect("parse sources");
-    let source_ids: BTreeSet<String> = sources.iter().map(|s| s.source_id.as_str().to_string()).collect();
+    let source_ids: BTreeSet<String> = sources
+        .iter()
+        .map(|s| s.source_id.as_str().to_string())
+        .collect();
 
     // Manifest domains: warn on missing directories, but do not fail.
     let data_root = root.join(manifest["data_root"].as_str().unwrap_or("data"));
@@ -155,7 +161,10 @@ fn dataset_validates() {
         }
     }
 
-    assert!(errors.is_empty(), "entity deserialization errors: {errors:#?}");
+    assert!(
+        errors.is_empty(),
+        "entity deserialization errors: {errors:#?}"
+    );
 
     // ID uniqueness.
     let mut ids: HashMap<String, PathBuf> = HashMap::new();
@@ -201,11 +210,7 @@ fn dataset_validates() {
     for (file, entity) in &entities {
         if let Some(pkg) = &entity.common().package {
             if !package_keys.contains(pkg) {
-                errors.push(format!(
-                    "{}: unknown package owner {}",
-                    file.display(),
-                    pkg
-                ));
+                errors.push(format!("{}: unknown package owner {}", file.display(), pkg));
             }
         }
     }
