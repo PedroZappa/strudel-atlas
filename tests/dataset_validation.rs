@@ -233,3 +233,21 @@ fn promoted_live_docs_entities_have_resolvable_package_owners() {
 
     assert!(checked > 0, "no promoted live-docs entities found");
 }
+
+#[test]
+fn upstream_alias_collisions_remain_visible_warnings() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let atlas = strudel_atlas::Atlas::open(root).expect("canonical dataset");
+    let report = strudel_atlas::validation::validate_dataset(&atlas);
+
+    assert!(report.is_valid(), "dataset has errors: {:?}", report.errors);
+    for alias in ["density", "seg", "sparsity"] {
+        assert!(
+            report
+                .warnings
+                .iter()
+                .any(|warning| warning.contains(&format!("alias.collision: '{alias}'"))),
+            "missing expected upstream alias warning for {alias}"
+        );
+    }
+}

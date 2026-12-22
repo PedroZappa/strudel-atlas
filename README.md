@@ -149,9 +149,9 @@ Ingestion treats upstream content as untrusted: candidates are normalized and va
 ## Known limitations
 
 - Version-aware queries are not implemented; version strings are currently opaque metadata.
-- `atlas validate` now runs full dataset checks; three upstream aliases shared by a function and method of the same name are reported as warnings.
+- `atlas validate` runs full dataset checks; three upstream aliases shared by a function and method of the same name (`density`, `seg`, `sparsity`) are reported as expected warnings; see [validation.md](docs/validation.md).
 - Maintenance change detection compares canonical JSON values, not just IDs; if both sides are available, the crate packages offline with `cargo package --allow-dirty --offline`.
-- Thirteen entities absent from the latest upstream docs remain unchanged; their IDs are listed in [docs/roadmap.md](docs/roadmap.md).
+- Thirteen entities absent from the latest upstream docs remain `documentation_derived` with unknown version status; their IDs and rationale are in [provenance.md](docs/provenance.md) and [roadmap.md](docs/roadmap.md).
 - Search is local and deterministic (exact, alias, prefix, Levenshtein fuzzy, symbol, category, package, description and example matching). No embeddings, external search services or database backend are used.
 - Shell completions are generated but not installed automatically.
 

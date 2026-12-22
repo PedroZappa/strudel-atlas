@@ -67,6 +67,14 @@ All 18 catalog sources are `AGPL-3.0-or-later` with recorded attribution, matchi
 - `deprecated`: the entity is deprecated; this is a lifecycle state as well as a verification marker.
 - `unknown`: verification status cannot be determined.
 
+## Entities absent from the latest documentation extract
+
+Thirteen promoted entities are sourced only from `official.live-docs` (the earlier Strudel 1.2.5 live documentation extract) and do not appear in the newer pinned `official.live-docs-current` extract:
+
+`function.applygraduallowpass`, `function.euclidrot`, `function.exportcheckpoint`, `function.getallchanneldata`, `function.keydown`, `function.olaprocessor`, `function.randomsample`, `method.choose`, `method.cpm`, `method.fadetime`, `method.octave`, `method.panspan`, `method.pansplay`.
+
+These records remain `documentation_derived` with `version: null` and their original source reference. Absence from a documentation extract is not evidence of upstream removal or deprecation (`AGENTS.md` §7.2), so their status is left unchanged rather than fabricated. Verify against the upstream source repository before marking any of them deprecated or removing them.
+
 ## Discrepancies
 
 When official documentation and source code disagree:

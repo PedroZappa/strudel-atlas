@@ -34,7 +34,7 @@ None.
 
 ## Known limitations
 
-Thirteen promoted entities were absent from the latest upstream docs and were deliberately left untouched:
+Thirteen promoted entities were absent from the latest upstream docs and were deliberately left untouched; rationale and source details are in [provenance.md](provenance.md#entities-absent-from-the-latest-documentation-extract):
 
 `function.applygraduallowpass`, `function.euclidrot`, `function.exportcheckpoint`, `function.getallchanneldata`, `function.keydown`, `function.olaprocessor`, `function.randomsample`, `method.choose`, `method.cpm`, `method.fadetime`, `method.octave`, `method.panspan`, `method.pansplay`.
 
