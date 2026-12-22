@@ -19,8 +19,9 @@ path = "src/main.rs"
 
 [features]
 # Embed the committed dataset, source catalog and manifest as compile-time
-# constants. Consumers that ship a standalone binary can enable this instead
-# of reaching into the Atlas checkout at build time.
+# constants so the crate works offline without a runtime data root. Disable
+# default features for a minimal build that supplies its own dataset JSON.
+default = ["embedded-data"]
 embedded-data = []
 
 [dependencies]

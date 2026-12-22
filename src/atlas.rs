@@ -139,6 +139,34 @@ impl Atlas {
         Ok(Self::from_entities(entities))
     }
 
+    /// Build an in-memory Atlas with a source catalog and manifest.
+    ///
+    /// Accepts the JSON artifacts produced by `atlas export --format json`,
+    /// `--format sources` and the committed `data/manifest.json`. Like
+    /// [`Self::from_entities`], the instance has an empty root and no domain
+    /// index, but source and manifest queries are populated.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`AtlasError::Json`] when any of the three JSON inputs fails to
+    /// deserialize into its expected shape.
+    pub fn from_json_with_metadata(
+        json: &str,
+        sources_json: &str,
+        manifest_json: &str,
+    ) -> Result<Self, AtlasError> {
+        let entities: Vec<Entity> = serde_json::from_str(json)?;
+        let sources: Vec<SourceRecord> = serde_json::from_str(sources_json)?;
+        let manifest: Value = serde_json::from_str(manifest_json)?;
+        Ok(Self::from_parts(
+            PathBuf::new(),
+            manifest,
+            sources,
+            entities,
+            BTreeMap::new(),
+        ))
+    }
+
     fn from_parts(
         root: PathBuf,
         manifest: Value,

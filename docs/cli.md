@@ -97,3 +97,9 @@ Output must be usable in terminal workflows and automation.
 Do not implement shell completion for every shell immediately.
 
 Design the command structure so shell completion can be added later without restructuring the CLI.
+
+## Implemented data root behavior
+
+`atlas --root <PATH>` defaults to `.`. When `<PATH>` contains `data/` and `sources/`, commands load the directory-backed canonical dataset. When it does not, the CLI falls back to the embedded dataset, source catalog and manifest (built with the default `embedded-data` feature), so read-only commands such as `search`, `info`, `mini`, `package`, `related`, `examples`, `export`, `dataset info|stats` and `completions` work offline from any directory. `dataset info` reports `root: embedded` in that mode.
+
+Maintenance commands that need canonical files on disk (`validate`, `candidates`, `ingest`) reject the embedded fallback with a clear error asking for `--root <PATH>`.

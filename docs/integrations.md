@@ -156,7 +156,7 @@ The architecture must accommodate:
 
 MCP support is an external consumer, not a core requirement. The library must not depend on MCP.
 
-Implemented consumption contract: enable the `embedded-data` feature and use `embedded::DATASET_JSON`, `embedded::SOURCES_JSON`, `embedded::MANIFEST_JSON` or `embedded::open()`. These compile-time constants let a consumer build a standalone binary without an `include_str!` path into the Atlas checkout. `strudel-mcp` uses this contract.
+Implemented consumption contract: the `embedded-data` feature is enabled by default; use `embedded::DATASET_JSON`, `embedded::SOURCES_JSON`, `embedded::MANIFEST_JSON` or `embedded::open()` (which includes the source catalog and manifest). These compile-time constants let a consumer build a standalone binary without an `include_str!` path into the Atlas checkout. Set `default-features = false` to omit them. `strudel-mcp` uses this contract.
 
 ## Neovim integration contract
 

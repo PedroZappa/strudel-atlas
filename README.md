@@ -53,13 +53,13 @@ CLI command families: `search`, `info`, `mini`, `package`, `related`, `examples`
 
 ## Using the library
 
-From a crates.io dependency, enable `embedded-data` so the dataset, source
-catalog and manifest are compiled into your binary without needing a path into
-this checkout:
+The `embedded-data` feature is enabled by default, so a crates.io dependency
+compiles the dataset, source catalog and manifest into your binary without
+needing a path into this checkout:
 
 ```toml
 [dependencies]
-strudel-atlas = { version = "0.1", features = ["embedded-data"] }
+strudel-atlas = "0.1"
 ```
 
 ```rust
@@ -107,9 +107,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`Atlas::from_json(&text)` and `Atlas::from_entities(vec)` build the same lookup and search indexes from in-memory records; they have no source catalog, manifest or domain index. The `embedded-data` feature additionally exposes `embedded::DATASET_JSON`, `embedded::SOURCES_JSON` and `embedded::MANIFEST_JSON` for consumers that need provenance metadata alongside the dataset.
+`Atlas::from_json(&text)` and `Atlas::from_entities(vec)` build the same lookup and search indexes from in-memory records; they have no source catalog, manifest or domain index. `embedded::open()` uses `Atlas::from_json_with_metadata` so provenance and manifest queries work too, and `embedded::DATASET_JSON`, `embedded::SOURCES_JSON` and `embedded::MANIFEST_JSON` are available as constants. Set `default-features = false` to omit the embedded artifacts and supply your own dataset JSON.
 
-Installing the `atlas` CLI from crates.io does not place `data/` in the working directory. Pass `--root <PATH>` pointing to an Atlas checkout for directory-backed commands such as `validate` and `candidates`; read-only queries can use a generated `generated/dataset.json` through the library instead.
+The `atlas` CLI installed from crates.io works offline from any directory for read-only commands using the embedded dataset (`root: embedded` in `dataset info`). Directory-backed maintenance commands (`validate`, `candidates`, `ingest`) need `--root <PATH>` pointing to an Atlas checkout.
 
 `Atlas` also provides alias resolution (`resolve_alias`, `alias_targets`), filtered iteration (`by_type`, `by_package`, `by_category`, `by_tag`, `by_verification`, `by_domain`, `by_version`), and direct search helpers (`find_by_id`, `find_by_name`, `prefix_search`, `fuzzy_search`). Errors are explicit via `AtlasError`. See [docs/rust-api.md](docs/rust-api.md) for the API contract.
 

@@ -6,13 +6,15 @@
 #![deny(missing_docs)]
 #![deny(rustdoc::broken_intra_doc_links)]
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use clap::{CommandFactory, Parser, Subcommand, ValueEnum};
 use serde_json::json;
 
+#[cfg(feature = "embedded-data")]
+use strudel_atlas::embedded;
 use strudel_atlas::model::EntityType;
-use strudel_atlas::{Atlas, SearchFilters};
+use strudel_atlas::{Atlas, AtlasError, SearchFilters};
 
 #[derive(Parser)]
 #[command(name = "atlas", version, about = "Strudel Atlas reference CLI")]
@@ -124,13 +126,25 @@ fn main() {
         std::process::exit(0);
     }
 
-    let atlas = match Atlas::open(&cli.root) {
-        Ok(a) => a,
+    let (atlas, using_embedded) = match open_atlas(&cli.root) {
+        Ok(result) => result,
         Err(e) => {
             eprintln!("error: {e}");
             std::process::exit(1);
         }
     };
+
+    if using_embedded
+        && matches!(
+            cli.command,
+            Commands::Validate | Commands::Candidates { .. } | Commands::Ingest { .. }
+        )
+    {
+        eprintln!(
+            "error: this command requires a dataset root containing data/ and sources/ (pass --root <PATH>)"
+        );
+        std::process::exit(1);
+    }
 
     let code = match run(&atlas, &cli) {
         Ok(()) => 0,
@@ -140,6 +154,26 @@ fn main() {
         }
     };
     std::process::exit(code);
+}
+
+/// Open a directory-backed dataset, falling back to the embedded artifacts for
+/// read-only use when no `data/` directory is present.
+fn open_atlas(root: &Path) -> Result<(Atlas, bool), String> {
+    match Atlas::open(root) {
+        Ok(atlas) => Ok((atlas, false)),
+        Err(AtlasError::DatasetNotFound { .. }) => {
+            #[cfg(feature = "embedded-data")]
+            {
+                let atlas = embedded::open().map_err(|error| error.to_string())?;
+                Ok((atlas, true))
+            }
+            #[cfg(not(feature = "embedded-data"))]
+            {
+                Err(format!("dataset not found: {}", root.display()))
+            }
+        }
+        Err(error) => Err(error.to_string()),
+    }
 }
 
 fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
@@ -363,7 +397,12 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
         }
         Commands::Dataset { sub } => match sub {
             DatasetCmd::Info => {
-                println!("root: {}", atlas.root().display());
+                let root = if atlas.root().as_os_str().is_empty() {
+                    "embedded".to_string()
+                } else {
+                    atlas.root().display().to_string()
+                };
+                println!("root: {root}");
                 println!("entities: {}", atlas.len());
                 println!("sources: {}", atlas.sources().len());
                 Ok(())

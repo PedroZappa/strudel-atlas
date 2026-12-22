@@ -18,7 +18,7 @@ The canonical dataset has 652 entities across 11 domains from 18 recorded source
 
 ## Active work
 
-- [ ] Publish `0.1.0` to crates.io after license sign-off and maintainer authentication; see [ADR-0012](decisions/0012-crates-io-publication.md) and [workflow.md](workflow.md#publishing-to-cratesio).
+- [ ] Publish `0.1.0` to crates.io after maintainer authentication; release choice and license sign-off are recorded in [ADR-0012](decisions/0012-crates-io-publication.md) and [provenance.md](provenance.md). See [workflow.md](workflow.md#publishing-to-cratesio).
 
 ## Blocked / awaiting owner
 
@@ -27,7 +27,6 @@ None.
 ## Deferred work
 
 - **Version-aware queries.** Version strings are stored but not queryable. Reason: no consumer requires version-specific answers yet. Trigger: a concrete version-compatibility query from an integration.
-- **Packaged dataset loading.** `Atlas::from_json` covers embedded datasets; bundling a dataset inside the crate remains deferred. Reason: consumers can embed `generated/dataset.json` themselves. Trigger: a distribution requirement that needs a self-contained crate.
 - **Embeddings, vector search and external search services.** Reason: deterministic local search is sufficient. Trigger: measured failure of deterministic search on a larger dataset.
 - **Database backends.** Reason: the canonical store is file-based. Trigger: a scale or concurrency requirement files cannot satisfy.
 - **MCP or local-service dependency in the core.** Reason: integrations stay outside Atlas. Trigger: none; this would require an explicit specification change.
