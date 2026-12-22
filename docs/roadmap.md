@@ -18,7 +18,7 @@ The canonical dataset has 652 entities across 11 domains from 18 recorded source
 
 ## Active work
 
-- [ ] Publish `0.1.0` to crates.io after maintainer authentication; release choice and license sign-off are recorded in [ADR-0012](decisions/0012-crates-io-publication.md) and [provenance.md](provenance.md). See [workflow.md](workflow.md#publishing-to-cratesio).
+No active implementation item. The next decisions and deferred items are listed below.
 
 ## Blocked / awaiting owner
 
@@ -51,3 +51,4 @@ Thirteen promoted entities were absent from the latest upstream docs and were de
 | A-04 — latest docs refresh | 2026-12-21 | 45 new entities and 501 field updates; 652-entity dataset |
 | A-05 — credited upstream prose | 2026-12-21 | 501 records with bounded prose/examples and `attribution`; [provenance.md](provenance.md) |
 | A-06 — validation and release prep | 2026-12-21 | `search --type`, full `validate` ([validation.md](validation.md)), content change detection ([maintenance.md](maintenance.md)); crates.io metadata and package dry run |
+| R-01 — crates.io 0.1.0 release | 2026-12-22 | Published `strudel-atlas 0.1.0` with default `embedded-data` and CLI fallback; [ADR-0012](decisions/0012-crates-io-publication.md) |
