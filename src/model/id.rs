@@ -7,26 +7,42 @@ use super::common::EntityType;
 /// Failure modes for canonical entity identifier validation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum EntityIdError {
+    /// The identifier is empty.
     Empty,
+    /// The identifier has fewer than two dot-separated segments.
     TooShort,
+    /// A dot-separated segment is empty.
     EmptySegment {
+        /// Zero-based index of the offending dot-separated segment.
         index: usize,
     },
+    /// A segment does not start with a lowercase ASCII letter.
     InvalidSegmentStart {
+        /// Zero-based index of the offending dot-separated segment.
         index: usize,
     },
+    /// A segment contains a character outside the allowed set.
     InvalidCharacter {
+        /// Zero-based index of the offending dot-separated segment.
         index: usize,
+        /// The offending character.
         character: char,
     },
+    /// A segment has an invalid leading, trailing or doubled hyphen.
     InvalidHyphen {
+        /// Zero-based index of the offending dot-separated segment.
         index: usize,
     },
+    /// The identifier has a prefix but no local name.
     MissingLocalName {
+        /// The expected prefix.
         expected: &'static str,
     },
+    /// The identifier prefix does not match the entity type.
     PrefixMismatch {
+        /// The expected prefix.
         expected: &'static str,
+        /// The prefix found in the identifier.
         actual: String,
     },
 }
@@ -99,6 +115,10 @@ pub struct EntityId(String);
 
 impl EntityId {
     /// Validate and wrap an identifier.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`EntityIdError`] when the syntax is invalid.
     pub fn new(id: impl Into<String>) -> Result<Self, EntityIdError> {
         let id = id.into();
         validate_syntax(&id)?;
@@ -160,6 +180,11 @@ impl EntityId {
     }
 
     /// Validate both the ID syntax and its compatibility with an entity type.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`EntityIdError`] when the syntax is invalid, the required prefix
+    /// is absent, or the prefix does not match `entity_type`.
     pub fn validate_with_type(id: &str, entity_type: EntityType) -> Result<(), EntityIdError> {
         let candidate = Self::new(id)?;
         let expected = Self::prefix_for(entity_type);

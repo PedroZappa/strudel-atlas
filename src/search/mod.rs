@@ -7,19 +7,30 @@ use crate::model::{Entity, EntityCommon, EntityType, VerificationStatus};
 /// Kind of match that produced a search result.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum MatchType {
+    /// Exact canonical ID match.
     ExactId,
+    /// Exact canonical name match.
     ExactName,
+    /// Exact alias match.
     ExactAlias,
+    /// ID or name prefix match.
     Prefix,
+    /// Approximate spelling match.
     Fuzzy,
+    /// Exact Mini-Notation symbol match.
     Symbol,
+    /// Category text match.
     Category,
+    /// Package text match.
     Package,
+    /// Description text match.
     Description,
+    /// Example code text match.
     Example,
 }
 
 impl MatchType {
+    /// Deterministic rank priority; lower values rank earlier.
     pub fn priority(self) -> u8 {
         match self {
             MatchType::ExactId => 0,
@@ -39,24 +50,38 @@ impl MatchType {
 /// Optional filters applied to a search.
 #[derive(Debug, Clone, Default)]
 pub struct SearchFilters {
+    /// Restrict results to this entity type.
     pub entity_type: Option<EntityType>,
+    /// Restrict results to this category (case-insensitive).
     pub category: Option<String>,
+    /// Restrict results to this package.
     pub package: Option<String>,
+    /// Restrict results to this tag (case-insensitive).
     pub tag: Option<String>,
+    /// Restrict results to this verification status.
     pub verification: Option<VerificationStatus>,
 }
 
 /// A single search result.
 #[derive(Debug, Clone)]
 pub struct SearchResult {
+    /// Canonical ID of the matched entity.
     pub entity_id: String,
+    /// Canonical display name.
     pub name: String,
+    /// Entity type of the matched record.
     pub entity_type: EntityType,
+    /// Short description, if available.
     pub description: Option<String>,
+    /// Best match kind that produced this result.
     pub match_type: MatchType,
+    /// Deterministic match score; higher is stronger within a match type.
     pub score: i32,
+    /// First category label, if present.
     pub category: Option<String>,
+    /// Owning package, if known.
     pub package: Option<String>,
+    /// Verification status of the matched entity.
     pub verification: VerificationStatus,
 }
 

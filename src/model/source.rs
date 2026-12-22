@@ -35,6 +35,11 @@ impl Error for SourceIdError {}
 
 impl SourceId {
     /// Validate and wrap a source identifier.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`SourceIdError`] when the identifier fails canonical ID syntax
+    /// validation.
     pub fn new(id: impl Into<String>) -> Result<Self, SourceIdError> {
         let id = id.into();
         EntityId::new(id.clone()).map_err(SourceIdError)?;
@@ -83,14 +88,23 @@ impl<'de> Deserialize<'de> for SourceId {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum SourceType {
+    /// Official Strudel reference documentation.
     OfficialReference,
+    /// Official tutorial.
     OfficialTutorial,
+    /// Official workshop material.
     OfficialWorkshop,
+    /// Upstream source code.
     UpstreamSourceCode,
+    /// Package manifest or metadata.
     PackageManifest,
+    /// Official source repository.
     OfficialRepository,
+    /// Community-authored documentation.
     CommunityDocumentation,
+    /// Third-party documentation.
     ThirdPartyDocumentation,
+    /// Atlas-authored explanation.
     ProjectAuthoredExplanation,
 }
 
@@ -98,6 +112,7 @@ pub enum SourceType {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct SourceRef {
+    /// Identifier of the entry in the source catalog.
     pub source_id: SourceId,
 }
 
@@ -105,31 +120,44 @@ pub struct SourceRef {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RetrievalInfo {
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// Retrieval date, or null when unknown.
     pub retrieved_at: Option<String>,
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// Retrieval method, or null when unknown.
     pub method: Option<String>,
 }
 
 /// Full source record stored in the source catalog.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SourceRecord {
+    /// Stable source identifier.
     pub source_id: SourceId,
+    /// Human-readable source name.
     pub name: String,
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// Source URL, or null when unavailable.
     pub url: Option<String>,
+    /// Provenance category of the source.
     pub source_type: SourceType,
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// Publishing project or organization, or null.
     pub publisher_or_project: Option<String>,
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// Upstream npm package, or null.
     pub upstream_package: Option<String>,
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// Upstream package version, or null.
     pub upstream_version: Option<String>,
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// Retrieval details, if recorded.
     pub retrieval: Option<RetrievalInfo>,
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// License of the upstream source, or null.
     pub license: Option<String>,
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// Required attribution text, or null.
     pub attribution: Option<String>,
+    /// Canonical schema version used by this record.
     pub schema_version: String,
 }
 

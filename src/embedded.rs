@@ -18,6 +18,10 @@ pub const SOURCES_JSON: &str = include_str!("../sources/sources.json");
 pub const MANIFEST_JSON: &str = include_str!("../data/manifest.json");
 
 /// Open an Atlas directly from the embedded entity array.
+///
+/// # Errors
+///
+/// Returns [`AtlasError::Json`] if the embedded artifact fails to deserialize.
 pub fn open() -> Result<Atlas, AtlasError> {
     Atlas::from_json(DATASET_JSON)
 }

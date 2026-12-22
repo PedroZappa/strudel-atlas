@@ -49,7 +49,7 @@ D = $(shell tput sgr0 2>/dev/null)
 _SUCCESS = [$(GRN)SUCCESS$(D)]
 _INFO    = [$(BLU)INFO$(D)]
 
-.PHONY: all build check test fmt fmt-check lint doc generate clean verify ci docs help
+.PHONY: all build check test fmt fmt-check lint doc doc-check generate clean verify ci docs help
 
 #==============================================================================#
 #                                  RULES                                       #
@@ -95,7 +95,12 @@ lint:	## Run Clippy lints and treat warnings as errors
 
 ##@ Verification ✅
 
-verify: fmt-check lint check test	## Run formatting, lint, type-check, and test gates
+doc-check:	## Build API docs with warnings and broken links treated as errors
+	@echo "$(YEL)Checking documentation...$(D)"
+	@RUSTDOCFLAGS="-D warnings -D rustdoc::broken_intra_doc_links" $(CARGO) doc --no-deps $(CARGO_BUILD_FLAGS) --all-features
+	@echo "$(YEL)* $(_SUCCESS) Documentation checks completed$(D)"
+
+verify: fmt-check lint check test doc-check	## Run formatting, lint, type-check, test, and doc gates
 
 ci: verify	## Run the CI gate locally
 

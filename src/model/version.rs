@@ -11,25 +11,32 @@ pub type VersionString = String;
 /// A signature change associated with a version.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct SignatureChange {
+    /// Version in which the signature changed.
     pub version: VersionString,
     #[serde(default)]
+    /// Signature valid in this version, if recorded.
     pub signature: Option<String>,
     #[serde(default)]
+    /// Description of the change, if recorded.
     pub description: Option<String>,
 }
 
 /// A behavior change associated with a version.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct BehaviorChange {
+    /// Version in which the behavior changed.
     pub version: VersionString,
+    /// Description of the behavior change.
     pub description: String,
 }
 
 /// Compatibility information for a specific version.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct CompatibilityInfo {
+    /// Version covered by this note.
     pub version: VersionString,
     #[serde(default)]
+    /// Compatibility note, if available.
     pub description: Option<String>,
 }
 
@@ -40,18 +47,25 @@ pub struct CompatibilityInfo {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct VersionMetadata {
     #[serde(default)]
+    /// Version in which the entity was introduced, if known.
     pub introduced_in: Option<VersionString>,
     #[serde(default)]
+    /// Version in which the entity was deprecated, if known.
     pub deprecated_in: Option<VersionString>,
     #[serde(default)]
+    /// Version in which the entity was removed, if known.
     pub removed_in: Option<VersionString>,
     #[serde(default)]
+    /// Signature changes recorded per version.
     pub signature_changes: Vec<SignatureChange>,
     #[serde(default)]
+    /// Behavior changes recorded per version.
     pub behavior_changes: Vec<BehaviorChange>,
     #[serde(default)]
+    /// Version-specific compatibility notes.
     pub compatibility: Vec<CompatibilityInfo>,
     #[serde(default)]
+    /// Version-specific examples.
     pub examples: Vec<Example>,
 }
 

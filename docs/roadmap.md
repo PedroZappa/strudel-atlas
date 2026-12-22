@@ -14,15 +14,15 @@ Short index of active and blocked work. The authoritative specification is [`../
 
 Phases 0–10 and 12–16 are complete; see the [archive](roadmap-archive.md). Phase 11 (external integrations) was intentionally deferred: integrations are owned by consumer projects, not Atlas core.
 
-The canonical dataset has 652 entities across 11 domains from 18 recorded sources; entity records are `documentation_derived`, while pinned package records for `superdough` and `pattern` are `source_verified`. The 514 candidates from the pinned JSDoc extract were promoted with `atlas candidates promote --apply` after validation, and 501 records were later refreshed with bounded upstream prose and examples carrying per-entity attribution. `candidates/` is now empty. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy, type-check and 81 tests). `atlas validate` runs full dataset checks with zero errors, and `cargo package --allow-dirty --offline` verifies the crate for publication.
+The canonical dataset has 652 entities across 11 domains from 18 recorded sources; entity records are `documentation_derived`, while pinned package records for `superdough` and `pattern` are `source_verified`. The 514 candidates from the pinned JSDoc extract were promoted with `atlas candidates promote --apply` after validation, and 501 records were later refreshed with bounded upstream prose and examples carrying per-entity attribution. `candidates/` is now empty. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy including `missing_docs` and `missing_errors_doc`, type-check, tests and strict rustdoc). `atlas validate` runs full dataset checks with zero errors, and `cargo publish --dry-run` verifies the crate for publication.
 
 ## Active work
 
-No active implementation item. The next decisions and deferred items are listed below.
+- [ ] Publish `0.1.0` to crates.io after license sign-off and maintainer authentication; see [ADR-0012](decisions/0012-crates-io-publication.md) and [workflow.md](workflow.md#publishing-to-cratesio).
 
 ## Blocked / awaiting owner
 
-- [ ] Release choice for external consumers: publish Atlas or vendor it (MCP D-03).
+None.
 
 ## Deferred work
 
@@ -38,8 +38,6 @@ No active implementation item. The next decisions and deferred items are listed 
 Thirteen promoted entities were absent from the latest upstream docs and were deliberately left untouched:
 
 `function.applygraduallowpass`, `function.euclidrot`, `function.exportcheckpoint`, `function.getallchanneldata`, `function.keydown`, `function.olaprocessor`, `function.randomsample`, `method.choose`, `method.cpm`, `method.fadetime`, `method.octave`, `method.panspan`, `method.pansplay`.
-
-`cargo package --allow-dirty --offline` succeeds, but the lockfile contains yanked `serde 1.0.229` entries; updating them needs explicit approval.
 
 ## Completed
 

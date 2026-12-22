@@ -1,3 +1,11 @@
+//! Command-line interface for the Strudel Atlas reference knowledge base.
+//!
+//! The `atlas` binary consumes the public `strudel_atlas` library API. It
+//! operates offline against a local dataset root (`--root`, default `.`).
+
+#![deny(missing_docs)]
+#![deny(rustdoc::broken_intra_doc_links)]
+
 use std::path::PathBuf;
 
 use clap::{CommandFactory, Parser, Subcommand, ValueEnum};

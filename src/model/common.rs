@@ -11,45 +11,85 @@ use super::version::VersionMetadata;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum EntityType {
+    /// Global or standalone Strudel function.
     Function,
+    /// Pattern method invoked with dot syntax.
     Method,
+    /// Language-level syntax construct.
     SyntaxConstruct,
+    /// Language operator.
     Operator,
+    /// Named function or method parameter.
     Parameter,
+    /// Language or value type.
     Type,
+    /// Composable expression form.
     Expression,
+    /// General language feature.
     LanguageFeature,
+    /// Mini-Notation operator with symbolic syntax.
     MiniNotationOperator,
+    /// Mini-Notation structural construct.
     MiniNotationConstruct,
+    /// Operation on patterns.
     PatternOperation,
+    /// Transformation applied to patterns.
     PatternTransformation,
+    /// Timing or rhythm construct.
     TimingConstruct,
+    /// Conditional construct.
     ConditionalConstruct,
+    /// Ecosystem package.
     Package,
+    /// Package module.
     Module,
+    /// Integration between ecosystem components.
     Integration,
+    /// Communication or interchange protocol.
     Protocol,
+    /// Audio or visual output backend.
     OutputBackend,
+    /// Sound synthesizer.
     Synthesizer,
+    /// Waveform oscillator.
     Oscillator,
+    /// Playable instrument definition.
     Instrument,
+    /// Individual audio sample.
     Sample,
+    /// Collection of audio samples.
     SampleBank,
+    /// Audio effect.
     Effect,
+    /// Signal filter.
     Filter,
+    /// Amplitude or modulation envelope.
     Envelope,
+    /// Modulation source or unit.
     Modulator,
+    /// Musical note.
     Note,
+    /// Musical scale.
     Scale,
+    /// Musical chord.
     Chord,
+    /// Musical interval.
     Interval,
+    /// Chord voicing.
     Voicing,
+    /// Tuning system.
     TuningSystem,
+    /// Conceptual reference entry.
     Concept,
+    /// Compositional or technical technique.
     Technique,
+    /// Practical compositional recipe.
     Recipe,
+    /// Standalone code example.
     Example,
+    /// Tutorial entry.
     Tutorial,
+    /// Development or composition workflow.
     Workflow,
 }
 
@@ -57,12 +97,19 @@ pub enum EntityType {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum VerificationStatus {
+    /// Independently verified against authoritative sources.
     Verified,
+    /// Derived from official documentation without independent verification.
     DocumentationDerived,
+    /// Verified directly against upstream source code.
     SourceVerified,
+    /// Only part of the record has been verified.
     PartiallyVerified,
+    /// Not yet verified.
     Unverified,
+    /// Known to be deprecated upstream.
     Deprecated,
+    /// Verification state is unknown.
     Unknown,
 }
 
@@ -73,19 +120,33 @@ pub enum VerificationStatus {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum RelationshipType {
+    /// General association; cycles are permitted.
     RelatedTo,
+    /// Target is the canonical entity for this alias.
     AliasOf,
+    /// Entity belongs to the target package.
     BelongsToPackage,
+    /// Entity uses the target; cycles are permitted.
     Uses,
+    /// Entity requires the target; cycles are permitted.
     Requires,
+    /// Entity extends the target.
     Extends,
+    /// Entity implements the target concept.
     ImplementsConcept,
+    /// Syntax constructs the target entity.
     SyntaxFor,
+    /// Syntax is parsed as the target construct.
     ParsedAs,
+    /// Record is an example of the target entity.
     ExampleOf,
+    /// Entity replaces the target.
     ReplacementFor,
+    /// Entity is deprecated in favor of the target.
     DeprecatedInFavorOf,
+    /// Entity was introduced in the target version.
     IntroducedInVersion,
+    /// Entity was removed in the target version.
     RemovedInVersion,
 }
 
@@ -107,7 +168,9 @@ impl RelationshipType {
 /// the validation model.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RelationshipRef {
+    /// Typed relationship to the target entity.
     pub relation: RelationshipType,
+    /// Canonical ID of the related entity.
     pub target: String,
 }
 
@@ -121,26 +184,40 @@ pub struct RelationshipRef {
 /// are rejected during deserialization.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct EntityCommon {
+    /// Validated canonical entity ID.
     pub id: EntityId,
+    /// Declared entity kind; determines the required ID prefix.
     pub entity_type: EntityType,
+    /// Canonical display name.
     pub name: String,
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// Short reference description, or null when unavailable.
     pub description: Option<String>,
     /// Credit for externally sourced prose or examples, when applicable.
     #[serde(default)]
     pub attribution: Option<String>,
+    /// Alternative names that resolve to this entity.
     pub aliases: Vec<String>,
+    /// Category labels used for grouping and filtering.
     pub categories: Vec<String>,
+    /// Free-form tags used for filtering.
     pub tags: Vec<String>,
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// Owning package name, or null when unknown.
     pub package: Option<String>,
+    /// Source references supporting this record.
     pub sources: Vec<SourceRef>,
+    /// Typed relationships to other canonical entities.
     pub relationships: Vec<RelationshipRef>,
+    /// Honesty level of the record's information.
     pub verification: VerificationStatus,
     #[serde(deserialize_with = "deserialize_required_option")]
+    /// Opaque upstream version string, or null when unknown.
     pub version: Option<String>,
     #[serde(default)]
+    /// Version lifecycle and change metadata.
     pub version_metadata: VersionMetadata,
+    /// Canonical schema version used by this record.
     pub schema_version: String,
 }
 

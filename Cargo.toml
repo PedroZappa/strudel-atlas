@@ -2,11 +2,13 @@
 name = "strudel-atlas"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
 description = "Structured, version-aware reference knowledge for the Strudel ecosystem"
 authors = ["Zedro <45104292+PedroZappa@users.noreply.github.com>"]
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/PedroZappa/strudel-atlas"
 homepage = "https://strudel.cc/"
+documentation = "https://docs.rs/strudel-atlas"
 readme = "README.md"
 keywords = ["strudel", "livecoding", "reference", "music"]
 categories = ["command-line-utilities", "development-tools"]

@@ -53,6 +53,39 @@ CLI command families: `search`, `info`, `mini`, `package`, `related`, `examples`
 
 ## Using the library
 
+From a crates.io dependency, enable `embedded-data` so the dataset, source
+catalog and manifest are compiled into your binary without needing a path into
+this checkout:
+
+```toml
+[dependencies]
+strudel-atlas = { version = "0.1", features = ["embedded-data"] }
+```
+
+```rust
+use strudel_atlas::{SearchFilters, embedded};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let atlas = embedded::open()?;
+
+    let entity = atlas.get("function.jux").expect("known entity");
+    println!("{}: {}", entity.id(), entity.common().name);
+
+    for result in atlas.search("jux", &SearchFilters::default(), 20) {
+        println!("{} ({:?})", result.entity_id, result.match_type);
+    }
+
+    for (rel, target) in atlas.related("function.jux") {
+        println!("{:?} -> {}", rel.relation, target.id());
+    }
+
+    Ok(())
+}
+```
+
+When working inside an Atlas checkout (or another directory containing `data/`
+and `sources/`), `Atlas::open(".")` loads the canonical files directly:
+
 ```rust
 use strudel_atlas::{Atlas, SearchFilters};
 
@@ -74,7 +107,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-For consumers that embed the generated dataset instead of shipping a data directory, `Atlas::from_json(&text)` and `Atlas::from_entities(vec)` build the same lookup and search indexes in memory. Such instances have no source catalog or domain index.
+`Atlas::from_json(&text)` and `Atlas::from_entities(vec)` build the same lookup and search indexes from in-memory records; they have no source catalog, manifest or domain index. The `embedded-data` feature additionally exposes `embedded::DATASET_JSON`, `embedded::SOURCES_JSON` and `embedded::MANIFEST_JSON` for consumers that need provenance metadata alongside the dataset.
+
+Installing the `atlas` CLI from crates.io does not place `data/` in the working directory. Pass `--root <PATH>` pointing to an Atlas checkout for directory-backed commands such as `validate` and `candidates`; read-only queries can use a generated `generated/dataset.json` through the library instead.
 
 `Atlas` also provides alias resolution (`resolve_alias`, `alias_targets`), filtered iteration (`by_type`, `by_package`, `by_category`, `by_tag`, `by_verification`, `by_domain`, `by_version`), and direct search helpers (`find_by_id`, `find_by_name`, `prefix_search`, `fuzzy_search`). Errors are explicit via `AtlasError`. See [docs/rust-api.md](docs/rust-api.md) for the API contract.
 
@@ -104,8 +139,9 @@ make help        # list all targets
 make check       # cargo check
 make test        # cargo test
 make generate    # regenerate committed exports from data/ and sources/
-make verify      # fmt-check, lint, check, test
+make verify      # fmt-check, lint, check, test, doc-check
 make doc         # build Rust API docs
+make doc-check   # build API docs with warnings and broken links as errors
 ```
 
 Ingestion treats upstream content as untrusted: candidates are normalized and validated before promotion, provenance is preserved, upstream prose and examples are credited on each record, and examples are displayed but never executed. Verification values are recorded honestly (for example, `documentation_derived` is not presented as independently verified). Candidate review is a manual task; `atlas candidates promote` is a dry run by default and only writes to `data/` with `--apply`. See [docs/ingestion.md](docs/ingestion.md), [docs/provenance.md](docs/provenance.md) and [docs/validation.md](docs/validation.md).

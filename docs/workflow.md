@@ -115,3 +115,16 @@ For reference data:
 - Verification status is honest.
 - Version information is not fabricated.
 - Examples are correct or clearly marked unverified.
+
+## Publishing to crates.io
+
+Publishing is a maintainer-only operation and requires an explicit release decision (see `docs/roadmap.md`).
+
+1. Confirm `Cargo.toml` metadata (`name`, `version`, `description`, `license`, `repository`, `documentation`, `readme`, `keywords`, `categories`) and that `LICENSE` matches the declared SPDX license.
+2. Confirm redistribution rights and attribution for bundled upstream source excerpts in `sources/` and credited entity prose/examples (`docs/provenance.md`).
+3. Run the full gate: `make verify`, `cargo test --all-features`, and `cargo run -- validate`.
+4. Verify the package: `cargo publish --dry-run` (checks packaging, metadata and a clean verification build).
+5. Authenticate with `cargo login <token>` using a crates.io token with publish permission.
+6. Run `cargo publish`. Publishing a version is irreversible: the same `version` cannot be re-uploaded, so bump `Cargo.toml` before a subsequent release.
+
+Consumers of the published crate should use `features = ["embedded-data"]` and `embedded::open()` rather than `Atlas::open(".")`, which expects a checkout with `data/` and `sources/` in the working directory. The `atlas` binary installed from crates.io needs `--root <PATH>` for directory-backed commands.

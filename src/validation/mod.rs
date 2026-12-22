@@ -15,13 +15,18 @@ use crate::Atlas;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ValidationReport {
+    /// Number of loaded canonical entities.
     pub entities: usize,
+    /// Number of source catalog records.
     pub sources: usize,
+    /// Errors that prevent dataset publication.
     pub errors: Vec<String>,
+    /// Non-blocking warnings.
     pub warnings: Vec<String>,
 }
 
 impl ValidationReport {
+    /// Whether the report contains no errors.
     pub fn is_valid(&self) -> bool {
         self.errors.is_empty()
     }

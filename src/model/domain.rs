@@ -7,11 +7,17 @@ use super::common::{EntityCommon, VerificationStatus};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum InvocationKind {
+    /// Callable as a global function.
     GlobalFunction,
+    /// Callable as a method on a pattern.
     PatternMethod,
+    /// Alias for another function.
     FunctionAlias,
+    /// Takes or returns other functions.
     HigherOrderFunction,
+    /// Applies control parameters to a pattern.
     ControlFunction,
+    /// Available only in a specific runtime.
     RuntimeSpecificFunction,
 }
 
@@ -19,8 +25,11 @@ pub enum InvocationKind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Associativity {
+    /// Groups left-to-right.
     Left,
+    /// Groups right-to-left.
     Right,
+    /// Has no defined associativity.
     NonAssociative,
 }
 
@@ -28,9 +37,13 @@ pub enum Associativity {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum MaintenanceStatus {
+    /// Actively developed.
     Active,
+    /// Maintained without active feature work.
     Maintained,
+    /// Deprecated upstream.
     Deprecated,
+    /// Maintenance status is unknown.
     Unknown,
 }
 
@@ -38,33 +51,46 @@ pub enum MaintenanceStatus {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Complexity {
+    /// Suitable for newcomers.
     Beginner,
+    /// Requires familiarity with core concepts.
     Intermediate,
+    /// Requires substantial Strudel experience.
     Advanced,
 }
 
 /// Parameter definition shared by callable and audio entities.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Parameter {
+    /// Parameter name.
     pub name: String,
+    /// Domain-specific or primitive parameter type expression.
     pub parameter_type: String,
     #[serde(default)]
+    /// Parameter description, or null when unavailable.
     pub description: Option<String>,
+    /// Whether the parameter must be supplied.
     pub required: bool,
     #[serde(default)]
+    /// Default JSON value, or null when there is none.
     pub default: Option<Value>,
     #[serde(default)]
+    /// Whether the parameter accepts a pattern, or null when unknown.
     pub pattern_compatible: Option<bool>,
     #[serde(default)]
+    /// Units for numeric values, if applicable.
     pub units: Option<String>,
     #[serde(default)]
+    /// Example values for the parameter.
     pub examples: Vec<String>,
 }
 
 /// Explicit mapping from a parser-specific node to Atlas syntax metadata.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ParserMapping {
+    /// Name of the parser or grammar.
     pub parser: String,
+    /// Parser-specific node type name.
     pub node_type: String,
 }
 
@@ -72,27 +98,37 @@ pub struct ParserMapping {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Example {
     #[serde(default)]
+    /// Optional example title.
     pub name: Option<String>,
+    /// Strudel code snippet.
     pub code: String,
     #[serde(default)]
+    /// Explanation of the example, or null.
     pub description: Option<String>,
     #[serde(default)]
+    /// Verification status of the example, if recorded.
     pub verification: Option<VerificationStatus>,
 }
 
 /// Fields shared by function and method records.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct FunctionDetails {
+    /// How the callable is invoked.
     pub invocation: InvocationKind,
     #[serde(default)]
+    /// Canonical call signature, if known.
     pub signature: Option<String>,
     #[serde(default)]
+    /// Ordered parameter definitions.
     pub parameters: Vec<Parameter>,
     #[serde(default)]
+    /// Description of the return value, if known.
     pub returns: Option<String>,
     #[serde(default)]
+    /// Constraints on arguments or behavior.
     pub constraints: Vec<String>,
     #[serde(default)]
+    /// API examples for this callable.
     pub examples: Vec<Example>,
 }
 
@@ -100,8 +136,10 @@ pub struct FunctionDetails {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct FunctionEntity {
     #[serde(flatten)]
+    /// Shared metadata for the entity.
     pub common: EntityCommon,
     #[serde(flatten)]
+    /// Domain-specific details for the entity.
     pub details: FunctionDetails,
 }
 
@@ -109,8 +147,10 @@ pub struct FunctionEntity {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MethodEntity {
     #[serde(flatten)]
+    /// Shared metadata for the entity.
     pub common: EntityCommon,
     #[serde(flatten)]
+    /// Domain-specific details for the entity.
     pub details: FunctionDetails,
 }
 
@@ -118,25 +158,36 @@ pub struct MethodEntity {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MiniNotationEntity {
     #[serde(flatten)]
+    /// Shared metadata for the entity.
     pub common: EntityCommon,
+    /// Symbol or textual Mini-Notation syntax.
     pub symbol: String,
     #[serde(default)]
+    /// Extended semantic description, if available.
     pub semantics: Option<String>,
     #[serde(default)]
+    /// Rules governing valid operands.
     pub operand_rules: Vec<String>,
     #[serde(default)]
+    /// Usage constraints.
     pub constraints: Vec<String>,
     #[serde(default)]
+    /// Rules for nesting this construct.
     pub nesting_rules: Option<String>,
     #[serde(default)]
+    /// Optional numeric operator precedence level.
     pub precedence: Option<u32>,
     #[serde(default)]
+    /// Operator associativity, if defined.
     pub associativity: Option<Associativity>,
     #[serde(default)]
+    /// Explicit parser node mappings.
     pub parser_mappings: Vec<ParserMapping>,
     #[serde(default)]
+    /// Mapping to the parser's AST representation, if known.
     pub ast_mapping: Option<String>,
     #[serde(default)]
+    /// Mini-Notation examples.
     pub examples: Vec<Example>,
 }
 
@@ -144,21 +195,30 @@ pub struct MiniNotationEntity {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PackageEntity {
     #[serde(flatten)]
+    /// Shared metadata for the entity.
     pub common: EntityCommon,
+    /// Canonical upstream package identifier.
     pub package_id: String,
     #[serde(default)]
+    /// Recorded upstream package version, if known.
     pub upstream_version: Option<String>,
     #[serde(default)]
+    /// Package responsibility in the ecosystem.
     pub responsibility: Option<String>,
     #[serde(default)]
+    /// Upstream repository URL, if known.
     pub repository: Option<String>,
     #[serde(default)]
+    /// Package dependencies.
     pub dependencies: Vec<String>,
     #[serde(default)]
+    /// Verified exports, if recorded.
     pub exports: Vec<String>,
     #[serde(default)]
+    /// Documentation links.
     pub documentation: Vec<String>,
     #[serde(default)]
+    /// Recorded maintenance status, if known.
     pub maintenance_status: Option<MaintenanceStatus>,
 }
 
@@ -166,20 +226,28 @@ pub struct PackageEntity {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct AudioEntity {
     #[serde(flatten)]
+    /// Shared metadata for the entity.
     pub common: EntityCommon,
     #[serde(default)]
+    /// Audio signal domain, if applicable.
     pub audio_domain: Option<String>,
     #[serde(default)]
+    /// Control domain, if applicable.
     pub control_domain: Option<String>,
     #[serde(default)]
+    /// Description of signal behavior.
     pub signal_behavior: Option<String>,
     #[serde(default)]
+    /// Routing destinations or signal paths.
     pub routing: Vec<String>,
     #[serde(default)]
+    /// Audio dependencies.
     pub dependencies: Vec<String>,
     #[serde(default)]
+    /// Audio parameter definitions.
     pub parameters: Vec<Parameter>,
     #[serde(default)]
+    /// Usage examples.
     pub examples: Vec<Example>,
 }
 
@@ -187,18 +255,25 @@ pub struct AudioEntity {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MusicTheoryEntity {
     #[serde(flatten)]
+    /// Shared metadata for the entity.
     pub common: EntityCommon,
     #[serde(default)]
+    /// Music-theory subdomain, if applicable.
     pub theory_domain: Option<String>,
     #[serde(default)]
+    /// Notes belonging to this entity.
     pub notes: Vec<String>,
     #[serde(default)]
+    /// Intervals belonging to this entity.
     pub intervals: Vec<String>,
     #[serde(default)]
+    /// Tuning information, if known.
     pub tuning: Option<String>,
     #[serde(default)]
+    /// Canonical IDs of related entities.
     pub related_entities: Vec<String>,
     #[serde(default)]
+    /// Usage examples.
     pub examples: Vec<Example>,
 }
 
@@ -206,18 +281,26 @@ pub struct MusicTheoryEntity {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct RecipeEntity {
     #[serde(flatten)]
+    /// Shared metadata for the entity.
     pub common: EntityCommon,
     #[serde(default)]
+    /// Compositional or technical purpose of the recipe.
     pub purpose: Option<String>,
+    /// Complete recipe code.
     pub code: String,
+    /// Practical complexity rating.
     pub complexity: Complexity,
     #[serde(default)]
+    /// Concepts needed to understand the recipe.
     pub required_concepts: Vec<String>,
     #[serde(default)]
+    /// Functions used by the recipe.
     pub functions_used: Vec<String>,
     #[serde(default)]
+    /// Packages required by the recipe.
     pub packages_required: Vec<String>,
     #[serde(default)]
+    /// Expected musical or technical behavior, if verified.
     pub expected_behavior: Option<String>,
 }
 
@@ -225,11 +308,15 @@ pub struct RecipeEntity {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ExampleEntity {
     #[serde(flatten)]
+    /// Shared metadata for the entity.
     pub common: EntityCommon,
+    /// Standalone example code.
     pub code: String,
     #[serde(default)]
+    /// Canonical ID of the entity demonstrated, if any.
     pub target: Option<String>,
     #[serde(default)]
+    /// Explanation of the example, if available.
     pub explanation: Option<String>,
 }
 
@@ -237,10 +324,13 @@ pub struct ExampleEntity {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct BasicEntity {
     #[serde(flatten)]
+    /// Shared metadata for the entity.
     pub common: EntityCommon,
     #[serde(default)]
+    /// Additional prose detail, if available.
     pub detail: Option<String>,
     #[serde(default)]
+    /// Examples attached to this entity.
     pub examples: Vec<Example>,
 }
 

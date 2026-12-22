@@ -15,5 +15,9 @@ jobs:
         run: cargo fmt --check
       - name: Build
         run: cargo build
+      - name: Clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: Documentation check
+        run: RUSTDOCFLAGS="-D warnings -D rustdoc::broken_intra_doc_links" cargo doc --no-deps --all-features
       - name: Test
         run: cargo test

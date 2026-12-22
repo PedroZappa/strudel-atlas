@@ -13,14 +13,24 @@ use crate::search::{SearchFilters, SearchResult, search_entities};
 /// Errors that can occur while loading a local Atlas dataset.
 #[derive(Debug, Error)]
 pub enum AtlasError {
+    /// No dataset directory exists at the requested path.
     #[error("dataset not found: {path}")]
-    DatasetNotFound { path: PathBuf },
+    DatasetNotFound {
+        /// Path that was checked.
+        path: PathBuf,
+    },
+    /// Filesystem operation failed.
     #[error("i/o error: {0}")]
     Io(#[from] std::io::Error),
+    /// JSON parsing or serialization failed.
     #[error("json error: {0}")]
     Json(#[from] serde_json::Error),
+    /// The dataset manifest is malformed.
     #[error("invalid manifest: {message}")]
-    InvalidManifest { message: String },
+    InvalidManifest {
+        /// Description of the manifest problem.
+        message: String,
+    },
 }
 
 /// A loaded, read-only Atlas dataset.
@@ -36,6 +46,14 @@ pub struct Atlas {
 
 impl Atlas {
     /// Open a dataset from a repository root containing `data/` and `sources/`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`AtlasError::DatasetNotFound`] when `data/` is absent,
+    /// [`AtlasError::Io`] when a required file cannot be read,
+    /// [`AtlasError::Json`] when JSON is malformed or an entity fails model
+    /// validation, and [`AtlasError::InvalidManifest`] when the manifest is not
+    /// a JSON object.
     pub fn open(root: impl AsRef<Path>) -> Result<Self, AtlasError> {
         let root = root.as_ref().to_path_buf();
         let data_root = root.join("data");
@@ -111,6 +129,11 @@ impl Atlas {
     ///
     /// The expected shape is the one produced by `atlas export --format json`,
     /// committed as `generated/dataset.json`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`AtlasError::Json`] when the input is not a valid JSON array of
+    /// canonical entity records.
     pub fn from_json(json: &str) -> Result<Self, AtlasError> {
         let entities: Vec<Entity> = serde_json::from_str(json)?;
         Ok(Self::from_entities(entities))

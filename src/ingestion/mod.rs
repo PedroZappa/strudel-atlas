@@ -21,11 +21,18 @@ use crate::model::Entity;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct CandidateValidation {
+    /// Number of candidate entities loaded.
     pub candidates: usize,
+    /// Validation errors found in the candidate set.
     pub errors: Vec<String>,
 }
 
 /// Load candidate entities from a directory (mirrors Atlas loader).
+///
+/// # Errors
+///
+/// Returns [`std::io::Error`] when the directory or a candidate file cannot be
+/// read.
 pub fn load_candidates(root: &Path) -> Result<Vec<Entity>, std::io::Error> {
     let mut out = Vec::new();
     collect(root, &mut out)?;
@@ -33,6 +40,11 @@ pub fn load_candidates(root: &Path) -> Result<Vec<Entity>, std::io::Error> {
 }
 
 /// Normalize a raw JSON value into a canonical entity.
+///
+/// # Errors
+///
+/// Returns the deserialization error message when the value does not match a
+/// canonical entity record.
 pub fn normalize_entity(value: &serde_json::Value) -> Result<Entity, String> {
     serde_json::from_value(value.clone()).map_err(|e| e.to_string())
 }
@@ -55,6 +67,11 @@ pub fn detect_duplicates(entities: &[Entity]) -> Vec<String> {
 /// Checks duplicate IDs, alias collisions, unknown sources and packages, and
 /// unresolved relationship targets. Candidates that fail to deserialize are
 /// reported by the loader's count discrepancy, not silently promoted.
+///
+/// # Errors
+///
+/// Returns [`std::io::Error`] when the candidate directory or its files cannot
+/// be read.
 pub fn validate_candidates(
     root: &Path,
     atlas: &Atlas,
@@ -131,6 +148,10 @@ pub fn validate_candidates(
 
 /// Fetch a URL to a destination file using the system `curl`.
 /// Returns an error if curl is unavailable or the request fails.
+///
+/// # Errors
+///
+/// Returns [`std::io::Error`] when `curl` cannot be spawned or exits unsuccessfully.
 pub fn fetch_url(url: &str, dest: &std::path::Path) -> Result<(), std::io::Error> {
     let status = Command::new("curl")
         .args(["-fsSL", url, "-o"])

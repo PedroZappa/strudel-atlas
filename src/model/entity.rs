@@ -14,14 +14,23 @@ use super::domain::{
 /// mixed dataset to be deserialized into one collection.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Entity {
+    /// Global or standalone function record.
     Function(FunctionEntity),
+    /// Pattern method record.
     Method(MethodEntity),
+    /// Mini-Notation operator record.
     MiniNotationOperator(MiniNotationEntity),
+    /// Mini-Notation construct record.
     MiniNotationConstruct(MiniNotationEntity),
+    /// Package, module, protocol or output-backend record.
     Package(PackageEntity),
+    /// Audio and synthesis record.
     Audio(AudioEntity),
+    /// Music theory record.
     MusicTheory(MusicTheoryEntity),
+    /// Concept record.
     Concept(BasicEntity),
+    /// Standalone example record.
     Example(ExampleEntity),
     /// Declared entity type without a dedicated domain-specific variant.
     Generic(GenericEntity),

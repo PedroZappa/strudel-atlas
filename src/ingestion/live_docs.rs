@@ -35,14 +35,19 @@ const MAX_TEXT: usize = 1200;
 /// Failures that can occur while ingesting a pinned documentation artifact.
 #[derive(Debug, Error)]
 pub enum IngestionError {
+    /// Filesystem operation failed.
     #[error("i/o error: {0}")]
     Io(#[from] std::io::Error),
+    /// JSON parsing or serialization failed.
     #[error("json error: {0}")]
     Json(#[from] serde_json::Error),
+    /// The input document is not a JSON array.
     #[error("input must be a JSON array")]
     NotAnArray,
+    /// The supplied source identifier is invalid.
     #[error("invalid source id: {0}")]
     InvalidSource(String),
+    /// Generated candidates did not pass validation.
     #[error("candidate validation failed: {}", .0.join("; "))]
     ValidationFailed(Vec<String>),
 }
@@ -51,10 +56,15 @@ pub enum IngestionError {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct PromotionReport {
+    /// Number of candidate files considered.
     pub candidates: usize,
+    /// Number of new entities written to the dataset.
     pub promoted: usize,
+    /// Number of existing entities updated.
     pub updated: usize,
+    /// Number of candidates skipped because they already existed.
     pub skipped_existing: usize,
+    /// Number of candidate files removed after promotion.
     pub removed_candidate_files: usize,
 }
 
@@ -62,17 +72,24 @@ pub struct PromotionReport {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct IngestReport {
+    /// Number of entries in the pinned documentation array.
     pub input_entries: usize,
+    /// Number of candidate entities produced.
     pub candidates: usize,
+    /// Number of entries skipped as already present.
     pub skipped_existing: usize,
+    /// Number of entries skipped as unsupported.
     pub skipped_unsupported: usize,
+    /// Reasons for rejected entries.
     pub rejected: Vec<String>,
 }
 
 /// Candidates plus the report describing how they were produced.
 #[derive(Debug)]
 pub struct IngestResult {
+    /// Summary of the ingestion run.
     pub report: IngestReport,
+    /// Candidate entities produced by ingestion.
     pub candidates: Vec<Entity>,
 }
 
@@ -80,6 +97,14 @@ pub struct IngestResult {
 ///
 /// Entities already present in `atlas`, by canonical ID or alias, are skipped.
 /// Existing records are never modified by ingestion.
+///
+/// # Errors
+///
+/// Returns [`IngestionError::Io`] when the input cannot be read,
+/// [`IngestionError::Json`] when the input is not valid JSON,
+/// [`IngestionError::NotAnArray`] when the root value is not an array,
+/// [`IngestionError::InvalidSource`] when `source_id` is invalid, or
+/// [`IngestionError::ValidationFailed`] when generated candidates fail checks.
 pub fn ingest_live_docs(
     path: &Path,
     source_id: &str,
@@ -256,6 +281,11 @@ pub fn ingest_live_docs(
 /// their stable IDs, descriptions, examples and constraints preserved, while
 /// structured fields are rebuilt from the newer source. Both source IDs are
 /// retained so provenance remains honest.
+///
+/// # Errors
+///
+/// Returns [`IngestionError`] for I/O failures, malformed JSON, a non-array
+/// root value, an invalid `source_id`, or candidate validation failures.
 pub fn ingest_live_docs_refresh(
     path: &Path,
     source_id: &str,
@@ -414,6 +444,11 @@ pub fn ingest_live_docs_refresh(
 /// Write candidates to `<out>/<domain>/<id>.json` without touching `data/`.
 ///
 /// Existing candidate files are skipped unless `overwrite` is true.
+///
+/// # Errors
+///
+/// Returns [`IngestionError::Io`] when candidate files or directories cannot be
+/// created or written, or [`IngestionError::Json`] when serialization fails.
 pub fn write_candidates(
     candidates: &[Entity],
     out_root: &Path,
@@ -603,6 +638,12 @@ pub(crate) fn domain_for(entity: &Entity) -> &'static str {
 /// candidate content differs from the loaded canonical entity — the explicit
 /// update path. Identical records are skipped. Successfully
 /// promoted candidate files are removed so no duplicate knowledge remains.
+///
+/// # Errors
+///
+/// Returns [`IngestionError::Io`] for filesystem failures,
+/// [`IngestionError::Json`] for serialization failures, or
+/// [`IngestionError::ValidationFailed`] when candidate validation reports errors.
 pub fn promote_candidates(
     candidates_root: &Path,
     data_root: &Path,

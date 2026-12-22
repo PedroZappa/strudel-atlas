@@ -7,26 +7,38 @@ use std::path::Path;
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
+/// One entity difference between two dataset snapshots.
 pub struct EntityChange {
+    /// Canonical ID of the changed entity.
     pub id: String,
+    /// Kind of change observed.
     pub kind: ChangeKind,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// Classification of a dataset change.
 pub enum ChangeKind {
+    /// Entity present in the new dataset only.
     Added,
+    /// Entity present in the old dataset only.
     Removed,
+    /// Entity present in both datasets with different JSON content.
     Modified,
 }
 
 #[derive(Debug, Clone, Default)]
+/// Added, removed and modified entity IDs between two datasets.
 pub struct ChangeReport {
+    /// IDs added in the new dataset.
     pub added: Vec<String>,
+    /// IDs removed in the new dataset.
     pub removed: Vec<String>,
+    /// IDs whose canonical JSON value changed.
     pub modified: Vec<String>,
 }
 
 impl ChangeReport {
+    /// Whether no changes were reported.
     pub fn is_empty(&self) -> bool {
         self.added.is_empty() && self.removed.is_empty() && self.modified.is_empty()
     }
