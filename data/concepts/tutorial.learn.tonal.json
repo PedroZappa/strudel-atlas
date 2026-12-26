@@ -1,0 +1,82 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Tonal Functions — https://strudel.cc/learn/tonal/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "These functions use tonaljs to provide helpers for musical operations.\n\nvoicing()\n\nTurns chord symbols into voicings. You can use the following control params:\n\nchord: Note, followed by chord symbol, e.g. C Am G7 Bb^7\n\ndict: voicing dictionary to use, falls back to default dictionary\n\nanchor: the note that is used to align the chord\n\nbelow: top note <= anchor\n\nduck: top note <= anchor, anchor excluded\n\nabove: bottom note >= anchor\n\nroot: bottom note is the lowest root of the chord >= anchor\n\noldabove : old (buggy) behavior of above, kept for legacy reason\n\noldroot : old (buggy) behavior of roo…",
+  "detail": "These functions use tonaljs to provide helpers for musical operations.\n\nvoicing()\n\nTurns chord symbols into voicings. You can use the following control params:\n\nchord: Note, followed by chord symbol, e.g. C Am G7 Bb^7\n\ndict: voicing dictionary to use, falls back to default dictionary\n\nanchor: the note that is used to align the chord\n\nbelow: top note <= anchor\n\nduck: top note <= anchor, anchor excluded\n\nabove: bottom note >= anchor\n\nroot: bottom note is the lowest root of the chord >= anchor\n\noldabove : old (buggy) behavior of above, kept for legacy reason\n\noldroot : old (buggy) behavior of root, kept for legacy reason\n\nmode: how the voicing is aligned to the anchor\n\noffset: whole number that shifts the voicing up or down to the next voicing\n\nn: if set, the voicing is played like a scale. Overshooting numbers will be octaved\n\nAll of the above controls are optional, except chord.\nIf you pass a pattern of strings to voicing, they will be interpreted as chords.\n\nSyntax\n\nReturns\n\nExamples\n\nHere’s an example of how you can play chords and a bassline:\n\nscale(name)\n\nTurns numbers into notes in the scale (zero indexed) or quantizes notes to a scale.\n\nWhen describing notes via numbers, note that negative numbers can be used to wrap backwards\nin the scale as well as sharps or flats to produce notes outside of the scale.\n\nAlso sets scale for other scale operations, like scaleTranspose.\n\nA scale consists of a root note (e.g. c4, c, f#, bb4) followed by semicolon (':') and then a scale type.\n\nThe scale name must be written without spaces (because it would be interpreted as a multi-step pattern otherwise).\nIf your scale name includes spaces, replace them with colons.\n\nThe root note defaults to octave 3, if no octave number is given.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\ntranspose(semitones)\n\nTransposes all notes to the given number of semitones:\n\nThis method gets really exciting when we use it with a pattern as above.\n\nInstead of numbers, scientific interval notation can be used as well:\n\nscaleTranspose(steps)\n\nTransposes notes inside the scale by the number of steps:\n\nrootNotes(octave = 2)\n\nTurns chord symbols into root notes of chords in given octave.\n\nTogether with layer, struct and voicings, this can be used to create a basic backing track:",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "pattern.voicing()",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "Pattern",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "n(\"0 1 2 3\").chord(\"<C Am F G>\").voicing()",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "chord(\"<C^7 A7b13 Dm7 G7>*2\")\n.dict('ireal').layer(\nx=>x.struct(\"[~ x]*2\").voicing()\n,\nx=>n(\"0*4\").set(x).mode(\"root:g2\").voicing()\n.s('sawtooth').cutoff(\"800:4:2\")\n)",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.tonal",
+  "name": "Tonal Functions",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "concept.learn.tonal.voicing"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.tonal.scalename"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.tonal.transposesemitones"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.tonal.scaletransposesteps"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.tonal.rootnotesoctave-2"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.tonal"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

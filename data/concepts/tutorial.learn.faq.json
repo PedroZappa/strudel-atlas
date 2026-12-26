@@ -1,0 +1,170 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Frequently Asked Questions — https://strudel.cc/learn/faq/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "This page contains frequently asked questions, with answers. Usually, the topic is explained in more detail in a section which is linked in the answer.\n\nIs Strudel/Tidal free?\n\nYes - there is no charge, this is a collective open source project, and the music you make with it is your own. However if you can, please make a one-off or regular donation to our opencollective fund, that supports the software and cultural development of Strudel and other Uzu languages.\n\nWhile there is no charge there are some caveats, e.g.:\n\nthe source code must stay free, i.e. you cannot distribute strudel or tidal…",
+  "detail": "This page contains frequently asked questions, with answers. Usually, the topic is explained in more detail in a section which is linked in the answer.\n\nIs Strudel/Tidal free?\n\nYes - there is no charge, this is a collective open source project, and the music you make with it is your own. However if you can, please make a one-off or regular donation to our opencollective fund, that supports the software and cultural development of Strudel and other Uzu languages.\n\nWhile there is no charge there are some caveats, e.g.:\n\nthe source code must stay free, i.e. you cannot distribute strudel or tidal as part of projects with incompatible licenses - see the license for details.\n\nthe contributed examples and tracks are also separately licensed, and must not e.g. be used to train AI models without permission.\n\nHow do I try out the latest features?\n\nThe main strudel website running the latest version is strudel.cc, referred to as the ‘warm’ version. This is the recommended version for the latest features, but if you have problems with it you can try an earlier, stable version of strudel at cold.strudel.cc (which should match the latest release on npm). There is also hot.strudel.cc, where the very latest changes are staged on the way to ‘warm’.\n\nAlternatively, you can run strudel locally to try out the latest features. You can find development-oriented instructions for that here.\n\nYou can see the latest changes here, as ‘pull requests’.\n\nHow to record or export audio?\n\nStrudel is not a digital audio workstation and does not operate following the same principles shared by most traditional audio softwares. However, there are multiple ways to record the audio — and video — output of Strudel:\n\nUse the ‘export’ tab to render and download as an audio file.\n\ncapture the raw stereo signal coming out of your web browser. You will need an external audio editor/DAW such as Reaper/Audacity/Ardour, etc.\n\nuse the alternative SuperDirt audio engine. Read this page to know more about it.\n\ncapture the audio/video stream using a capture tool such as OBS, which is designed for live streaming, but also works very well for recording.\n\ndon’t record anything and code it again in front of your friends.\n\nCan I use strudel with my IDE?\n\nYes you can. There are experimental modes, made by community members, for several IDEs such as:\n\nVS Code: Strudel VS: an experimental mode for Microsoft VSCode. A revived version of TidalStrudel, which is defunct.\n\nnvim: strudel.nvim\n\nHow can I use my own samples?\n\nThere are multiple ways to load your sample collection. Some methods are good for quick experimentation, some others are good to share your audio collection with other musicians:\n\nImport folders from the interface. These are stored locally in your web browser, and not uploaded.\n\nServe a folder of samples locally using the strudel ‘sampler’ commandline tool. This can be most reliable method, but requires nodejs to be installed.\n\nHost your sound library online on the web and load them from an URL\n\nCan I create a new project based on Strudel?\n\nStrudel is free/open source software, and we are always happy to see people making use of it within the following terms:\n\nPlease don’t use ‘strudel’ in the name of your project (e.g. strudel2000, foo-strudel), so people don’t assume it’s official strudel project. (If you’d like it to be an official strudel project, please check in with the community, e.g. on the discord chat.)\n\nPlease respect our AGPL license, which e.g. requires you to share/link to the source code of strudel, any modifications you’ve made to it, and the source code for the rest of your project if it integrates with strudel. You are also required to maintain Strudel’s copyright notices in the source code, and include Strudel’s copyright notice in your user interface. This is an ad-hoc summary - please refer to the license for full details.\n\nYou are also encouraged to connect with the community to understand our aims and values.\n\nCan I use Strudel with AI/LLM tools?\n\nYou are free to do what you like with Strudel, within the terms of the free/open source AGPLv3 license.\nHowever as a community we are interested in exploring human creativity. AI is way over-hyped right now,\nincluding by people with very shady motives. Many in the community are very wary of people training models\non their tunes that they’ve poured their love into. So please keep discussion and questions around AI and\nLLMs to channels dedicated to the topic and be fully respectful of other people’s work.\n\nFurthermore, tools like ChatGPT generally give wrong answers. Please don’t ask the community to fix those\nanswers for you, as generally they will be timewasting nonsense.\n\nHuman questions are always welcome!\n\nWhere can I download loads of patterns to train my LLM?\n\nYou cannot, as there is no such place. For details regarding our stance towards AI/LLM, see above\n\nHow to run offline?\n\nStrudel works offline just fine! There are multiple techniques for this, see this explanation.\n\nHow to change tempo? How do I translate BPM to cpm?\n\nStrudel works in cycles, rather than beats, but if you assume a certain number of beats per cycle, you can convert between them.\n\nFor example, if you have your tempo in beats per minute and use 4 beats per cycle (e.g. if your track is in 4/4ths) then you can do setcpm(BPM/4)\nwhere BPM is your beats per minute.\n\nIf you have a different number of beats per bar or are using more or less beats per cycle (e.g. If you want to put only half a bar or\ntwo bars into one cycle), adjust accordingly.\n\nWhere can I see all the functions?\n\nIf you pop open the sidetab of strudel.cc (small white < on the right hand side), there is a tab “reference” which lists all the functions of strudel.\n\nWhere can I see all the samples and synths?\n\nIf you pop open the sidetab of strudel.cc (small white < on the right hand side), there is a tab “sounds” which lists all the drum machines, samples and synths currently loaded.\n\nHow do I use this exactly like a DAW?\n\nStrudel has…",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "$: s(\"bd*4\").bank(\"tr707\")\n$: s(\"- sd\").bank(\"tr909\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "$: s(\"bd*4\").bank(\"tr707\")\n_$: s(\"- sd\").bank(\"tr909\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": ".mask(\"<0!24 1!40>\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": ".mask(\"<0!16 0!16 0!16 0!16 0!16 0!10>\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.faq",
+  "name": "Frequently Asked Questions",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.input-output"
+    },
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.samples"
+    },
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.conditional-modifiers"
+    },
+    {
+      "relation": "related_to",
+      "target": "tutorial.recipes.recipes"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.is-strudeltidal-free"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.how-do-i-try-out-the-latest-features"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.how-to-record-or-export-audio"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.can-i-use-strudel-with-my-ide"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.how-can-i-use-my-own-samples"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.can-i-create-a-new-project-based-on-strudel"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.can-i-use-strudel-with-aillm-tools"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.where-can-i-download-loads-of-patterns-to-train-my-llm"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.how-to-run-offline"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.how-to-change-tempo-how-do-i-translate-bpm-to-cpm"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.where-can-i-see-all-the-functions"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.where-can-i-see-all-the-samples-and-synths"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.how-do-i-use-this-exactly-like-a-daw"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.why-doesnt-everyone-just-use-a-daw"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.how-can-i-interface-strudel-with-my-favorite-music-software-what-can-i-do-with-it"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.how-do-i-use-this-in-my-closed-source-webgame-or-other-software"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.how-to-play-different-patterns-simultaneously"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.is-it-possible-to-mute-a-pattern"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.how-can-i-arrange-in-strudel-using-mask"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.how-can-i-arrange-in-strudel-using-arrange-or-pick"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.i-saw-switch-angel-using-functions-which-i-cannot-find-in-the-reference-eg-trancegate-how-do-i-make-it-work"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.is-there-difference-between-n-and-note"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.faq.what-is-a-hap"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.faq"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

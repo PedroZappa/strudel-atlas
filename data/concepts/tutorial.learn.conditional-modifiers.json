@@ -1,0 +1,146 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Conditional Modifiers — https://strudel.cc/learn/conditional-modifiers/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "lastOf\n\nApplies the given function every n cycles, starting from the last cycle.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nfirstOf\n\nApplies the given function every n cycles, starting from the first cycle.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nwhen\n\nApplies the given function whenever the given pattern is in a true state.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nchunk\n\nDivides a pattern into a given number of parts, then cycles through those parts in turn, applying the given function to each part in turn (one part per cycle).\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nchunkBack\n\nLike chunk, but cycles…",
+  "detail": "lastOf\n\nApplies the given function every n cycles, starting from the last cycle.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nfirstOf\n\nApplies the given function every n cycles, starting from the first cycle.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nwhen\n\nApplies the given function whenever the given pattern is in a true state.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nchunk\n\nDivides a pattern into a given number of parts, then cycles through those parts in turn, applying the given function to each part in turn (one part per cycle).\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nchunkBack\n\nLike chunk, but cycles through the parts in reverse order. Known as chunk' in tidalcycles\n\nSyntax\n\nReturns\n\nExamples\n\nfastChunk\n\nLike chunk, but the cycles of the source pattern aren't repeated\nfor each set of chunks.\n\nSyntax\n\nReturns\n\nExamples\n\narp\n\nSelects indices in in stacked notes.\n\nSyntax\n\nExamples\n\narpWith 🧪\n\nSelects indices in in stacked notes.\n\nSyntax\n\nExamples\n\nstruct\n\nApplies the given structure to the pattern:\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nmask\n\nReturns silence when mask is 0 or \"~\"\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nreset\n\nResets the pattern to the start of the cycle for each onset of the reset pattern.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nrestart\n\nRestarts the pattern for each onset of the restart pattern.\nWhile reset will only reset the current cycle, restart will start from cycle 0.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nhush\n\nSilences a pattern.\n\nSyntax\n\nReturns\n\nExamples\n\ninvert\n\nSwaps 1s and 0s in a binary pattern.\n\nSyntax\n\nExamples\n\npick\n\nPicks patterns (or plain values) either from a list (by index) or a lookup table (by name).\nSimilar to inhabit, but maintains the structure of the original patterns.\nThe lookup can also be a pattern of objects, such as a pattern of controls, in which case each of its events is used as the lookup table.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\npickmod\n\nThe same as pick, but if you pick a number greater than the size of the list,\nit wraps around, rather than sticking at the maximum value.\nFor example, if you pick the fifth pattern of a list of three, you'll get the\nsecond one.\n\nSyntax\n\nArguments\n\nReturns\n\npickF\n\npickF lets you use a pattern of numbers to pick which function to apply to another pattern.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\npickmodF\n\nThe same as pickF, but if you pick a number greater than the size of the functions list,\nit wraps around, rather than sticking at the maximum value.\n\nSyntax\n\nArguments\n\nReturns\n\npickRestart\n\nSimilar to pick, but the choosen pattern is restarted when its index is triggered.\n\nSyntax\n\nArguments\n\nReturns\n\npickmodRestart\n\nThe same as pickRestart, but if you pick a number greater than the size of the list,\nit wraps around, rather than sticking at the maximum value.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\npickReset\n\nSimilar to pick, but the choosen pattern is reset when its index is triggered.\n\nSyntax\n\nArguments\n\nReturns\n\npickmodReset\n\nThe same as pickReset, but if you pick a number greater than the size of the list,\nit wraps around, rather than sticking at the maximum value.\n\nSyntax\n\nArguments\n\nReturns\n\ninhabit\n\nPicks patterns (or plain values) either from a list (by index) or a lookup table (by name).\nSimilar to pick, but cycles are squeezed into the target ('inhabited') pattern.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\ninhabitmod\n\nThe same as inhabit, but if you pick a number greater than the size of the list,\nit wraps around, rather than sticking at the maximum value.\nFor example, if you pick the fifth pattern of a list of three, you'll get the\nsecond one.\n\nSyntax\n\nArguments\n\nReturns\n\nsqueeze\n\nPick from the list of values (or patterns of values) via the index using the given\npattern of integers. The selected pattern will be compressed to fit the duration of the selecting event\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nAfter Conditional Modifiers, let’s see what Accumulation Modifiers have to offer.",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "pattern.lastOf(n, func)",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "n : number",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "func : function",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "Pattern",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.conditional-modifiers",
+  "name": "Conditional Modifiers",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.accumulation"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.lastof"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.firstof"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.when"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.chunk"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.chunkback"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.fastchunk"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.struct"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.reset"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.restart"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.pick"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.pickmod"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.pickf"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.pickmodf"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.pickrestart"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.pickmodrestart"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.pickreset"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.pickmodreset"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.inhabit"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.inhabitmod"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.conditional-modifiers.squeeze"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.conditional-modifiers"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

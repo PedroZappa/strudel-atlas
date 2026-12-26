@@ -36,9 +36,9 @@ mod tests {
     fn embedded_artifacts_parse() {
         let atlas = open().expect("embedded dataset");
         assert!(!atlas.is_empty());
-        assert_eq!(atlas.len(), 652);
-        assert_eq!(atlas.sources().len(), 18);
-        assert_eq!(atlas.manifest()["dataset_version"].as_str(), Some("0.1.0"));
+        assert_eq!(atlas.len(), 979);
+        assert_eq!(atlas.sources().len(), 44);
+        assert_eq!(atlas.manifest()["dataset_version"].as_str(), Some("0.2.0"));
 
         let sources: Vec<serde_json::Value> =
             serde_json::from_str(SOURCES_JSON).expect("embedded sources");
@@ -46,6 +46,6 @@ mod tests {
 
         let manifest: serde_json::Value =
             serde_json::from_str(MANIFEST_JSON).expect("embedded manifest");
-        assert_eq!(manifest["dataset_version"].as_str(), Some("0.1.0"));
+        assert_eq!(manifest["dataset_version"].as_str(), Some("0.2.0"));
     }
 }

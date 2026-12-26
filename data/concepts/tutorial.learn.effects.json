@@ -1,0 +1,274 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Audio Effects — https://strudel.cc/learn/effects/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "Whether you’re using a synth or a sample, you can apply any of the following built-in audio effects.\nAs you might suspect, the effects can be chained together, and they accept a pattern string as their argument.\n\nThe signal chain in Strudel is as follows:\n\nThis has a start time and a duration, which is usually\ncontrolled by the note length and ADSR parameters\n\nIf we exceed the max polyphony, old sounds begin to die off\n\nMuted sounds (one whose s value is -, ~, or _) are skipped\n\nAn sound-generating event is triggered by a pattern\n\nThis is where detune-based effects (like detune, penv, etc. occ…",
+  "detail": "Whether you’re using a synth or a sample, you can apply any of the following built-in audio effects.\nAs you might suspect, the effects can be chained together, and they accept a pattern string as their argument.\n\nThe signal chain in Strudel is as follows:\n\nThis has a start time and a duration, which is usually\ncontrolled by the note length and ADSR parameters\n\nIf we exceed the max polyphony, old sounds begin to die off\n\nMuted sounds (one whose s value is -, ~, or _) are skipped\n\nAn sound-generating event is triggered by a pattern\n\nThis is where detune-based effects (like detune, penv, etc. occur)\n\nA sound is produced (through, say, a sample or an oscillator)\n\nPhase vocoder (stretch)\n\nThis is where the main (volume) ADSR happens\n\nGain is applied (gain)\n\nA lowpass filter (lpf)\n\nA highpass filter (hpf)\n\nA bandpass filter (bpf)\n\nA vowel filter (vowel)\n\nSample rate reduction (coarse)\n\nBit crushing (crush)\n\nWaveshape distortion (shape)\n\nNormal distortion (distort)\n\nTremolo (tremolo)\n\nCompressor (compressor)\n\nPanning (pan)\n\nPhaser (phaser)\n\nPostgain (post)\n\nThe following will occur in order and only if they’ve been called in the pattern. Note that all of these are\nsingle use effects, meaning that multiple occurrences of them in a pattern will simply override the values\n(e.g. you can’t do s(\"bd\").lpf(100).distort(2).lpf(800) to lowpass, distort, and then lowpass\nagain)\n\nDry output (amount controlled by dry parameter)\n\nThese are used for tooling like scope and spectrum and their setup usually happens behind the scenes\n\nAnalyzers\n\nDelay (amount controlled by delay parameter)\n\nReverb (amount controlled by room parameter)\n\nThe sends\n\nThe sound is then split into multiple destinations\n\nThe duck effect affects the volume of all signals in the orbit\n\nThe orbit is then sent to the mixer\n\nThe dry output, delay, and reverb are joined into what is called the “orbit” of the pattern (see more in the section below)\n\nOrbits\n\nOrbits are the way in which outputs are handled in Strudel. They also prescribe which delay and reverb to associate with the dry signal.\nBy default, all orbits are mixed down to channels 1 and 2 in stereo, however with the “Multi Channel Orbits” setting\n(under Settings at the right) you can use them as individual 2 channel stereo outs (orbit i will be mapped to\nto channels 2i and 2i + 1). You can then use routers like Blackhole 16 to retrieve and record all of the channels in a DAW for later processing.\n\nThe default orbit is 1 and it is set with orbit. You may send a sound to multiple orbits via mininotation\n\nbut please be careful as this will create three copies of the sound behind the scenes, meaning that if they are mixed\ndown to a single output, they will triple the volume. We’ve reduced the gain here to save your ears.\n\n⚠️ There is only one delay and reverb per orbit, so please be aware that if you attempt to change the parameters on two\npatterns pointing to the same orbit, it can lead to unpredictable results. Compare, for example, this pretty pluck\nwith a large reverb:\n\nversus the same pluck with a muted kick drum coming in and overwriting the roomsize value:\n\nThis is due to them sharing the same orbit: the default of 1. It can be corrected simply by updating the orbits to be\ndistinct:\n\nContinuous changes\n\nAs all of the above is triggered by a sound occurring, it is often the case that parameters may not be\nmodified continuously in time. For example,\n\nWill not produce a continually LFO’d low-pass filter due to the tri only being sampled every time the note hits\n(in this case the default of once per cycle). You can fake it by introducing more sound-generating events, e.g.:\n\nSome parameters do induce continuous variations in time, though:\n\nThe ADSR curve (governed by attack, sustain, decay, release)\n\nThe pitch envelope curve (governed by penv and its associated ADSR)\n\nThe FM curve (fmenv)\n\nThe filter envelopes (lpenv, hpenv, bpenv)\n\nTremolo (tremolo)\n\nPhaser (phaser)\n\nVibrato (vib)\n\nDucking (duckorbit)\n\nFilters are an essential building block of subtractive synthesis.\nStrudel comes with 3 types of filters:\n\nlow-pass filter: low frequencies may pass, high frequencies are cut off\n\nhigh-pass filter: high frequencies may pass, low frequencies are cut off\n\nband-pass filters: only a frequency band may pass, low and high frequencies around are cut off\n\nEach filter has 2 parameters:\n\ncutoff: the frequency at which the filter starts to work. e.g. a low-pass filter with a cutoff of 1000Hz allows frequencies below 1000Hz to pass.\n\nq-value: Controls the resonance of the filter. Higher values sound more aggressive. Also see Q-Factor\n\nlpf\n\nApplies the cutoff frequency of the low-pass filter.\n\nWhen using mininotation, you can also optionally add the 'lpq' parameter, separated by ':'.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nlpq\n\nControls the low-pass q-value.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nhpf\n\nApplies the cutoff frequency of the high-pass filter.\n\nWhen using mininotation, you can also optionally add the 'hpq' parameter, separated by ':'.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nhpq\n\nControls the high-pass q-value.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nbpf\n\nSets the center frequency of the band-pass filter. When using mininotation, you\ncan also optionally supply the 'bpq' parameter separated by ':'.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nbpq\n\nSets the band-pass q-factor (resonance).\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nftype\n\nSets the filter type. The ladder filter is more aggressive. More types might be added in the future.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nvowel\n\nFormant filter to make things sound like vowels.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nAmplitude modulation changes the amplitude (gain) periodically over time.\n\ntremolo\n\nModulate the amplitude of a sound with a continuous waveform\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\ntremolosync\n\nModulate the amplitude of a sound with a continuous waveform\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\ntremolodepth\n\nDepth of amplitude modulation…",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "s(\"white\").orbit(\"2,3,4\").gain(0.2)",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "$: s(\"triangle*4\").decay(0.5).n(irand(12)).scale('C minor')\n.room(1).roomsize(10)",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "$: s(\"triangle*4\").decay(0.5).n(irand(12)).scale('C minor')\n.room(1).roomsize(10)\n\n$: s(\"bd*4\").room(0.01).roomsize(0.01).postgain(0)",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "$: s(\"triangle*4\").decay(0.5).n(irand(12)).scale('C minor')\n.room(1).roomsize(10).orbit(2)\n\n$: s(\"bd*4\").room(0.01).roomsize(0.01).postgain(0)",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.effects",
+  "name": "Global Effects",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.input-output"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.orbits"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.continuous-changes"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.lpf"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.hpf"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.bpf"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.bpq"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.ftype"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.vowel"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.tremolo"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.tremolosync"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.tremoloskew"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.tremolophase"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.attack"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.decay"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.sustain"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.release"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.adsr"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.lpattack"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.lpdecay"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.lpsustain"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.lprelease"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.lpenv"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.penv"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.pcurve"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.panchor"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.gain"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.velocity"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.compressor"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.postgain"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.xfade"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.jux"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.juxby"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.coarse"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.distort"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.local-vs-global-effects"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.orbit"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.delay-1"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.delaytime"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.delayfeedback"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.room"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.roomsize"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.roomfade"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.roomlp"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.roomdim"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.iresponse"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.phaser-1"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.phaserdepth"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.phasercenter"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.phasersweep"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.duckorbit"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.duckattack"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.effects.duckdepth"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.effects"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Continuous Signals — https://strudel.cc/learn/signals/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "Signals are patterns with continuous values, meaning they have theoretically infinite steps.\nThey can provide streams of numbers that can be sampled at discrete points in time.\n\nsaw\n\nA sawtooth signal between 0 and 1.\n\nSyntax\n\nReturns\n\nExamples\n\nsine\n\nA sine signal between 0 and 1.\n\nSyntax\n\nReturns\n\nExamples\n\ncosine\n\nA cosine signal between 0 and 1.\n\nSyntax\n\nReturns\n\nExamples\n\ntri\n\nA triangle signal between 0 and 1.\n\nSyntax\n\nReturns\n\nExamples\n\nsquare\n\nA square signal between 0 and 1.\n\nSyntax\n\nReturns\n\nExamples\n\nrand\n\nA continuous pattern of random numbers, between 0 and 1.\n\nSyntax\n\nExamples\n\nR…",
+  "detail": "Signals are patterns with continuous values, meaning they have theoretically infinite steps.\nThey can provide streams of numbers that can be sampled at discrete points in time.\n\nsaw\n\nA sawtooth signal between 0 and 1.\n\nSyntax\n\nReturns\n\nExamples\n\nsine\n\nA sine signal between 0 and 1.\n\nSyntax\n\nReturns\n\nExamples\n\ncosine\n\nA cosine signal between 0 and 1.\n\nSyntax\n\nReturns\n\nExamples\n\ntri\n\nA triangle signal between 0 and 1.\n\nSyntax\n\nReturns\n\nExamples\n\nsquare\n\nA square signal between 0 and 1.\n\nSyntax\n\nReturns\n\nExamples\n\nrand\n\nA continuous pattern of random numbers, between 0 and 1.\n\nSyntax\n\nExamples\n\nRanges from -1 to 1\n\nThere is also saw2, sine2, cosine2, tri2, square2 and rand2 which have a range from -1 to 1!\n\nperlin\n\nGenerates a continuous pattern of perlin noise, in the range 0..1.\n\nSyntax\n\nExamples\n\nirand\n\nA continuous pattern of random integers, between 0 and n-1.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nbrand\n\nA continuous pattern of 0 or 1 (binary random)\n\nSyntax\n\nExamples\n\nbrandBy\n\nA continuous pattern of 0 or 1 (binary random), with a probability for the value being 1\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\ntime\n\nA signal representing the cycle time.\n\nSyntax\n\nReturns\n\ncreating your own signal\n\nCreates a \"signal\", an unstructured pattern consisting of a single value that changes over time.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nmouseX\n\nThe mouse's x position value ranges from 0 to 1.\n\nSyntax\n\nExamples\n\nmouseY\n\nThe mouse's y position value ranges from 0 to 1.\n\nSyntax\n\nExamples\n\nNext up: Random Modifiers",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "saw",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "Pattern",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "note(\"<c3 [eb3,g3] g2 [g3,bb3]>*8\")\n.clip(saw.slow(2))",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "n(saw.range(0,8).segment(8))\n.scale('C major')",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.signals",
+  "name": "Continuous Signals",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.random-modifiers"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.signals.rand"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.signals.ranges-from-1-to-1"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.signals.perlin"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.signals.irand"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.signals.brand"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.signals.brandby"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.signals.creating-your-own-signal"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.signals.mousex"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.signals.mousey"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.signals"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

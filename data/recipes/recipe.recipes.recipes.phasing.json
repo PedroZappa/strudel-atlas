@@ -1,0 +1,46 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Recipes — https://strudel.cc/recipes/recipes/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "recipes"
+  ],
+  "code": "note(\"<C D G A Bb D C A G D Bb A>*[6,6.1]\").piano()",
+  "complexity": "beginner",
+  "description": "This is a phasing:\n\nPhasing happens when the same sequence plays at slightly different tempos.",
+  "entity_type": "recipe",
+  "expected_behavior": null,
+  "functions_used": [],
+  "id": "recipe.recipes.recipes.phasing",
+  "name": "Phasing",
+  "package": null,
+  "packages_required": [],
+  "purpose": "This is a phasing:\n\nPhasing happens when the same sequence plays at slightly different tempos.",
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.recipes.recipes"
+    }
+  ],
+  "required_concepts": [],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.recipes.recipes"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

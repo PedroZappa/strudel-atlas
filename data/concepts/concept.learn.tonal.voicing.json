@@ -1,0 +1,41 @@
+{
+  "id": "concept.learn.tonal.voicing",
+  "entity_type": "concept",
+  "name": "voicing()",
+  "description": "Turns chord symbols into voicings. You can use the following control params:\n\nchord: Note, followed by chord symbol, e.g. C Am G7 Bb^7\n\ndict: voicing dictionary to use, falls back to default dictionary\n\nanchor: the note that is used to align the chord\n\nbelow: top note <= anchor\n\nduck: top note <= anchor, anchor excluded\n\nabove: bottom note >= anchor\n\nroot: bottom note is the lowest root of the chord >= anchor\n\noldabove : old (buggy) behavior of above, kept for legacy reason\n\noldroot : old (buggy) behavior of root, kept for legacy reason\n\nmode: how the voicing is aligned to the anchor\n\noffset:…",
+  "attribution": "Official Strudel guide: Tonal Functions — https://strudel.cc/learn/tonal/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "aliases": [],
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "tags": [
+    "guide"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.guide.learn.tonal"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.tonal"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "detail": "Turns chord symbols into voicings. You can use the following control params:\n\nchord: Note, followed by chord symbol, e.g. C Am G7 Bb^7\n\ndict: voicing dictionary to use, falls back to default dictionary\n\nanchor: the note that is used to align the chord\n\nbelow: top note <= anchor\n\nduck: top note <= anchor, anchor excluded\n\nabove: bottom note >= anchor\n\nroot: bottom note is the lowest root of the chord >= anchor\n\noldabove : old (buggy) behavior of above, kept for legacy reason\n\noldroot : old (buggy) behavior of root, kept for legacy reason\n\nmode: how the voicing is aligned to the anchor\n\noffset: whole number that shifts the voicing up or down to the next voicing\n\nn: if set, the voicing is played like a scale. Overshooting numbers will be octaved\n\nAll of the above controls are optional, except chord.\nIf you pass a pattern of strings to voicing, they will be interpreted as chords.",
+  "examples": []
+}

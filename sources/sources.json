@@ -124,7 +124,7 @@
       "method": "link_check"
     },
     "license": "AGPL-3.0-or-later",
-    "attribution": "Strudel contributors; page content not yet ingested",
+    "attribution": "Strudel contributors; index link checked; page content pinned in sources/strudel-guides-current.json",
     "schema_version": "1"
   },
   {
@@ -140,7 +140,7 @@
       "method": "link_check"
     },
     "license": "AGPL-3.0-or-later",
-    "attribution": "Strudel contributors; page content not yet ingested",
+    "attribution": "Strudel contributors; index link checked; page content pinned in sources/strudel-guides-current.json",
     "schema_version": "1"
   },
   {
@@ -279,6 +279,422 @@
     },
     "license": "AGPL-3.0-or-later",
     "attribution": "Strudel contributors",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.workshop.getting-started",
+    "name": "Official Strudel guide: Welcome",
+    "url": "https://strudel.cc/workshop/getting-started/",
+    "source_type": "official_workshop",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.workshop.first-sounds",
+    "name": "Official Strudel guide: First Sounds",
+    "url": "https://strudel.cc/workshop/first-sounds/",
+    "source_type": "official_workshop",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.workshop.first-notes",
+    "name": "Official Strudel guide: First Notes",
+    "url": "https://strudel.cc/workshop/first-notes/",
+    "source_type": "official_workshop",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.workshop.first-effects",
+    "name": "Official Strudel guide: First Effects",
+    "url": "https://strudel.cc/workshop/first-effects/",
+    "source_type": "official_workshop",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.mini-notation",
+    "name": "Official Strudel guide: Mini-notation",
+    "url": "https://strudel.cc/learn/mini-notation/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.samples",
+    "name": "Official Strudel guide: Samples",
+    "url": "https://strudel.cc/learn/samples/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.synths",
+    "name": "Official Strudel guide: Synths",
+    "url": "https://strudel.cc/learn/synths/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.effects",
+    "name": "Official Strudel guide: Audio Effects",
+    "url": "https://strudel.cc/learn/effects/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.input-output",
+    "name": "Official Strudel guide: MIDI, OSC and MQTT",
+    "url": "https://strudel.cc/learn/input-output/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.factories",
+    "name": "Official Strudel guide: Creating Patterns",
+    "url": "https://strudel.cc/learn/factories/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.time-modifiers",
+    "name": "Official Strudel guide: Time Modifiers",
+    "url": "https://strudel.cc/learn/time-modifiers/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.signals",
+    "name": "Official Strudel guide: Continuous Signals",
+    "url": "https://strudel.cc/learn/signals/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.random-modifiers",
+    "name": "Official Strudel guide: Random Modifiers",
+    "url": "https://strudel.cc/learn/random-modifiers/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.conditional-modifiers",
+    "name": "Official Strudel guide: Conditional Modifiers",
+    "url": "https://strudel.cc/learn/conditional-modifiers/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.accumulation",
+    "name": "Official Strudel guide: Accumulation Modifiers",
+    "url": "https://strudel.cc/learn/accumulation/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.lfo",
+    "name": "Official Strudel guide: Low frequency oscillators (LFO)",
+    "url": "https://strudel.cc/learn/lfo/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.tonal",
+    "name": "Official Strudel guide: Tonal Functions",
+    "url": "https://strudel.cc/learn/tonal/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.code",
+    "name": "Official Strudel guide: Coding Syntax",
+    "url": "https://strudel.cc/learn/code/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.learn.faq",
+    "name": "Official Strudel guide: Frequently Asked Questions",
+    "url": "https://strudel.cc/learn/faq/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.recipes.recipes",
+    "name": "Official Strudel guide: Recipes",
+    "url": "https://strudel.cc/recipes/recipes/",
+    "source_type": "official_tutorial",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.technical-manual.patterns",
+    "name": "Official Strudel guide: Patterns",
+    "url": "https://strudel.cc/technical-manual/patterns/",
+    "source_type": "official_reference",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.technical-manual.alignment",
+    "name": "Official Strudel guide: Pattern Alignment & Combination",
+    "url": "https://strudel.cc/technical-manual/alignment/",
+    "source_type": "official_reference",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.technical-manual.packages",
+    "name": "Official Strudel guide: Strudel Packages",
+    "url": "https://strudel.cc/technical-manual/packages/",
+    "source_type": "official_reference",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.technical-manual.repl",
+    "name": "Official Strudel guide: REPL",
+    "url": "https://strudel.cc/technical-manual/repl/",
+    "source_type": "official_reference",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.technical-manual.sounds",
+    "name": "Official Strudel guide: Sounds",
+    "url": "https://strudel.cc/technical-manual/sounds/",
+    "source_type": "official_reference",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+    "schema_version": "1"
+  },
+  {
+    "source_id": "official.guide.technical-manual.docs",
+    "name": "Official Strudel guide: Docs",
+    "url": "https://strudel.cc/technical-manual/docs/",
+    "source_type": "official_reference",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": null,
+    "retrieval": {
+      "retrieved_at": "2026-12-26",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
     "schema_version": "1"
   }
 ]

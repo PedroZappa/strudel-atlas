@@ -1,0 +1,94 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: First Notes — https://strudel.cc/workshop/first-notes/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "workshop"
+  ],
+  "description": "Let’s look at how we can play notes\n\nnumbers and notes\n\nplay notes with numbers\n\nTry out different numbers!\n\nTry decimal numbers, like 55.5\n\nplay notes with letters\n\nTry out different letters (a - g).\n\nCan you find melodies that are actual words? Hint: ☕ 😉 ⚪\n\nadd flats or sharps to play the black keys\n\nplay notes with letters in different octaves\n\nTry out different octaves (1-8)\n\nIf you are not comfortable with the note letter system, it should be easier to use numbers instead.\nMost of the examples below will use numbers for that reason.\nWe will also look at ways to make it easier to play the…",
+  "detail": "Let’s look at how we can play notes\n\nnumbers and notes\n\nplay notes with numbers\n\nTry out different numbers!\n\nTry decimal numbers, like 55.5\n\nplay notes with letters\n\nTry out different letters (a - g).\n\nCan you find melodies that are actual words? Hint: ☕ 😉 ⚪\n\nadd flats or sharps to play the black keys\n\nplay notes with letters in different octaves\n\nTry out different octaves (1-8)\n\nIf you are not comfortable with the note letter system, it should be easier to use numbers instead.\nMost of the examples below will use numbers for that reason.\nWe will also look at ways to make it easier to play the right notes later.\n\nchanging the sound\n\nJust like with unpitched sounds, we can change the sound of our notes with sound:\n\nTry out different sounds:\n\ngm_electric_guitar_muted\n\ngm_acoustic_bass\n\ngm_voice_oohs\n\ngm_blown_bottle\n\nsawtooth\n\nsquare\n\ntriangle\n\nhow about bd, sd or hh?\n\nremove .sound('...') completely\n\nswitch between sounds\n\nstack multiple sounds\n\nThe note and sound patterns are combined!\n\nWe will see more ways to combine patterns later..\n\nLonger Sequences\n\nDivide sequences with / to slow them down\n\nThe /4 plays the sequence in brackets over 4 cycles (=8s).\n\nSo each of the 4 notes is 2s long.\n\nTry adding more notes inside the brackets and notice how it gets faster.\n\nPlay one per cycle with < ... >\n\nIn the last section, we learned that < ... > (angle brackets) can be used to play only one thing per cycle,\nwhich is useful for longer melodies too:\n\nTry adding more notes inside the brackets and notice how the tempo stays the same.\n\nThe angle brackets are actually just a shortcut:\n\n<a b c> = [a b c]/3\n\n<a b c d> = [a b c d]/4\n\n…\n\nPlay one sequence per cycle\n\nWe can combine the 2 types of brackets in all sorts of different ways.\nHere is an example of a repetitive bassline:\n\nAlternate between multiple things\n\nThis is also useful for unpitched sounds:\n\nScales\n\nFinding the right notes can be difficult.. Scales are here to help:\n\nTry out different numbers. Any number should sound good!\n\nTry out different scales:\n\nC:major\n\nA2:minor\n\nD:dorian\n\nG:mixolydian\n\nA2:minor:pentatonic\n\nF:major:pentatonic\n\nautomate scales\n\nJust like anything, we can automate the scale with a pattern:\n\nIf you have no idea what these scale mean, don’t worry.\nThese are just labels for different sets of notes that go well together.\n\nTake your time and you’ll find scales you like!\n\nRepeat & Elongate\n\nElongate with @\n\nNot using @ is like using @1. In the above example, c is 3 units long and eb is 1 unit long.\n\nTry changing that number!\n\nElongate within sub-sequences\n\nThis groove is called a shuffle.\nEach beat has two notes, where the first is twice as long as the second.\nThis is also sometimes called triplet swing. You’ll often find it in blues and jazz.\n\nReplicate\n\nTry switching between !, * and @\n\nWhat’s the difference?\n\nRecap\n\nLet’s recap what we’ve learned in this chapter:\n\nNew functions:\n\nExamples\n\nClassy Bassline\n\nClassy Melody\n\nClassy Drums\n\nIf there just was a way to play all the above at the same time…\n\nYou can use $: 😙\n\nPlaying multiple patterns\n\nIf you want to play multiple patterns at the same time, make sure to write $: before each:\n\nTry changing $ to _$ to mute a part!\n\nThis is starting to sound like actual music! We have sounds, we have notes, now the last piece of the puzzle is missing: effects",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "note(\"48 52 55 59\").sound(\"piano\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "note(\"c e g b\").sound(\"piano\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "note(\"db eb gb ab bb\").sound(\"piano\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "note(\"c# d# f# g# a#\").sound(\"piano\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.workshop.first-notes",
+  "name": "First Notes",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.workshop.first-effects"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-notes.numbers-and-notes"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-notes.changing-the-sound"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-notes.longer-sequences"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-notes.scales"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-notes.repeat-elongate"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-notes.recap"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-notes.playing-multiple-patterns"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.workshop.first-notes"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

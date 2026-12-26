@@ -1,0 +1,41 @@
+{
+  "id": "concept.technical-manual.packages.umbrella-packages",
+  "entity_type": "concept",
+  "name": "Umbrella Packages",
+  "description": "These packages give you a batteries-included point of getting started, and most likely the thing you’d want to use in your project:\n\nrepl: The Strudel REPL as a web component.\n\nweb: Strudel library for the browser, without UI.\n\nTo find out more about these two, read Using Strudel in Your Project",
+  "attribution": "Official Strudel guide: Strudel Packages — https://strudel.cc/technical-manual/packages/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "aliases": [],
+  "categories": [
+    "guide",
+    "technical-manual"
+  ],
+  "tags": [
+    "guide"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.guide.technical-manual.packages"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.technical-manual.packages"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "detail": "These packages give you a batteries-included point of getting started, and most likely the thing you’d want to use in your project:\n\nrepl: The Strudel REPL as a web component.\n\nweb: Strudel library for the browser, without UI.\n\nTo find out more about these two, read Using Strudel in Your Project",
+  "examples": []
+}

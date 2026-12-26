@@ -1,7 +1,9 @@
 //! Ingestion helpers for candidate data.
 
+mod guides;
 mod live_docs;
 
+pub use guides::{GuidePage, GuideSnapshot, ingest_guides};
 pub use live_docs::{
     IngestReport, IngestResult, IngestionError, PromotionReport, ingest_live_docs,
     ingest_live_docs_refresh, promote_candidates, write_candidates,
@@ -9,7 +11,7 @@ pub use live_docs::{
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use serde::{Deserialize, Serialize};
@@ -29,13 +31,32 @@ pub struct CandidateValidation {
 
 /// Load candidate entities from a directory (mirrors Atlas loader).
 ///
+/// Unparseable files and symlinks are reported as errors rather than silently
+/// discarded.
+///
 /// # Errors
 ///
 /// Returns [`std::io::Error`] when the directory or a candidate file cannot be
-/// read.
+/// read, is a symlink, or fails to deserialize into a canonical entity.
 pub fn load_candidates(root: &Path) -> Result<Vec<Entity>, std::io::Error> {
+    Ok(load_candidate_files(root)?
+        .into_iter()
+        .map(|(entity, _)| entity)
+        .collect())
+}
+
+/// Load candidate entities together with their source file paths.
+///
+/// Symlinked files or directories, excessive nesting and JSON that fails
+/// canonical entity deserialization are reported as errors.
+///
+/// # Errors
+///
+/// Returns [`std::io::Error`] for filesystem, symlink or deserialization
+/// failures.
+pub fn load_candidate_files(root: &Path) -> Result<Vec<(Entity, PathBuf)>, std::io::Error> {
     let mut out = Vec::new();
-    collect(root, &mut out)?;
+    collect(root, &mut out, 0)?;
     Ok(out)
 }
 
@@ -76,7 +97,10 @@ pub fn validate_candidates(
     root: &Path,
     atlas: &Atlas,
 ) -> Result<CandidateValidation, std::io::Error> {
-    let candidates = load_candidates(root)?;
+    let candidates: Vec<Entity> = load_candidate_files(root)?
+        .into_iter()
+        .map(|(entity, _)| entity)
+        .collect();
     let mut report = CandidateValidation {
         candidates: candidates.len(),
         errors: Vec::new(),
@@ -146,16 +170,34 @@ pub fn validate_candidates(
     Ok(report)
 }
 
-/// Fetch a URL to a destination file using the system `curl`.
-/// Returns an error if curl is unavailable or the request fails.
+/// Fetch an HTTPS URL to a destination file using the system `curl`.
+///
+/// Only `https://` URLs are accepted, the URL is passed after `--` so it cannot
+/// be interpreted as a curl option, and transfer time/size are bounded.
 ///
 /// # Errors
 ///
-/// Returns [`std::io::Error`] when `curl` cannot be spawned or exits unsuccessfully.
+/// Returns [`std::io::Error`] for invalid URLs or when `curl` cannot be spawned
+/// or exits unsuccessfully.
 pub fn fetch_url(url: &str, dest: &std::path::Path) -> Result<(), std::io::Error> {
+    if !url.starts_with("https://") || url.starts_with("https://-") {
+        return Err(std::io::Error::other(format!("invalid HTTPS URL: {url}")));
+    }
     let status = Command::new("curl")
-        .args(["-fsSL", url, "-o"])
+        .args([
+            "-fsSL",
+            "--max-time",
+            "60",
+            "--max-filesize",
+            "50000000",
+            "--proto",
+            "=https",
+            "--proto-redir",
+            "=https",
+            "-o",
+        ])
         .arg(dest)
+        .args(["--", url])
         .status()?;
     if status.success() {
         Ok(())
@@ -164,20 +206,47 @@ pub fn fetch_url(url: &str, dest: &std::path::Path) -> Result<(), std::io::Error
     }
 }
 
-fn collect(dir: &Path, out: &mut Vec<Entity>) -> Result<(), std::io::Error> {
-    if !dir.exists() {
-        return Ok(());
+const MAX_CANDIDATE_DEPTH: usize = 8;
+
+fn collect(
+    dir: &Path,
+    out: &mut Vec<(Entity, PathBuf)>,
+    depth: usize,
+) -> Result<(), std::io::Error> {
+    if depth > MAX_CANDIDATE_DEPTH {
+        return Err(std::io::Error::other(format!(
+            "candidate directory nesting exceeds {MAX_CANDIDATE_DEPTH}: {}",
+            dir.display()
+        )));
+    }
+    let metadata = match fs::symlink_metadata(dir) {
+        Ok(metadata) => metadata,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(error) => return Err(error),
+    };
+    if metadata.file_type().is_symlink() {
+        return Err(std::io::Error::other(format!(
+            "symlink not allowed in candidates: {}",
+            dir.display()
+        )));
     }
     for entry in fs::read_dir(dir)? {
         let entry = entry?;
         let path = entry.path();
-        if path.is_dir() {
-            collect(&path, out)?;
-        } else if path.extension().and_then(|s| s.to_str()) == Some("json") {
+        let meta = fs::symlink_metadata(&path)?;
+        if meta.file_type().is_symlink() {
+            return Err(std::io::Error::other(format!(
+                "symlink not allowed in candidates: {}",
+                path.display()
+            )));
+        }
+        if meta.is_dir() {
+            collect(&path, out, depth + 1)?;
+        } else if meta.is_file() && path.extension().and_then(|s| s.to_str()) == Some("json") {
             let text = fs::read_to_string(&path)?;
-            if let Ok(e) = serde_json::from_str::<Entity>(&text) {
-                out.push(e);
-            }
+            let entity: Entity = serde_json::from_str(&text)
+                .map_err(|error| std::io::Error::other(format!("{}: {error}", path.display())))?;
+            out.push((entity, path));
         }
     }
     Ok(())

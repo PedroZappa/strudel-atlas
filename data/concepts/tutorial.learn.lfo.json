@@ -1,0 +1,126 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Low frequency oscillators (LFO) — https://strudel.cc/learn/lfo/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "A low frequency oscillator (or short LFO) is a common way on synthesizers to continuously modulate various signals.\n\nThis documentation is an interactive version of glossing’s tutorial https://www.youtube.com/watch?v=11frBA9L638\n\nSignals vs LFOs\n\nIn Strudel, there are two ways to modulate:\n\nsignals for pattern-level modulation\n\nlfo (this page) for audio-level modulation\n\nApplying an LFO\n\nHere, the LFO will change the frequency of the saw. Put a comment like this //.lfo() to see and hear how it changes, and remove the comment again.\n\nBy default, the LFO will modulate the control parameter which…",
+  "detail": "A low frequency oscillator (or short LFO) is a common way on synthesizers to continuously modulate various signals.\n\nThis documentation is an interactive version of glossing’s tutorial https://www.youtube.com/watch?v=11frBA9L638\n\nSignals vs LFOs\n\nIn Strudel, there are two ways to modulate:\n\nsignals for pattern-level modulation\n\nlfo (this page) for audio-level modulation\n\nApplying an LFO\n\nHere, the LFO will change the frequency of the saw. Put a comment like this //.lfo() to see and hear how it changes, and remove the comment again.\n\nBy default, the LFO will modulate the control parameter which is right before .lfo():\n\nHere, the LFO will modulate the low pass filter .lpf.\n\nMoving away from the default\n\nThe following sections explain how to pass parameters to .lfo. Similar to ._spectrum above, almost all the configuration of lfo lives inside a json object, starting with { and ending with }.\nAll the parameters (except id) are written as key: value inside and separated by ,.\n\nThe reference refers to them as config.key, i.e. for the following one as config.control but you use them like below.\n\nControl\n\ncontrol determines which parameter will be modulated. This allows you to place your lfo at different places,\nnot necessarily immediately after the controlled parameter.\n\nHere, we place lfo after the s, but it modulates the low pass filter.\n\nYou can even influence parameters which are always present, even if you haven’t explicitly written them, like gain.\n\ncontrol has an alias c.\n\nRate\n\nrate determines how often the lfo oscillates per second:\n\nThe alias of rate is r.\n\nSync\n\nInstead of controlling the frequency with rate by setting a frequency in Hz, you can use sync\nto snychronize your lfo with your other patterns.\n\nsync expresses this frequency as “times per cycle”\n\nTry removing the sync: \"<2 4 8 0.5 >\" from the pattern and notice that there is something not in sync.\n\nYou can put patterns into the parameters of lfo if you want them to change over time, as seen above.\n\nRelative Depth\n\n.depth is relative depth, a value of 1 (the default) means that\nthe value goes above and below by half of the value which is being modulated\n\nE.g. for depth 1, it modulates the frequency to oscillate between 32 = (64/2) and 96 (= 64 + 64/2).\n\nThe freq is not needed here, as this is the default frequency, it’s just for instructive purposes.\n\nThe aliases of depth are dr and dep.\n\nAbsolute Depth\n\ndepthabs controls the absolute modulation depth. For example you can modulate\nthe low pass filter by exactly 250 Hz up and below:\n\nThe alias of depthabs is da.\n\nDC offset\n\nIf you don’t want to go up or down by the same amount with your modulation, then you can shift the center of the modulation with dcoffset.\nThe default value is -0.5, which is the middle point between:\n“dcoffset = 0: All modulations increase the control parameter (or keep it constant)”\n“dcoffset = -1: All modulations decrease the control parameter (or keep it constant)”\n\nOther values will work as well.\n\nThe marvellous alias of dcoffset is dc.\n\nShape\n\nYou can change the shape of the modulation with shape. The default is triangle, but other shapes are available too:\n\nYou can add ._spectrum() to see the shape of the modulations in the spectrum.\n\nYou can also get these shapes by using numbers:\n\nthis way, you can use a function like irand to generate numbers:\n\nThe alias of shape is sh.\n\nSkewing some shapes\n\nYou can influence some of the shapes (triangle and square) in more detail.\n\nThe default skew is 0.5, it does different things for these two.\n\nFor triangle, it skews the top of the triangle to the left or right,\nwhere 0 makes it look like saw and 1 makes it look like ramp.\n\nFor square, the skew influences the pulse width (see reference for pulse and .pw):\n\nThe alias of skew is sk.\n\nCurve\n\nYou can change the curves of your lfo and can make it more intense.\nThe default value is 1. Writing numbers greater than one can make it more intense,\nnumbers between 0 and 1 will make it less intense.\nThis will raise the lfo to the power of curve, so larger numbers (such as 10) can have very unexpected results.\n\nReferencing your lfos with id\n\nAll the lfos are numbered from the first starting with 0, the second having an id of 1 and so on.\n\nYou can refer to this in a later call if you want to modify a specific lfo.\n\nThe id is outside of the config json (which is different from the other parameters of lfo()\n\nTry out how the sound changes when you replace the 0 with a 1.\n\nYou can also name your lfos and refer to them by name, using the id parameter\n\nFX index\n\nIf you are using FX() to reorder your effects, you dont need to write your lfos inside the FX,\nbut instead can refer to them by their FX index (starting with 0)\n\nModulating other LFOs with Sub-control\n\nLFOs can modulate other lfos and will modulate their frequency (given by r or s):\n\nTo modulate other parameters of the first lfo (like skew, depth and so on), we can specify this with subControlor\nits alias sc",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "s(\"saw\").lfo() \n.lpf(800)\n._spectrum({height: 300, width: 800})",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "s(\"saw\")\n.lpf(800).lfo() \n._spectrum({height: 300, width: 800})",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "s(\"saw\")\n.lfo({control:'lpf'})\n.lpf(800)\n._spectrum({height: 300, width: 800})",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "s(\"saw\")\n.lfo({control:'gain'})\n.lpf(800)\n._spectrum({height: 300, width: 800})",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.lfo",
+  "name": "Low frequency oscillators (LFO)",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.signals"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.signals-vs-lfos"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.applying-an-lfo"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.moving-away-from-the-default"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.control"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.rate"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.sync"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.relative-depth"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.absolute-depth"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.dc-offset"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.shape"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.skewing-some-shapes"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.curve"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.referencing-your-lfos-with-id"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.fx-index"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.lfo.modulating-other-lfos-with-sub-control"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.lfo"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

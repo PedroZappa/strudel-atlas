@@ -1,0 +1,94 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Creating Patterns — https://strudel.cc/learn/factories/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "The following functions will return a pattern.\nThese are the equivalents used by the Mini Notation:\n\ncat\n\nseq\n\nLike cat, but the items are crammed into one cycle.\n\nSyntax\n\nExamples\n\nstack\n\nThe given items are played at the same time at the same length.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nstepcat\n\n'Concatenates' patterns like fastcat, but proportional to a number of steps per cycle.\nThe steps can either be inferred from the pattern, or provided as a [length, pattern] pair.\nHas the alias timecat.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\narrange\n\nAllows to arrange multiple patterns together over…",
+  "detail": "The following functions will return a pattern.\nThese are the equivalents used by the Mini Notation:\n\ncat\n\nseq\n\nLike cat, but the items are crammed into one cycle.\n\nSyntax\n\nExamples\n\nstack\n\nThe given items are played at the same time at the same length.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nstepcat\n\n'Concatenates' patterns like fastcat, but proportional to a number of steps per cycle.\nThe steps can either be inferred from the pattern, or provided as a [length, pattern] pair.\nHas the alias timecat.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\narrange\n\nAllows to arrange multiple patterns together over multiple cycles.\nTakes a variable number of arrays with two elements specifying the number of cycles and the pattern to use.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\npolymeter\n\nExperimental\n\nAligns the steps of the patterns, creating polymeters. The patterns are repeated until they all fit the cycle. For example, in the below the first pattern is repeated twice, and the second is repeated three times, to fit the lowest common multiple of six steps.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nsilence\n\nDoes absolutely nothing..\n\nSyntax\n\nExamples\n\nrun\n\nA discrete pattern of numbers from 0 to n-1\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nbinary\n\nCreates a binary pattern from a number.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nbinaryN\n\nCreates a binary pattern from a number, padded to n bits long.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nAfter Pattern Constructors, let’s see what Time Modifiers are available.",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "seq()\nfastcat()\nsequence()",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "seq(\"e5\", \"b4\", [\"d5\", \"c5\"]).note()\n// \"e5 b4 [d5 c5]\".note()",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "// As a chained function:\ns(\"hh*4\").seq(\n  note(\"c4(5,8)\")\n)",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "pattern.stack(pats)\npattern.polyrhythm(pats)\npattern.pr(pats)",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.factories",
+  "name": "Creating Patterns",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.time-modifiers"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.factories.seq"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.factories.stack"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.factories.stepcat"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.factories.arrange"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.factories.polymeter"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.factories.run"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.factories.binaryn"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.factories"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

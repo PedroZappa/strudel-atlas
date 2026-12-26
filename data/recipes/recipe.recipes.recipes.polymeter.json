@@ -1,0 +1,46 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Recipes — https://strudel.cc/recipes/recipes/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "recipes"
+  ],
+  "code": "s(\"<bd rim, hh hh oh>*4\")",
+  "complexity": "beginner",
+  "description": "This is a polymeter:\n\nA polymeter is when 2 different bar lengths play at the same tempo.",
+  "entity_type": "recipe",
+  "expected_behavior": null,
+  "functions_used": [],
+  "id": "recipe.recipes.recipes.polymeter",
+  "name": "Polymeter",
+  "package": null,
+  "packages_required": [],
+  "purpose": "This is a polymeter:\n\nA polymeter is when 2 different bar lengths play at the same tempo.",
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.recipes.recipes"
+    }
+  ],
+  "required_concepts": [],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.recipes.recipes"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

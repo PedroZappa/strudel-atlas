@@ -1,0 +1,41 @@
+{
+  "id": "concept.technical-manual.repl.output",
+  "entity_type": "concept",
+  "name": "Output",
+  "description": "The last step is to trigger each event in the chosen output.\nThis is where the given time and value of each event is used to generate audio or any other form of time based output. The default output of the Strudel REPL is the WebAudio output. To understand what an output does, we first have to understand what control parameters are.",
+  "attribution": "Official Strudel guide: REPL — https://strudel.cc/technical-manual/repl/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "aliases": [],
+  "categories": [
+    "guide",
+    "technical-manual"
+  ],
+  "tags": [
+    "guide"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.guide.technical-manual.repl"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.technical-manual.repl"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "detail": "The last step is to trigger each event in the chosen output.\nThis is where the given time and value of each event is used to generate audio or any other form of time based output. The default output of the Strudel REPL is the WebAudio output. To understand what an output does, we first have to understand what control parameters are.",
+  "examples": []
+}

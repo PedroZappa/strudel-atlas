@@ -24,6 +24,7 @@
 //! - [`export`]: deterministic JSON and Markdown exports.
 //! - [`ingestion`]: untrusted-input normalization and candidate review helpers.
 //! - [`maintenance`]: dataset comparison and upstream change reporting.
+//! - [`text`]: plain-text sanitization for untrusted prose and display output.
 #![deny(missing_docs)]
 #![deny(rustdoc::broken_intra_doc_links)]
 #![warn(clippy::missing_errors_doc)]
@@ -36,6 +37,7 @@ pub mod ingestion;
 pub mod maintenance;
 pub mod model;
 pub mod search;
+pub mod text;
 pub mod validation;
 
 pub use atlas::{Atlas, AtlasError};

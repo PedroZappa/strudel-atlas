@@ -1,0 +1,150 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Time Modifiers — https://strudel.cc/learn/time-modifiers/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "The following functions modify a pattern temporal structure in some way.\nSome of these have equivalent operators in the Mini Notation:\n\nslow\n\nSlow down a pattern over the given number of cycles. Like the \"/\" operator in mini notation.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nfast\n\nSpeed up a pattern by the given factor. Used by \"*\" in mini notation.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nearly\n\nNudge a pattern to start earlier in time. Equivalent of Tidal's <~ operator\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nlate\n\nNudge a pattern to start later in time. Equivalent of Tidal's ~> operator\n\nSyntax…",
+  "detail": "The following functions modify a pattern temporal structure in some way.\nSome of these have equivalent operators in the Mini Notation:\n\nslow\n\nSlow down a pattern over the given number of cycles. Like the \"/\" operator in mini notation.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nfast\n\nSpeed up a pattern by the given factor. Used by \"*\" in mini notation.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nearly\n\nNudge a pattern to start earlier in time. Equivalent of Tidal's <~ operator\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nlate\n\nNudge a pattern to start later in time. Equivalent of Tidal's ~> operator\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nclip / legato\n\nMultiplies the duration with the given number. Also cuts samples off at the end if they exceed the duration.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\neuclid\n\nChanges the structure of the pattern to form an Euclidean rhythm.\nEuclidean rhythms are rhythms obtained using the greatest common\ndivisor of two numbers.  They were described in 2004 by Godfried\nToussaint, a Canadian computer scientist.  Euclidean rhythms are\nreally useful for computer/algorithmic music because they can\ndescribe a large number of rhythms with a couple of numbers.\n\nA negative number of pulses inverts the pattern\nso pulses happen in the gaps of the normal euclidean rhythm.\n\nA negative number of steps changes it into euclidLegato.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\neuclidRot\n\nLike euclid, but has an additional parameter for 'rotating' the resulting sequence.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\neuclidLegato\n\nSimilar to euclid, but each pulse is held until the next pulse,\nso there will be no gaps.\n\nA negative number of steps changes it into euclid.\n\nSyntax\n\nArguments\n\nExamples\n\nrev\n\nReverse all cycles in a pattern. See also revv for reversing a whole pattern.\n\nSyntax\n\nReturns\n\nExamples\n\npalindrome\n\nApplies rev to a pattern every other cycle, so that the pattern alternates between forwards and backwards.\n\nSyntax\n\nExamples\n\niter\n\nDivides a pattern into a given number of subdivisions, plays the subdivisions in order, but increments the starting subdivision each cycle. The pattern wraps to the first subdivision after the last subdivision is played.\n\nSyntax\n\nReturns\n\nExamples\n\niterBack\n\nLike iter, but plays the subdivisions in reverse order. Known as iter' in tidalcycles\n\nSyntax\n\nReturns\n\nExamples\n\nply\n\nThe ply function repeats each event the given number of times.\n\nSyntax\n\nExamples\n\nsegment\n\nSamples the pattern at a rate of n events per cycle. Useful for turning a continuous pattern into a discrete one.\n\nSyntax\n\nArguments\n\nExamples\n\ncompress\n\nCompress each cycle into the given timespan, leaving a gap\n\nSyntax\n\nExamples\n\nzoom\n\nPlays a portion of a pattern, specified by the beginning and end of a time span. The new resulting pattern is played over the time period of the original pattern:\n\nSyntax\n\nExamples\n\nlinger\n\nSelects the given fraction of the pattern and repeats that part to fill the remainder of the cycle.\n\nSyntax\n\nArguments\n\nExamples\n\nfastGap\n\nspeeds up a pattern like fast, but rather than it playing multiple times as fast would it instead leaves a gap in the remaining space of the cycle. For example, the following will play the sound pattern \"bd sn\" only once but compressed into the first half of the cycle, i.e. twice as fast.\n\nSyntax\n\nExamples\n\ninside\n\nCarries out an operation 'inside' a cycle.\n\nSyntax\n\nExamples\n\noutside\n\nCarries out an operation 'outside' a cycle.\n\nSyntax\n\nExamples\n\ncpm\n\nribbon\n\nLoops the pattern inside an offset for cycles.\nIf you think of the entire span of time in cycles as a ribbon, you can cut a single piece and loop it.\n\nSyntax\n\nArguments\n\nExamples\n\nswingBy\n\nThe function swingBy x n breaks each cycle into n slices, and then delays events in the second half of each slice by the amount x, which is relative to the size of the (half) slice. So if x is 0 it does nothing, 0.5 delays for half the note duration, and 1 will wrap around to doing nothing again. The end result is a shuffle or swing-like rhythm\n\nSyntax\n\nArguments\n\nExamples\n\nswing\n\nShorthand for swingBy with 1/3:\n\nSyntax\n\nArguments\n\nExamples\n\nApart from modifying time, there are ways to Control Parameters.",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "pattern.slow(factor)\npattern.sparsity(factor)",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "factor : number | Pattern",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "Pattern",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "s(\"bd hh sd hh\").slow(2) // s(\"[bd hh sd hh]/2\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.time-modifiers",
+  "name": "Time Modifiers",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.slow"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.fast"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.early"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.late"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.clip-legato"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.euclid"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.euclidrot"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.euclidlegato"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.rev"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.palindrome"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.iter"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.iterback"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.ply"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.segment"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.compress"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.zoom"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.linger"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.fastgap"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.inside"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.outside"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.ribbon"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.time-modifiers.swingby"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.time-modifiers"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

@@ -41,8 +41,13 @@ pub fn validate_dataset(atlas: &Atlas) -> ValidationReport {
         warnings: Vec::new(),
     };
 
-    let data_root = atlas.root().join("data");
-    let file_ids = entity_ids_on_disk(&data_root);
+    // In-memory and embedded Atlases have no filesystem root; disk checks
+    // against a relative "data/" path would depend on the process CWD.
+    let file_ids = if atlas.root().as_os_str().is_empty() {
+        Vec::new()
+    } else {
+        entity_ids_on_disk(&atlas.root().join("data"))
+    };
     let mut seen = BTreeSet::new();
     for id in &file_ids {
         if !seen.insert(id.clone()) {
@@ -297,6 +302,13 @@ mod tests {
             detail: None,
             examples: Vec::new(),
         })
+    }
+
+    #[test]
+    fn in_memory_atlas_validation_ignores_working_directory() {
+        let atlas = Atlas::from_entities(vec![entity("concept.a", None)]);
+        let report = validate_dataset(&atlas);
+        assert!(report.is_valid(), "{:#?}", report.errors);
     }
 
     #[test]

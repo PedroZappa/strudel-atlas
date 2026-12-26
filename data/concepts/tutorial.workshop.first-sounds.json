@@ -1,0 +1,86 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: First Sounds — https://strudel.cc/workshop/first-sounds/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "workshop"
+  ],
+  "description": "This is the first chapter of the Strudel Workshop, nice to have you on board!\n\nCode Fields\n\nThe workshop is full of interactive code fields. Let’s learn how to use those. Here is one:\n\n⬆️ click into the text field above ⬆️\n\npress ctrl+enter to play\n\nchange casio to metal\n\npress ctrl+enter to update\n\npress ctrl+. to stop\n\nCongratulations, you are now live coding!\n\nSounds\n\nWe have just played a sound with sound like this:\n\ncasio is one of many standard sounds.\n\nTry out a few other sounds:\n\nYou might hear a little pause while the sound is loading\n\nChange Sample Number with :\n\nOne Sound can contai…",
+  "detail": "This is the first chapter of the Strudel Workshop, nice to have you on board!\n\nCode Fields\n\nThe workshop is full of interactive code fields. Let’s learn how to use those. Here is one:\n\n⬆️ click into the text field above ⬆️\n\npress ctrl+enter to play\n\nchange casio to metal\n\npress ctrl+enter to update\n\npress ctrl+. to stop\n\nCongratulations, you are now live coding!\n\nSounds\n\nWe have just played a sound with sound like this:\n\ncasio is one of many standard sounds.\n\nTry out a few other sounds:\n\nYou might hear a little pause while the sound is loading\n\nChange Sample Number with :\n\nOne Sound can contain multiple samples (audio files).\n\nYou can select the sample by appending : followed by a number to the name:\n\nTry different sound / sample number combinations.\n\nNot adding a number is like doing :0\n\nNow you know how to use different sounds.\nFor now we’ll stick to this little selection of sounds, but we’ll find out how to load your own sounds later.\n\nDrum Sounds\n\nBy default, Strudel comes with a wide selection of drum sounds:\n\nThese letter combinations stand for different parts of a drum set:\n\noriginal image by Pbroks13\n\nbd = bass drum\n\nsd = snare drum\n\nrim = rimshot\n\nhh = hihat\n\noh = open hihat\n\nlt = low tom\n\nmt = middle tom\n\nht = high tom\n\nrd = ride cymbal\n\ncr = crash cymbal\n\nTry out different drum sounds!\n\nTo change the sound character of our drums, we can use bank to change the drum machine:\n\nIn this example RolandTR909 is the name of the drum machine that we’re using.\nIt is a famous drum machine for house and techno beats.\n\nTry changing RolandTR909 to one of\n\nAkaiLinn\n\nRhythmAce\n\nRolandTR808\n\nRolandTR707\n\nViscoSpaceDrum\n\nThere are a lot more, but let’s keep it simple for now\n\n🦥 Pro-Tip: Mark a name via double click. Then just copy and paste!\n\nSequences\n\nIn the last example, we already saw that you can play multiple sounds in a sequence by separating them with a space:\n\nNotice how the currently playing sound is highlighted in the code and also visualized below.\n\nTry adding more sounds to the sequence!\n\nThe longer the sequence, the faster it runs\n\nThe content of a sequence will be squished into what’s called a cycle. A cycle is 2s long by default.\n\nOne per cycle with < .. >\n\nHere is the same sequence, but this time sourrounded with < .. > (angle brackets):\n\nThis will play only one sound per cycle. With these brackets, the tempo doesn’t change when we add or remove elements!\n\nBecause this is now very slow, we can speed it up again like this:\n\nHere, the *8 means we make the whole thing 8 times faster.\n\nWait a minute, isn’t this the same as without < ... >*8? Why do we need it then?\n\nThat’s true, the special thing about this notation is that the tempo won’t change when you add or remove elements, try it!\n\nTry also changing the number at the end to change the tempo!\n\nchanging the tempo with setcpm\n\ncpm = cycles per minute\n\nBy default, the tempo is 30 cycles per minute = 120/4 = 1 cycle every 2 seconds\n\nIn western music terms, you could say the above are 8ths notes at 90bpm in 4/4 time.\nBut don’t worry if you don’t know these terms, as they are not required to make music with Strudel.\n\nAdd a rest in a sequence with ’-’ or ’~’\n\nSub-Sequences with [brackets]\n\nTry adding more sounds inside a bracket!\n\nSimilar to the whole sequence, the content of a sub-sequence will be squished to its own length.\n\nMultiplication: Speed things up\n\nMultiplication: Speed up subsequences\n\nMultiplication: Speeeeeeeeed things up\n\nPitch = really fast rhythm\n\nSub-Sub-Sequences with [[brackets]]\n\nYou can go as deep as you want!\n\nPlay sequences in parallel with comma\n\nYou can use as many commas as you want:\n\nCommas can also be used inside sub-sequences:\n\nNotice how the 2 above are the same?\n\nIt is quite common that there are many ways to express the same idea.\n\nMultiple Lines with backticks\n\nselecting sample numbers separately\n\nInstead of selecting sample numbers one by one:\n\nWe can also use the n function to make it shorter and more readable:\n\nRecap\n\nNow we’ve learned the basics of the so called Mini-Notation, the rhythm language of Tidal.\nThis is what we’ve learned so far:\n\nThe Mini-Notation is usually used inside some function. These are the functions we’ve seen so far:\n\nExamples\n\nBasic rock beat\n\nClassic house\n\nNotice that the two patterns are extremely similar.\nCertain drum patterns are reused across genres.\n\nWe Will Rock you\n\nYellow Magic Orchestra - Firecracker\n\nImitation of a 16 step sequencer\n\nAnother one\n\nNot your average drums\n\nNow that we know the basics of how to make beats, let’s look at how we can play notes.",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "sound(\"casio\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "sound(\"casio\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "insect wind jazz metal east crow casio space numbers",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "sound(\"casio:1\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.workshop.first-sounds",
+  "name": "First Sounds",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.workshop.first-notes"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-sounds.code-fields"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-sounds.sounds"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-sounds.drum-sounds"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-sounds.sequences"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.workshop.first-sounds.recap"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.workshop.first-sounds"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

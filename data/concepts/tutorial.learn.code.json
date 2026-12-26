@@ -1,0 +1,66 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Coding Syntax — https://strudel.cc/learn/code/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "Let’s take a step back and understand how the syntax in Strudel works.\n\nTake a look at this simple example:\n\nWe have a word note which is followed by some brackets () with some words/letters/numbers inside, surrounded by quotes \"c a f e\"\n\nThen we have a dot . followed by another similar piece of code s(\"piano\").\n\nWe can also see these texts are highlighted using colours: word note is purple, the brackets () are grey, and the content inside the \"\" are green. (The colors could be different if you’ve changed the default theme)\n\nWhat happens if we try to ‘break’ this pattern in different ways?\n\nOk…",
+  "detail": "Let’s take a step back and understand how the syntax in Strudel works.\n\nTake a look at this simple example:\n\nWe have a word note which is followed by some brackets () with some words/letters/numbers inside, surrounded by quotes \"c a f e\"\n\nThen we have a dot . followed by another similar piece of code s(\"piano\").\n\nWe can also see these texts are highlighted using colours: word note is purple, the brackets () are grey, and the content inside the \"\" are green. (The colors could be different if you’ve changed the default theme)\n\nWhat happens if we try to ‘break’ this pattern in different ways?\n\nOk, none of these seem to work…\n\nThis one does work, but now we only hear the first note…\n\nSo what is going on here?\n\nSo far, we’ve seen the following syntax:\n\nGenerally, xxx and yyy are called functions, while foo and bar are called function arguments or parameters.\nSo far, we’ve used the functions to declare which aspect of the sound we want to control, and their arguments for the actual data.\nThe yyy function is called a chained function, because it is preceded with a dot (.).\n\nGenerally, the idea with chaining is that code such as a(\"this\").b(\"that\").c(\"other\") allows a, b and c functions to happen in a specified order, without needing to write them as three separate lines of code.\nYou can think of this as being similar to chaining audio effects together using guitar pedals or digital audio effects.\n\nStrudel makes heavy use of chained functions. Here is a more sophisticated example:\n\nWrite your own chained function\n\nYou can write your own chained function using register. Here’s the above chain but registered as a reusable, chained function.\n\nTry adding .rev() after effectChain() to hear further effects added.\n\nThe // in the example above is a line comment, resulting in the delay function being ignored.\nIt is a handy way to quickly turn code on and off.\nTry uncommenting this line by deleting // and refreshing the pattern.\nYou can also use the keyboard shortcut cmd-/ to toggle comments on and off.\n\nYou might noticed that some comments in the REPL samples include some words starting with a ”@”, like @by or @license.\nThose are just a convention to define some information about the music. We will talk about it in the Music metadata section.\n\nOk, so what about the content inside the quotes (e.g. \"c a f e\")?\nIn JavaScript, as in most programming languages, this content is referred to as being a string.\nA string is simply a sequence of individual characters.\nIn TidalCycles, double quoted strings are used to write patterns using the mini-notation, and you may hear the phrase pattern string from time to time.\nIf you want to create a regular string and not a pattern, you can use single quotes, e.g. 'C minor' will not be parsed as Mini Notation.\n\nThe good news is, that this covers most of the JavaScript syntax needed for Strudel!",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "note(\"c a f e\").s(\"piano\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "note(c a f e).s(piano)",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "note(\"c a f e\")s(\"piano\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "note[\"c a f e\"].s{\"piano\"}",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.code",
+  "name": "Strings",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "concept.learn.code.write-your-own-chained-function"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.code"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

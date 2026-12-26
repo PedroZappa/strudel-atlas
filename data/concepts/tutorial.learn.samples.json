@@ -1,0 +1,158 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Samples — https://strudel.cc/learn/samples/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "Samples are the most common way to make sound with tidal and strudel.\nA sample is a (commonly short) piece of audio that is used as a basis for sound generation, undergoing various transformations.\nMusic that is based on samples can be thought of as a collage of sound. Read more about Sampling\n\nStrudel allows loading samples in the form of audio files of various formats (wav, mp3, ogg) from any publicly available URL.\n\nBy default, strudel comes with a built-in “sample map”, providing a solid base to play with.\n\nHere, we are using the s function to play back different default samples (bd, sd, h…",
+  "detail": "Samples are the most common way to make sound with tidal and strudel.\nA sample is a (commonly short) piece of audio that is used as a basis for sound generation, undergoing various transformations.\nMusic that is based on samples can be thought of as a collage of sound. Read more about Sampling\n\nStrudel allows loading samples in the form of audio files of various formats (wav, mp3, ogg) from any publicly available URL.\n\nBy default, strudel comes with a built-in “sample map”, providing a solid base to play with.\n\nHere, we are using the s function to play back different default samples (bd, sd, hh and misc) to get a drum beat.\n\nFor drum sounds, strudel uses the comprehensive tidal-drum-machines library, with the following naming convention:\n\noriginal von Pbroks13\n\nMore percussive sounds:\n\nFurthermore, strudel also loads instrument samples from VCSL by default.\n\nTo see which sample names are available, open the sounds tab in the REPL.\n\nYou can also create custom aliases for existing sounds using the soundAlias function:\n\nNote that only the sample maps (mapping names to URLs) are loaded initially, while the audio samples themselves are not loaded until they are actually played.\nThis behaviour of loading things only when they are needed is also called lazy loading.\nWhile it saves resources, it can also lead to sounds not being audible the first time they are triggered, because the sound is still loading.\nThis might be fixed in the future\n\nIf we open the sounds tab and then drum-machines, we can see that the drum samples are all prefixed with drum machine names: RolandTR808_bd, RolandTR808_sd, RolandTR808_hh etc..\n\nWe could use them like this:\n\n… but thats obviously a bit much to write. Using the bank function, we can shorten this to:\n\nYou could even pattern the bank to switch between different drum machines:\n\nBehind the scenes, bank will just prepend the drum machine name to the sample name with _ to get the full name.\nThis of course only works because the name after _ (bd, sd etc..) is standardized.\nAlso note that some banks won’t have samples for all sounds!\n\nIf we open the sounds tab again, followed by tab drum machines, there is also a number behind each name, indicating how many individual samples are available.\nFor example RolandTR909_hh(4) means there are 4 samples of a TR909 hihat available.\nBy default, s will play the first sample, but we can select the other ones using n, starting from 0:\n\nNumbers that are too high will just wrap around to the beginning\n\nHere, 0-3 will play the same sounds as 4-7, because RolandTR909_hh only has 4 sounds.\n\nSelecting sounds also works inside the mini notation, using “:” like this:\n\nYou can load a non-standard sample map using the samples function.\n\nLoading samples from file URLs\n\nIn this example we assign names bassdrum, hihat and snaredrum to specific audio files on a server:\n\nYou can freely choose any combination of letters for each sample name. It is even possible to override the default sounds.\nThe names you pick will be made available in the s function.\nMake sure that the URL and each sample path form a correct URL!\n\nIn the above example, bassdrum will load:\n\nNote that we can either load a single file, like for bassdrum and hihat, or a list of files like for snaredrum!\nAs soon as you run the code, your chosen sample names will be listed in sounds -> user.\n\nLoading Samples from a strudel.json file\n\nThe above way to load samples might be tedious to write out / copy paste each time you write a new pattern.\nTo avoid that, you can simply pass a URL to a strudel.json file somewhere on the internet:\n\nThe file is expected to define a sample map using JSON, in the same format as described above.\nAdditionally, the base path can be defined with the _base key.\nThe last section could be written as:\n\nPlease note that browsers will often cache strudel.json on first load, and keep using the cached\nversion even if the orginal has been updated. If this bites you (for example while developing a new\nsample pack), you can force the browser to download a new copy by i.e. changing capitalization of one\ncharacter in the URL, or adding a URL attribute, such as:\n\nthat gets ignored by GitHub (but changes the URL, forcing the browser to reload every time we increase\nthe version number).\n\nIt is also possible, of course, to just remove it from cache (deleting cache in browser Privacy settings,\nor from the dev console if you’re technically minded, or by using a cache deleting extension).\n\nGenerating strudel.json\n\nYou can use @strudel/sampler to generate a strudel.json file for you, by running:\n\nSee other uses of strudel/sampler further below, under “From Disk via @strudel/sampler”.\n\nGithub Shortcut\n\nBecause loading samples from github is common, there is a shortcut:\n\nThe format is samples('github:<user>/<repo>/<branch>'). If you omit branch (like above), the main branch will be used.\nIt assumes a strudel.json file to be present at the root of the repository:\n\nFrom Disk via “Import Sounds Folder”\n\nIf you don’t want to upload your samples to the internet, you can also load them from your local disk.\nGo to the sounds tab in the REPL and open the import-sounds tab below the search bar.\nPress the “import sounds folder” button and select a folder that contains audio files.\nThe folder you select can also contain subfolders with audio files.\nExample:\n\nIn the above example the folder samples contains 2 subfolders swoop and smash, which contain audio files.\nIf you select that samples folder, the user tab (next to the import-sounds tab) will then contain 2 new sounds: swoop(3) smash(3)\nThe individual samples can the be played normally like s(\"swoop:0 swoop:1 smash:2\").\nThe samples within each sound use zero-based indexing in alphabetical order.\n\nFrom Disk via @strudel/sampler\n\nInstead of loading your samples into your browser with the “import sounds folder” button, you can also serve the samples from a local file server.\nThe easiest way to do this is using @strudel/sampler:\n\nThen you can…",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "s(\"bd sd [~ bd] sd,hh*16, misc\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "soundAlias('RolandTR808_bd', 'kick')\ns(\"kick\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "s(\"RolandTR808_bd RolandTR808_sd,RolandTR808_hh*16\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "s(\"bd sd,hh*16\").bank(\"RolandTR808\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.samples",
+  "name": "Sampler Effects",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.synths"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.loading-samples-from-file-urls"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.loading-samples-from-a-strudeljson-file"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.generating-strudeljson"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.github-shortcut"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.from-disk-via-import-sounds-folder"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.from-disk-via-strudelsampler"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.specifying-pitch"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.shabda"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.begin"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.end"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.loop"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.loopbegin"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.loopend"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.cut"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.clip"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.loopat"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.fit"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.chop"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.striate"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.slice"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.splice"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.scrub"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.samples.speed"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.samples"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

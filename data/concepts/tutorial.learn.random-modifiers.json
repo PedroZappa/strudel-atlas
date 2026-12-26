@@ -1,0 +1,118 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Random Modifiers — https://strudel.cc/learn/random-modifiers/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "These methods add random behavior to your Patterns.\n\nchoose\n\nChooses randomly from the given list of elements.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nwchoose\n\nChooses randomly from the given list of elements by giving a probability to each element\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nchooseCycles\n\nPicks one of the elements at random each cycle.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nwchooseCycles\n\nPicks one of the elements at random each cycle by giving a probability to each element\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\ndegradeBy\n\nRandomly removes events from the pattern by a given amount.…",
+  "detail": "These methods add random behavior to your Patterns.\n\nchoose\n\nChooses randomly from the given list of elements.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nwchoose\n\nChooses randomly from the given list of elements by giving a probability to each element\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nchooseCycles\n\nPicks one of the elements at random each cycle.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nwchooseCycles\n\nPicks one of the elements at random each cycle by giving a probability to each element\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\ndegradeBy\n\nRandomly removes events from the pattern by a given amount.\n0 = 0% chance of removal\n1 = 100% chance of removal\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\ndegrade\n\nRandomly removes 50% of events from the pattern. Shorthand for .degradeBy(0.5)\n\nSyntax\n\nReturns\n\nExamples\n\nundegradeBy\n\nInverse of degradeBy: Randomly removes events from the pattern by a given amount.\n0 = 100% chance of removal\n1 = 0% chance of removal\nEvents that would be removed by degradeBy are let through by undegradeBy and vice versa (see second example).\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nundegrade\n\nInverse of degrade: Randomly removes 50% of events from the pattern. Shorthand for .undegradeBy(0.5)\nEvents that would be removed by degrade are let through by undegrade and vice versa (see second example).\n\nSyntax\n\nReturns\n\nExamples\n\nsometimesBy\n\nRandomly applies the given function by the given probability.\nSimilar to someCyclesBy\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nsometimes\n\nApplies the given function with a 50% chance\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nsomeCyclesBy\n\nRandomly applies the given function by the given probability on a cycle by cycle basis.\nSimilar to sometimesBy\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nsomeCycles\n\nShorthand for .someCyclesBy(0.5, fn)\n\nSyntax\n\nReturns\n\nExamples\n\noften\n\nShorthand for .sometimesBy(0.75, fn)\n\nSyntax\n\nReturns\n\nExamples\n\nrarely\n\nShorthand for .sometimesBy(0.25, fn)\n\nSyntax\n\nReturns\n\nExamples\n\nalmostNever\n\nShorthand for .sometimesBy(0.1, fn)\n\nSyntax\n\nReturns\n\nExamples\n\nalmostAlways\n\nShorthand for .sometimesBy(0.9, fn)\n\nSyntax\n\nReturns\n\nExamples\n\nnever\n\nShorthand for .sometimesBy(0, fn) (never calls fn)\n\nSyntax\n\nReturns\n\nExamples\n\nalways\n\nShorthand for .sometimesBy(1, fn) (always calls fn)\n\nSyntax\n\nReturns\n\nExamples\n\nNext up: Conditional Modifiers",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "choose",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "xs : any",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "Pattern",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "note(\"c2 g2!2 d2 f1\").s(choose(\"sine\", \"triangle\", \"bd:6\"))",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.random-modifiers",
+  "name": "Random Modifiers",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.conditional-modifiers"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.choose"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.wchoose"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.choosecycles"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.wchoosecycles"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.degradeby"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.degrade"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.undegradeby"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.undegrade"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.sometimesby"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.sometimes"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.somecyclesby"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.never"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.random-modifiers.always"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.random-modifiers"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

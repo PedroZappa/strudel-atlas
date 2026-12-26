@@ -1,0 +1,46 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Recipes — https://strudel.cc/recipes/recipes/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "recipes"
+  ],
+  "code": "note(\"c eb g c4\")\n.clip(2).s(\"gm_electric_guitar_clean\")",
+  "complexity": "beginner",
+  "description": "An arpeggio is when the notes of a chord are played in sequence.\nWe can either write the notes by hand:\n\n…or use scales:\n\n…or chord symbols:\n\n…using off:",
+  "entity_type": "recipe",
+  "expected_behavior": null,
+  "functions_used": [],
+  "id": "recipe.recipes.recipes.arpeggios",
+  "name": "Arpeggios",
+  "package": null,
+  "packages_required": [],
+  "purpose": "An arpeggio is when the notes of a chord are played in sequence.\nWe can either write the notes by hand:\n\n…or use scales:\n\n…or chord symbols:\n\n…using off:",
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.recipes.recipes"
+    }
+  ],
+  "required_concepts": [],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.recipes.recipes"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

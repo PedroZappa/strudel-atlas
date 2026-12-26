@@ -1,0 +1,52 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Sounds — https://strudel.cc/technical-manual/sounds/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "technical-manual"
+  ],
+  "description": "Let’s take a closer look about how sounds are implemented in the webaudio output.\n\nRegistering a sound\n\nAll sounds are registered in the sound map, using the the registerSound function:\n\nWhen registerSound is called, it registers { onTrigger, data } under the given name in a nanostore map.\n\nExample\n\nThis might be a bit abstract, so here is a minimal example:\n\nYou can actually use this code in the REPL and it’ll work.\nAfter evaluating the code, you should see mysaw in listed in the sounds tab.\n\nPlaying sounds\n\nNow here is what happens when a sound is played:\nWhen the webaudio output plays a Hap…",
+  "detail": "Let’s take a closer look about how sounds are implemented in the webaudio output.\n\nRegistering a sound\n\nAll sounds are registered in the sound map, using the the registerSound function:\n\nWhen registerSound is called, it registers { onTrigger, data } under the given name in a nanostore map.\n\nExample\n\nThis might be a bit abstract, so here is a minimal example:\n\nYou can actually use this code in the REPL and it’ll work.\nAfter evaluating the code, you should see mysaw in listed in the sounds tab.\n\nPlaying sounds\n\nNow here is what happens when a sound is played:\nWhen the webaudio output plays a Hap, it will lookup and call the onTrigger function for the given s.\nThe returned node can then be connected to the rest of the standard effects chain\nHaving the stop function separate allows playing sounds via midi too, where you don’t know how long the noteon will last",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "function registerSound(\n  name: string, // The name of the sound that should be given to `s`, e.g. `mysaw`\n  // The function called by the scheduler to trigger the sound:\n  (\n    time: number, // The audio context time the sound should start\n    value: object, // The value of the `Hap`\n    onended: () => void // A callback that should be fired when the sound has ended\n  ) => {\n    node: AudioNode, // node to connect to rest of the effects chain\n    stop: (time:number) => void // a function that will stop the sound\n  },\n  data: object // meta data, only for ui logic in sounds tab\n);",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.technical-manual.sounds",
+  "name": "Sounds",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.sounds.registering-a-sound"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.sounds.playing-sounds"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.technical-manual.sounds"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

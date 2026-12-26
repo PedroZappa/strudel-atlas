@@ -47,10 +47,20 @@ fn filters_by_package() {
 #[test]
 fn symbol_search_mini_notation() {
     let atlas = Atlas::open(Path::new(env!("CARGO_MANIFEST_DIR"))).expect("open");
-    // search for euclidean symbol if present
-    let res = atlas.search("(", &SearchFilters::default(), 10);
-    // just ensure no panic and returns results or empty
-    let _ = res;
+    let res = atlas.search("[]", &SearchFilters::default(), 10);
+    assert!(
+        res.iter().any(|r| r.entity_id == "operator.mini.grouping"
+            && r.match_type == strudel_atlas::search::MatchType::Symbol),
+        "expected symbol match for []: {res:?}"
+    );
+    let euclid = atlas.search("(pulses,steps)", &SearchFilters::default(), 10);
+    assert!(
+        euclid
+            .iter()
+            .any(|r| r.entity_id == "operator.mini.euclidean"
+                && r.match_type == strudel_atlas::search::MatchType::Symbol),
+        "expected symbol match for (pulses,steps): {euclid:?}"
+    );
 }
 
 #[test]

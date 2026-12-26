@@ -1,0 +1,110 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Recipes — https://strudel.cc/recipes/recipes/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "recipes"
+  ],
+  "description": "This page shows possible ways to achieve common (or not so common) musical goals.\nThere are often many ways to do a thing and there is no right or wrong.\nThe fun part is that each representation will give you different impulses when improvising.\n\nArpeggios\n\nAn arpeggio is when the notes of a chord are played in sequence.\nWe can either write the notes by hand:\n\n…or use scales:\n\n…or chord symbols:\n\n…using off:\n\nChopping Breaks\n\nA sample can be looped and chopped like this:\n\nThis fits the break into 8 cycles + chops it in 16 pieces.\nThe chops are not audible yet, because we’re not doing any manip…",
+  "detail": "This page shows possible ways to achieve common (or not so common) musical goals.\nThere are often many ways to do a thing and there is no right or wrong.\nThe fun part is that each representation will give you different impulses when improvising.\n\nArpeggios\n\nAn arpeggio is when the notes of a chord are played in sequence.\nWe can either write the notes by hand:\n\n…or use scales:\n\n…or chord symbols:\n\n…using off:\n\nChopping Breaks\n\nA sample can be looped and chopped like this:\n\nThis fits the break into 8 cycles + chops it in 16 pieces.\nThe chops are not audible yet, because we’re not doing any manipulation.\nLet’s add randmized doubling + reversing:\n\nIf we want to specify the order of samples, we can replace chop with slice:\n\nIf we use splice instead of slice, the speed adjusts to the duration of the event:\n\nNote that we don’t need fit, because splice will do that by itself.\n\nFilter Envelopes\n\nUsing lpenv, we can make the filter move:\n\nThe type of envelope depends on the methods you’re setting. Let’s set lpa:\n\nNow the filter is attacking, rather than decaying as before (decay is the default). We can also do both\n\nYou can play around with lpa | lpd | lps | lpd to see what the filter envelope will do.\n\nLayering Sounds\n\nWe can layer sounds by separating them with ”,”:\n\nWe can control the gain of individual sounds like this:\n\nFor more control over each voice, we can use layer:\n\nHere, we give the sawtooth a vibrato and the square is moved an octave up.\nWith layer, you can use any pattern method available on each voice, so sky is the limit..\n\nOscillator Detune\n\nWe can fatten a sound by adding a detuned version to itself:\n\nTry out different values, or add another voice!\n\nPolyrhythms\n\nHere is a simple example of a polyrhythm:\n\nA polyrhythm is when 2 different tempos happen at the same time.\n\nPolymeter\n\nThis is a polymeter:\n\nA polymeter is when 2 different bar lengths play at the same tempo.\n\nPhasing\n\nThis is a phasing:\n\nPhasing happens when the same sequence plays at slightly different tempos.\n\nRunning through samples\n\nUsing run with n, we can rush through a sample bank:\n\nThis works great with sample banks that contain similar sounds, like in this case different recordings of a tabla.\nOften times, you’ll hear the beginning of the phrase not where the pattern begins.\nIn this case, I hear the beginning at the third sample, which can be accounted for with early.\n\nLet’s add some randomness:\n\nTape Warble\n\nWe can emulate a pitch warbling effect like this:\n\nSound Duration\n\nThere are a number of ways to change the sound duration. Using clip:\n\nThe value of clip is relative to the duration of each event.\nWe can also create overlaps using release:\n\nThis will smoothly fade out each sound for the given number of seconds.\nWe could also make the notes shorter by using a decay envelope:\n\nWhen using samples, we also have .end to cut relative to the sample length:\n\nCompare that to clip:\n\nor decay:\n\nWavetable Synthesis\n\nYou can loop a sample with loop / loopEnd:\n\nThis allows us to play the first 5% of the bass drum as a synth!\nTo simplify loading wavetables, any sample that starts with wt_ will be looped automatically:\n\nRunning through different wavetables can also give interesting variations:\n\n…adding a filter envelope + reverb:",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "note(\"c eb g c4\")\n.clip(2).s(\"gm_electric_guitar_clean\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "n(\"0 2 4 7\").scale(\"C:minor\")\n.clip(2).s(\"gm_electric_guitar_clean\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "n(\"0 1 2 3\").chord(\"Cm\").mode(\"above:c3\").voicing()\n.clip(2).s(\"gm_electric_guitar_clean\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "\"0\"\n.off(1/3, add(2))\n.off(1/2, add(4))\n.n()\n.scale(\"C:minor\")\n.s(\"gm_electric_guitar_clean\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.recipes.recipes",
+  "name": "Recipes",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.arpeggios"
+    },
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.chopping-breaks"
+    },
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.filter-envelopes"
+    },
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.layering-sounds"
+    },
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.oscillator-detune"
+    },
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.polyrhythms"
+    },
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.polymeter"
+    },
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.phasing"
+    },
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.running-through-samples"
+    },
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.tape-warble"
+    },
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.sound-duration"
+    },
+    {
+      "relation": "related_to",
+      "target": "recipe.recipes.recipes.wavetable-synthesis"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.recipes.recipes"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

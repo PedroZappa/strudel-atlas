@@ -130,6 +130,30 @@ fn sources_export_matches_catalog() {
 }
 
 #[test]
+fn committed_exports_match_live_cli_output() {
+    let bin = env!("CARGO_BIN_EXE_atlas");
+    let root = env!("CARGO_MANIFEST_DIR");
+    for (format, file) in [
+        ("json", "generated/dataset.json"),
+        ("compact-json", "generated/dataset.compact.json"),
+        ("markdown", "generated/reference.md"),
+        ("meta", "generated/dataset.meta.json"),
+        ("sources", "generated/sources.json"),
+    ] {
+        let output = Command::new(bin)
+            .args(["--root", root, "export", "--format", format])
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "export {format} failed");
+        assert_eq!(
+            output.stdout,
+            fs::read(Path::new(root).join(file)).unwrap(),
+            "committed {file} does not match live {format} export"
+        );
+    }
+}
+
+#[test]
 fn sources_export_reproducible() {
     let bin = env!("CARGO_BIN_EXE_atlas");
     let root = env!("CARGO_MANIFEST_DIR");

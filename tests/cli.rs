@@ -90,8 +90,148 @@ fn cli_embedded_fallback_reports_sources_and_manifest() {
     );
     let stdout = String::from_utf8_lossy(&out.stdout);
     assert!(stdout.contains("root: embedded"));
-    assert!(stdout.contains("entities: 652"));
-    assert!(stdout.contains("sources: 18"));
+    assert!(stdout.contains("entities: 979"));
+    assert!(stdout.contains("sources: 44"));
+}
+
+#[test]
+fn cli_json_search_uses_snake_case_enums() {
+    let bin = env!("CARGO_BIN_EXE_atlas");
+    let out = Command::new(bin)
+        .args([
+            "--root",
+            env!("CARGO_MANIFEST_DIR"),
+            "--format",
+            "json",
+            "search",
+            "function.jux",
+        ])
+        .output()
+        .expect("run cli");
+    assert!(out.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    let first = &value[0];
+    assert_eq!(first["entity_type"], "function");
+    assert_eq!(first["match_type"], "exact_id");
+    assert_eq!(first["verification"], "documentation_derived");
+}
+
+#[test]
+fn cli_ingest_guides_writes_isolated_candidates_and_reports_errors() {
+    use std::fs;
+    use std::path::{Path, PathBuf};
+    use std::process::Command;
+
+    let bin = env!("CARGO_BIN_EXE_atlas");
+    let repo = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let root = std::env::temp_dir().join(format!("atlas_cli_guides_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&root);
+    fs::create_dir_all(root.join("data")).unwrap();
+    fs::create_dir_all(root.join("sources")).unwrap();
+    fs::copy(
+        repo.join("data/manifest.json"),
+        root.join("data/manifest.json"),
+    )
+    .unwrap();
+    fs::copy(
+        repo.join("sources/sources.json"),
+        root.join("sources/sources.json"),
+    )
+    .unwrap();
+    let fixture = repo.join("tests/fixtures/ingestion/guides-sample.json");
+
+    let run = |args: &[&str]| {
+        Command::new(bin)
+            .args(["--root", root.to_str().unwrap()])
+            .args(args)
+            .output()
+            .expect("run cli")
+    };
+
+    let ok = run(&[
+        "ingest-guides",
+        fixture.to_str().unwrap(),
+        "--source-id",
+        "official.guide",
+    ]);
+    assert!(
+        ok.status.success(),
+        "{}",
+        String::from_utf8_lossy(&ok.stderr)
+    );
+    assert!(String::from_utf8_lossy(&ok.stdout).contains("candidates: 4"));
+    assert!(
+        root.join("candidates/concepts/tutorial.learn.mini-notation.json")
+            .exists()
+    );
+    assert!(
+        root.join("candidates/recipes/recipe.recipes.recipes.arpeggios.json")
+            .exists()
+    );
+    assert_eq!(fs::read_dir(root.join("data")).unwrap().count(), 1);
+
+    let json = run(&[
+        "--format",
+        "json",
+        "ingest-guides",
+        fixture.to_str().unwrap(),
+        "--source-id",
+        "official.guide",
+        "--overwrite",
+    ]);
+    assert!(json.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&json.stdout).unwrap();
+    assert_eq!(value["written"], 4);
+
+    let bad = run(&[
+        "ingest-guides",
+        fixture.to_str().unwrap(),
+        "--source-id",
+        "official.missing",
+    ]);
+    assert!(!bad.status.success());
+    assert!(String::from_utf8_lossy(&bad.stderr).contains("missing catalog source"));
+
+    let _ = fs::remove_dir_all(&root);
+
+    let missing_root: PathBuf =
+        std::env::temp_dir().join(format!("atlas_missing_root_{}", std::process::id()));
+    let embedded = Command::new(bin)
+        .args([
+            "--root",
+            missing_root.to_str().unwrap(),
+            "ingest-guides",
+            fixture.to_str().unwrap(),
+        ])
+        .output()
+        .expect("run cli");
+    assert!(!embedded.status.success());
+    let stderr = String::from_utf8_lossy(&embedded.stderr);
+    assert!(
+        stderr.contains("requires a dataset root") || stderr.contains("dataset not found"),
+        "{stderr}"
+    );
+}
+
+#[test]
+fn cli_ingest_guides_rejects_canonical_data_output() {
+    let bin = env!("CARGO_BIN_EXE_atlas");
+    let root = env!("CARGO_MANIFEST_DIR");
+    let out = Command::new(bin)
+        .args([
+            "--root",
+            root,
+            "ingest-guides",
+            "tests/fixtures/ingestion/guides-sample.json",
+            "--source-id",
+            "official.guide",
+            "--out",
+            "data",
+        ])
+        .output()
+        .expect("run cli");
+    assert!(!out.status.success());
+    assert!(String::from_utf8_lossy(&out.stderr).contains("outside the canonical data/ directory"));
 }
 
 #[cfg(feature = "embedded-data")]

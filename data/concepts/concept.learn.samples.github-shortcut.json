@@ -1,0 +1,54 @@
+{
+  "id": "concept.learn.samples.github-shortcut",
+  "entity_type": "concept",
+  "name": "Github Shortcut",
+  "description": "Because loading samples from github is common, there is a shortcut:\n\nThe format is samples('github:<user>/<repo>/<branch>'). If you omit branch (like above), the main branch will be used.\nIt assumes a strudel.json file to be present at the root of the repository:",
+  "attribution": "Official Strudel guide: Samples — https://strudel.cc/learn/samples/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "aliases": [],
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "tags": [
+    "guide"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.guide.learn.samples"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.samples"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "detail": "Because loading samples from github is common, there is a shortcut:\n\nThe format is samples('github:<user>/<repo>/<branch>'). If you omit branch (like above), the main branch will be used.\nIt assumes a strudel.json file to be present at the root of the repository:",
+  "examples": [
+    {
+      "name": null,
+      "code": "samples('github:tidalcycles/dirt-samples')\ns(\"bd sd bd sd,hh*16\")",
+      "description": null,
+      "verification": null
+    },
+    {
+      "name": null,
+      "code": "https://raw.githubusercontent.com/<user>/<repo>/<branch>/strudel.json",
+      "description": null,
+      "verification": null
+    }
+  ]
+}

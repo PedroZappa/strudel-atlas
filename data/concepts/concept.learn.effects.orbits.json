@@ -1,0 +1,66 @@
+{
+  "id": "concept.learn.effects.orbits",
+  "entity_type": "concept",
+  "name": "Orbits",
+  "description": "Orbits are the way in which outputs are handled in Strudel. They also prescribe which delay and reverb to associate with the dry signal.\nBy default, all orbits are mixed down to channels 1 and 2 in stereo, however with the “Multi Channel Orbits” setting\n(under Settings at the right) you can use them as individual 2 channel stereo outs (orbit i will be mapped to\nto channels 2i and 2i + 1). You can then use routers like Blackhole 16 to retrieve and record all of the channels in a DAW for later processing.\n\nThe default orbit is 1 and it is set with orbit. You may send a sound to multiple orbits v…",
+  "attribution": "Official Strudel guide: Audio Effects — https://strudel.cc/learn/effects/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "aliases": [],
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "tags": [
+    "guide"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.guide.learn.effects"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.effects"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "detail": "Orbits are the way in which outputs are handled in Strudel. They also prescribe which delay and reverb to associate with the dry signal.\nBy default, all orbits are mixed down to channels 1 and 2 in stereo, however with the “Multi Channel Orbits” setting\n(under Settings at the right) you can use them as individual 2 channel stereo outs (orbit i will be mapped to\nto channels 2i and 2i + 1). You can then use routers like Blackhole 16 to retrieve and record all of the channels in a DAW for later processing.\n\nThe default orbit is 1 and it is set with orbit. You may send a sound to multiple orbits via mininotation\n\nbut please be careful as this will create three copies of the sound behind the scenes, meaning that if they are mixed\ndown to a single output, they will triple the volume. We’ve reduced the gain here to save your ears.\n\n⚠️ There is only one delay and reverb per orbit, so please be aware that if you attempt to change the parameters on two\npatterns pointing to the same orbit, it can lead to unpredictable results. Compare, for example, this pretty pluck\nwith a large reverb:\n\nversus the same pluck with a muted kick drum coming in and overwriting the roomsize value:\n\nThis is due to them sharing the same orbit: the default of 1. It can be corrected simply by updating the orbits to be\ndistinct:",
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"white\").orbit(\"2,3,4\").gain(0.2)",
+      "description": null,
+      "verification": null
+    },
+    {
+      "name": null,
+      "code": "$: s(\"triangle*4\").decay(0.5).n(irand(12)).scale('C minor')\n.room(1).roomsize(10)",
+      "description": null,
+      "verification": null
+    },
+    {
+      "name": null,
+      "code": "$: s(\"triangle*4\").decay(0.5).n(irand(12)).scale('C minor')\n.room(1).roomsize(10)\n\n$: s(\"bd*4\").room(0.01).roomsize(0.01).postgain(0)",
+      "description": null,
+      "verification": null
+    },
+    {
+      "name": null,
+      "code": "$: s(\"triangle*4\").decay(0.5).n(irand(12)).scale('C minor')\n.room(1).roomsize(10).orbit(2)\n\n$: s(\"bd*4\").room(0.01).roomsize(0.01).postgain(0)",
+      "description": null,
+      "verification": null
+    }
+  ]
+}

@@ -1,14 +1,13 @@
 //! Ingestion from the pinned Strudel live documentation extract.
 //!
-//! External text is treated as untrusted. This module derives original Atlas
-//! descriptions and structured facts (names, aliases, parameters, return
-//! types) from the pinned JSDoc artifact. Upstream prose and code examples are
-//! deliberately not copied into candidates.
+//! External text is treated as untrusted. This module derives structured facts
+//! (names, aliases, parameters, return types) and bounded, sanitized upstream
+//! prose and code examples from the pinned JSDoc artifact.
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs::{self, OpenOptions};
 use std::io::Write;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -21,6 +20,7 @@ use crate::model::{
     InvocationKind, MethodEntity, Parameter, RelationshipRef, RelationshipType, SourceId,
     SourceRef, VerificationStatus,
 };
+use crate::text::sanitize_text;
 
 const ALLOWED_PACKAGES: &[&str] = &["core", "pattern", "tonal", "webaudio", "superdough", "draw"];
 const EXCLUDED_NAMES: &[&str] = &["print"];
@@ -460,6 +460,14 @@ pub fn write_candidates(
         let dir = out_root.join(domain_for(entity));
         fs::create_dir_all(&dir)?;
         let path = dir.join(format!("{}.json", entity.id()));
+        if let Ok(meta) = fs::symlink_metadata(&path)
+            && meta.file_type().is_symlink()
+        {
+            return Err(IngestionError::Io(std::io::Error::other(format!(
+                "symlink not allowed at candidate path: {}",
+                path.display()
+            ))));
+        }
         let mut options = OpenOptions::new();
         options.write(true);
         if overwrite {
@@ -469,7 +477,7 @@ pub fn write_candidates(
         }
         match options.open(&path) {
             Ok(mut file) => {
-                writeln!(file, "{}", entity_json(entity))?;
+                writeln!(file, "{}", entity_json(entity)?)?;
                 written += 1;
             }
             Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
@@ -547,7 +555,10 @@ fn plain_text(value: Option<&str>) -> Option<String> {
             out.push(character);
         }
     }
-    let collapsed = out.split_whitespace().collect::<Vec<_>>().join(" ");
+    let collapsed = sanitize_text(&out)
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
     let bounded: String = collapsed.chars().take(MAX_TEXT).collect();
     (!bounded.is_empty()).then_some(bounded)
 }
@@ -590,7 +601,7 @@ fn examples_of(entry: &Value) -> Vec<Example> {
                 .filter_map(Value::as_str)
                 .map(|code| Example {
                     name: None,
-                    code: code.chars().take(MAX_TEXT).collect(),
+                    code: sanitize_text(code).chars().take(MAX_TEXT).collect(),
                     description: None,
                     verification: Some(VerificationStatus::DocumentationDerived),
                 })
@@ -627,7 +638,35 @@ pub(crate) fn domain_for(entity: &Entity) -> &'static str {
         EntityType::Function => "functions",
         EntityType::Method => "methods",
         EntityType::MiniNotationOperator | EntityType::MiniNotationConstruct => "mini-notation",
-        _ => "other",
+        EntityType::Concept
+        | EntityType::Tutorial
+        | EntityType::Technique
+        | EntityType::Workflow
+        | EntityType::SyntaxConstruct
+        | EntityType::Operator
+        | EntityType::Parameter
+        | EntityType::Type
+        | EntityType::Expression
+        | EntityType::LanguageFeature
+        | EntityType::PatternOperation
+        | EntityType::PatternTransformation
+        | EntityType::TimingConstruct
+        | EntityType::ConditionalConstruct => "concepts",
+        EntityType::Package | EntityType::Module | EntityType::OutputBackend => "packages",
+        EntityType::Protocol | EntityType::Integration => "protocols",
+        EntityType::Effect | EntityType::Filter | EntityType::Envelope | EntityType::Modulator => {
+            "effects"
+        }
+        EntityType::Synthesizer | EntityType::Oscillator | EntityType::Instrument => "synthesis",
+        EntityType::Sample | EntityType::SampleBank => "samples",
+        EntityType::Note
+        | EntityType::Scale
+        | EntityType::Chord
+        | EntityType::Interval
+        | EntityType::Voicing
+        | EntityType::TuningSystem => "tonal",
+        EntityType::Recipe => "recipes",
+        EntityType::Example => "examples",
     }
 }
 
@@ -655,16 +694,27 @@ pub fn promote_candidates(
         return Err(IngestionError::ValidationFailed(validation.errors));
     }
 
-    let candidates = super::load_candidates(candidates_root)?;
+    let candidates = super::load_candidate_files(candidates_root)?;
     let mut report = PromotionReport {
         candidates: candidates.len(),
         ..Default::default()
     };
+    let mut removed_sources = Vec::new();
 
-    for entity in &candidates {
+    let same_root = atlas.root().as_os_str().is_empty() || data_root == atlas.root().join("data");
+
+    for (entity, source_path) in &candidates {
         let dir = data_root.join(domain_for(entity));
         let path = dir.join(format!("{}.json", entity.id()));
-        let is_update = atlas.get(entity.id()).is_some_and(|canonical| {
+        let canonical = atlas.get(entity.id());
+        if same_root && canonical.is_some() && !path.exists() {
+            return Err(IngestionError::ValidationFailed(vec![format!(
+                "domain mismatch: {} exists in the canonical dataset but not at {}",
+                entity.id(),
+                path.display()
+            )]));
+        }
+        let is_update = canonical.is_some_and(|canonical| {
             serde_json::to_value(canonical).ok() != serde_json::to_value(entity).ok()
         });
         if path.exists() && !is_update {
@@ -672,20 +722,31 @@ pub fn promote_candidates(
             continue;
         }
         if apply {
+            if let Ok(meta) = fs::symlink_metadata(&path)
+                && meta.file_type().is_symlink()
+            {
+                return Err(IngestionError::Io(std::io::Error::other(format!(
+                    "symlink not allowed at canonical path: {}",
+                    path.display()
+                ))));
+            }
             fs::create_dir_all(&dir)?;
-            let mut file = if is_update {
-                OpenOptions::new()
-                    .write(true)
-                    .create(true)
-                    .truncate(true)
-                    .open(&path)?
-            } else {
-                OpenOptions::new()
+            let temporary = dir.join(format!(".{}.tmp-{}.json", entity.id(), std::process::id()));
+            let result = (|| -> Result<(), IngestionError> {
+                let mut file = OpenOptions::new()
                     .write(true)
                     .create_new(true)
-                    .open(&path)?
-            };
-            writeln!(file, "{}", entity_json(entity))?;
+                    .open(&temporary)?;
+                writeln!(file, "{}", entity_json(entity)?)?;
+                file.sync_all()?;
+                fs::rename(&temporary, &path)?;
+                Ok(())
+            })();
+            if let Err(error) = result {
+                let _ = fs::remove_file(&temporary);
+                return Err(error);
+            }
+            removed_sources.push(source_path.clone());
         }
         if is_update {
             report.updated += 1;
@@ -695,30 +756,13 @@ pub fn promote_candidates(
     }
 
     if apply {
-        for path in candidate_files(candidates_root)? {
-            fs::remove_file(path)?;
+        for path in removed_sources {
+            fs::remove_file(&path)?;
             report.removed_candidate_files += 1;
         }
     }
 
     Ok(report)
-}
-
-fn candidate_files(root: &Path) -> Result<Vec<PathBuf>, std::io::Error> {
-    let mut out = Vec::new();
-    if !root.exists() {
-        return Ok(out);
-    }
-    for entry in fs::read_dir(root)? {
-        let entry = entry?;
-        let path = entry.path();
-        if path.is_dir() {
-            out.extend(candidate_files(&path)?);
-        } else if path.extension().and_then(|value| value.to_str()) == Some("json") {
-            out.push(path);
-        }
-    }
-    Ok(out)
 }
 
 fn normalize_local_name(name: &str) -> String {

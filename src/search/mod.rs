@@ -2,10 +2,13 @@
 
 use std::cmp;
 
+use serde::Serialize;
+
 use crate::model::{Entity, EntityCommon, EntityType, VerificationStatus};
 
 /// Kind of match that produced a search result.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum MatchType {
     /// Exact canonical ID match.
     ExactId,

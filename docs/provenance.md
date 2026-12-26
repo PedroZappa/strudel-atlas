@@ -55,7 +55,7 @@ The catalog currently records the official generated reference, Mini-Notation an
 
 Descriptions and examples were originally authored from the Strudel 1.2.5 live documentation extract; structured fields were later refreshed from `official.live-docs-current`, the pinned 2026-12-21 REPL page extract (`sources/strudel-docs-current.json`). Updated records retain both source references. Package `upstream_version` values were refreshed from the npm registry on 2026-12-21 (mostly 1.3.0/1.4.0). These version sets are deliberately distinct: a package-version refresh does not re-verify the documentation-derived entity fields. `upstream.reference` remains pinned at 1.2.2 because that is still the latest published `@strudel/reference`.
 
-All 18 catalog sources are `AGPL-3.0-or-later` with recorded attribution, matching the crate license. Maintainer sign-off for redistribution in the published crates.io package was recorded on 2026-12-22 (see [ADR-0012](decisions/0012-crates-io-publication.md)).
+All 44 catalog sources — including the 26 pinned official website guide pages in `sources/strudel-guides-current.json` — are `AGPL-3.0-or-later` with recorded attribution, matching the crate license. Maintainer sign-off for redistribution of the 0.1.0 crates.io package was recorded on 2026-12-22 (see [ADR-0012](decisions/0012-crates-io-publication.md)); the added guide prose and examples are bounded and credited per entity for the 0.2.0 release.
 
 `VerificationStatus` is a strict snake_case enum with the following meanings:
 

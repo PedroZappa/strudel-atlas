@@ -194,12 +194,54 @@ fn candidate_files_are_written_without_touching_canonical_data() {
 fn candidate_validation_reports_collisions_and_unresolved_targets() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let atlas = Atlas::open(root).unwrap();
-    let report = ingestion::validate_candidates(&root.join("candidates"), &atlas).unwrap();
-    assert!(
-        report.errors.is_empty(),
-        "candidate set should validate: {:#?}",
-        report.errors
-    );
+    let out =
+        std::env::temp_dir().join(format!("atlas_candidate_collisions_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&out);
+    fs::create_dir_all(out.join("functions")).unwrap();
+
+    let base = serde_json::to_value(atlas.get("function.jux").unwrap()).unwrap();
+    let mut a = base.clone();
+    a["id"] = json!("function.duplicate-a");
+    a["aliases"] = json!(["dup-alias"]);
+    a["sources"] = json!([{"source_id": "unknown.source"}]);
+    a["package"] = json!("missing");
+    a["relationships"] = json!([{"relation": "belongs_to_package", "target": "package.missing"}]);
+
+    let mut b = base.clone();
+    b["id"] = json!("function.duplicate-b");
+    b["aliases"] = json!(["dup-alias"]);
+
+    let mut c = a.clone();
+    c["aliases"] = json!([]);
+
+    let mut d = base.clone();
+    d["id"] = json!("function.duplicate-d");
+    d["aliases"] = json!(["s"]);
+
+    for (name, value) in [("a", a), ("b", b), ("c", c), ("d", d)] {
+        fs::write(
+            out.join(format!("functions/candidate-{name}.json")),
+            value.to_string(),
+        )
+        .unwrap();
+    }
+
+    let report = ingestion::validate_candidates(&out, &atlas).unwrap();
+    for expected in [
+        "duplicate id",
+        "alias collision",
+        "alias conflicts with canonical data",
+        "unknown source_id",
+        "unknown package owner",
+        "unresolved relationship target",
+    ] {
+        assert!(
+            report.errors.iter().any(|error| error.contains(expected)),
+            "missing error containing '{expected}': {:#?}",
+            report.errors
+        );
+    }
+    let _ = fs::remove_dir_all(&out);
 }
 
 #[test]
@@ -240,6 +282,98 @@ fn candidate_validation_detects_broken_records() {
     }
 
     let _ = fs::remove_dir_all(&out);
+}
+
+#[test]
+fn malformed_candidate_is_reported_and_preserved_by_promotion() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let atlas = Atlas::open(root).unwrap();
+    let base =
+        std::env::temp_dir().join(format!("atlas_malformed_candidate_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&base);
+    let candidates = base.join("candidates");
+    let data = base.join("data");
+    fs::create_dir_all(candidates.join("functions")).unwrap();
+    fs::create_dir_all(data.join("functions")).unwrap();
+    fs::write(candidates.join("functions/broken.json"), "{ not json").unwrap();
+
+    assert!(ingestion::validate_candidates(&candidates, &atlas).is_err());
+    assert!(ingestion::promote_candidates(&candidates, &data, &atlas, true).is_err());
+    assert!(candidates.join("functions/broken.json").exists());
+    assert!(
+        fs::read_dir(data.join("functions"))
+            .unwrap()
+            .next()
+            .is_none()
+    );
+
+    let _ = fs::remove_dir_all(&base);
+}
+
+#[test]
+fn promotion_deletes_only_files_it_promoted() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let atlas = Atlas::open(root).unwrap();
+    let base =
+        std::env::temp_dir().join(format!("atlas_selective_promotion_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&base);
+    let candidates = base.join("candidates");
+    let data = base.join("data");
+    fs::create_dir_all(candidates.join("functions")).unwrap();
+    fs::create_dir_all(data.join("functions")).unwrap();
+
+    // One unchanged existing record (skipped) and one new candidate (promoted).
+    let canonical_jux = atlas.get("function.jux").unwrap();
+    let canonical_text = serde_json::to_string(canonical_jux).unwrap();
+    fs::write(
+        candidates.join("functions/function.jux.json"),
+        &canonical_text,
+    )
+    .unwrap();
+    fs::write(data.join("functions/function.jux.json"), &canonical_text).unwrap();
+    let fresh = ingest_sample()
+        .candidates
+        .into_iter()
+        .find(|entity| entity.id() == "function.testglobal")
+        .unwrap();
+    ingestion::write_candidates(&[fresh], &candidates, false).unwrap();
+
+    let report = ingestion::promote_candidates(&candidates, &data, &atlas, true).unwrap();
+    assert_eq!(report.promoted, 1);
+    assert_eq!(report.skipped_existing, 1);
+    assert_eq!(report.removed_candidate_files, 1);
+    assert!(
+        !candidates
+            .join("functions/function.testglobal.json")
+            .exists()
+    );
+    assert!(candidates.join("functions/function.jux.json").exists());
+    assert!(data.join("functions/function.testglobal.json").exists());
+
+    let _ = fs::remove_dir_all(&base);
+}
+
+#[test]
+fn fetch_url_rejects_option_injection_urls() {
+    let dest = std::env::temp_dir().join(format!("atlas_fetch_reject_{}.json", std::process::id()));
+    assert!(ingestion::fetch_url("-K/path/to/curl-config", &dest).is_err());
+    assert!(ingestion::fetch_url("http://example.invalid", &dest).is_err());
+    assert!(!dest.exists());
+}
+
+#[test]
+fn symlinked_candidate_is_rejected() {
+    let base = std::env::temp_dir().join(format!("atlas_symlink_candidate_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&base);
+    fs::create_dir_all(base.join("candidates/functions")).unwrap();
+    let outside = base.join("outside.json");
+    fs::write(&outside, "{}").unwrap();
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(&outside, base.join("candidates/functions/link.json")).unwrap();
+
+    #[cfg(unix)]
+    assert!(ingestion::load_candidates(&base.join("candidates")).is_err());
+    let _ = fs::remove_dir_all(&base);
 }
 
 #[test]

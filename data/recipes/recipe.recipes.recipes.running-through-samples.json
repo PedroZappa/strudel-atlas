@@ -1,0 +1,46 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Recipes — https://strudel.cc/recipes/recipes/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "recipes"
+  ],
+  "code": "samples('bubo:fox')\nn(run(8)).s(\"ftabla\")",
+  "complexity": "beginner",
+  "description": "Using run with n, we can rush through a sample bank:\n\nThis works great with sample banks that contain similar sounds, like in this case different recordings of a tabla.\nOften times, you’ll hear the beginning of the phrase not where the pattern begins.\nIn this case, I hear the beginning at the third sample, which can be accounted for with early.\n\nLet’s add some randomness:",
+  "entity_type": "recipe",
+  "expected_behavior": null,
+  "functions_used": [],
+  "id": "recipe.recipes.recipes.running-through-samples",
+  "name": "Running through samples",
+  "package": null,
+  "packages_required": [],
+  "purpose": "Using run with n, we can rush through a sample bank:\n\nThis works great with sample banks that contain similar sounds, like in this case different recordings of a tabla.\nOften times, you’ll hear the beginning of the phrase not where the pattern begins.\nIn this case, I hear the beginning at the third sample, which can be accounted for with early.\n\nLet’s add some randomness:",
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.recipes.recipes"
+    }
+  ],
+  "required_concepts": [],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.recipes.recipes"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

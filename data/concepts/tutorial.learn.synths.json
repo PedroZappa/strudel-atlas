@@ -1,0 +1,130 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Synths — https://strudel.cc/learn/synths/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "In addition to the sampling engine, strudel comes with a synthesizer to create sounds on the fly.\n\nBasic Waveforms\n\nThe basic waveforms are sine, sawtooth, square and triangle, which can be selected via sound (or s):\n\nIf you don’t set a sound but a note the default value for sound is triangle!\n\nNoise\n\nYou can also use noise as a source by setting the waveform to: white, pink or brown. These are different\nflavours of noise, here written from hard to soft.\n\nHere’s a more musical example of how to use noise for hihats:\n\nSome amount of pink noise can also be added to any oscillator by using the no…",
+  "detail": "In addition to the sampling engine, strudel comes with a synthesizer to create sounds on the fly.\n\nBasic Waveforms\n\nThe basic waveforms are sine, sawtooth, square and triangle, which can be selected via sound (or s):\n\nIf you don’t set a sound but a note the default value for sound is triangle!\n\nNoise\n\nYou can also use noise as a source by setting the waveform to: white, pink or brown. These are different\nflavours of noise, here written from hard to soft.\n\nHere’s a more musical example of how to use noise for hihats:\n\nSome amount of pink noise can also be added to any oscillator by using the noise paremeter:\n\nYou can also use the crackle type to play some subtle noise crackles. You can control noise amount by using the density parameter:\n\nAdditive Synthesis\n\nPeriodic waveforms are composed of several harmonics above a fundamental frequency, lying at integer multiples. These overtones combine to give a sound its unique timbral quality.\n\nFor the basic waveforms, we offer you control over these harmonics with the partials and phases functions.\n\nPartials\n\npartials refers to the magnitude of each harmonic relative to the fundamental frequency. They can thus be used to spectrally filter these waveforms and tame some of their harshness:\n\npartials can also be used to construct new waveforms not present in our basic set with the ‘user’ sound source:\n\nWe may algorithmically construct lists of magnitudes with Javascript code like:\n\nwhich acts as a spectral filter. Or:\n\nwhich recovers a familiar waveform.\n\npartials is also compatible with pattern functions designed to produce lists, like randL or binaryL:\n\nand with lists of patterns:\n\nNote that the first value in the partials array controls the magnitude of the fundamental harmonic rather than the DC offset, which is fixed at 0.\n\nPhases\n\nEarlier, we mentioned that periodic waveforms can be broken into a set of harmonics above a fundamental frequency. Each harmonic has two defining properties: its magnitude (how loud it is) and its phase, which determines where in its cycle that sine wave starts when the waveform is built.\n\nThese phases too can be declared in Strudel and can give your sounds interesting depth.\n\nVibrato\n\nvib\n\nApplies a vibrato to the frequency of the oscillator.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nvibmod\n\nSets the vibrato depth in semitones. Only has an effect if vibrato | vib | v is is also set\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nFM Synthesis\n\nFM Synthesis is a technique that changes the frequency of a basic waveform rapidly to alter the timbre.\n\nYou can use fm with any of the above waveforms, although the below examples all use the default triangle wave.\n\nfm\n\nSets the Frequency Modulation of the synth.\nControls the modulation index, which defines the brightness of the sound.\n\nA number may be added afterwards to control the modulation index of\nany of the 8 individual FMs (e.g. fm3). Also, FMs may be routed into\neach other with matrix commands like fm13, which would send fm1 back into\nfm3\n\nSyntax\n\nArguments\n\nExamples\n\nfmh\n\nSets the Frequency Modulation Harmonicity Ratio.\nControls the timbre of the sound.\nWhole numbers and simple ratios sound more natural,\nwhile decimal numbers and complex ratios sound metallic.\n\nA number may be added afterwards to control the harmonicity of\nany of the 8 individual FMs (e.g. fmh2)\n\nSyntax\n\nArguments\n\nExamples\n\nfmattack\n\nAttack time for the FM envelope: time it takes to reach maximum modulation\n\nA number may be added afterwards to control the attack of the envelope of\nany of the 8 individual FMs (e.g. fmatt5)\n\nSyntax\n\nArguments\n\nExamples\n\nfmdecay\n\nDecay time for the FM envelope: seconds until the sustain level is reached after the attack phase.\n\nA number may be added afterwards to control the decay of the envelope of\nany of the 8 individual FMs (e.g. fmdec6)\n\nSyntax\n\nArguments\n\nExamples\n\nfmsustain\n\nSustain level for the FM envelope: how much modulation is applied after the decay phase\n\nA number may be added afterwards to control the sustain of the envelope of\nany of the 8 individual FMs (e.g. fmsus7)\n\nSyntax\n\nArguments\n\nExamples\n\nfmenv\n\nRamp type of fm envelope. Exp might be a bit broken..\n\nA number may be added afterwards to control the envelope of\nany of the 8 individual FMs (e.g. fmenv4)\n\nSyntax\n\nArguments\n\nExamples\n\nWavetable Synthesis\n\nStrudel can also use the sampler to load custom waveforms as a replacement of the default waveforms used by WebAudio for the base synth. A default set of more than 1000 wavetables is accessible by default (coming from the AKWF set). You can also import/use your own. A wavetable is a one-cycle waveform, which is then repeated to create a sound at the desired frequency. It is a classic but very effective synthesis technique.\n\nAny sample preceded by the wt_ prefix will be loaded as a wavetable. This means that the loop argument will be set to 1 by default. You can scan over the wavetable by using loopBegin and loopEnd as well.\n\nZZFX\n\nThe “Zuper Zmall Zound Zynth” ZZFX is also integrated in strudel.\nDeveloped by Frank Force, it is a synth and FX engine originally intended to be used for size coding games.\n\nIt has 20 parameters in total, here is a snippet that uses all:\n\nNote that you can also combine zzfx with all the other audio fx (next chapter).\n\nNext up: Audio Effects…",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "note(\"c2 <eb2 <g2 g1>>\".fast(2))\n.sound(\"<sawtooth square triangle sine>\")\n._scope()",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "sound(\"<white pink brown>\")._scope()",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "sound(\"bd*2,<white pink brown>*8\")\n.decay(.04).sustain(0)._scope()",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "note(\"c3\").noise(\"<0.1 0.25 0.5>\")._scope()",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.synths",
+  "name": "Synths",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.effects"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.basic-waveforms"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.noise"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.additive-synthesis"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.partials"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.phases"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.vib"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.vibmod"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.fm-synthesis"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.fm"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.fmh"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.fmattack"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.fmdecay"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.fmsustain"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.fmenv"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.wavetable-synthesis"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.synths.zzfx"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.synths"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Recipes — https://strudel.cc/recipes/recipes/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "recipes"
+  ],
+  "code": "note(\"<g1 bb1 d2 f1>\")\n.add(note(\"0,.1\")) // <------ chorus\n.s(\"sawtooth\").scope()",
+  "complexity": "beginner",
+  "description": "We can fatten a sound by adding a detuned version to itself:\n\nTry out different values, or add another voice!",
+  "entity_type": "recipe",
+  "expected_behavior": null,
+  "functions_used": [],
+  "id": "recipe.recipes.recipes.oscillator-detune",
+  "name": "Oscillator Detune",
+  "package": null,
+  "packages_required": [],
+  "purpose": "We can fatten a sound by adding a detuned version to itself:\n\nTry out different values, or add another voice!",
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.recipes.recipes"
+    }
+  ],
+  "required_concepts": [],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.recipes.recipes"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

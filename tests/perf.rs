@@ -1,5 +1,5 @@
 use std::path::Path;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use strudel_atlas::{Atlas, SearchFilters};
 
@@ -15,6 +15,9 @@ fn benchmark_loading_and_search() {
     let search = start.elapsed();
 
     println!("load: {load:?}, search: {search:?}, results: {}", res.len());
-    // Baseline sanity: loading should be well under a second for this dataset.
-    assert!(load.as_secs() < 5);
+    assert!(!res.is_empty());
+    // Generous CI budget derived from the v0.2.0 baseline (release ~11 ms load,
+    // ~0.5 ms search; debug ~50 ms / ~4 ms) rather than `as_secs()` truncation.
+    assert!(load < Duration::from_secs(5), "dataset load took {load:?}");
+    assert!(search < Duration::from_secs(2), "search took {search:?}");
 }

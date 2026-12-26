@@ -1,0 +1,130 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: MIDI, OSC and MQTT — https://strudel.cc/learn/input-output/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "Normally, Strudel is used to pattern sound, using its own ‘web audio’-based synthesiser called SuperDough.\n\nIt is also possible to pattern other things with Strudel, such as software and hardware synthesisers with MIDI, other software using Open Sound Control/OSC (including the SuperDirt synthesiser commonly used with Strudel’s sibling TidalCycles), or the MQTT ‘internet of things’ protocol.\n\nStrudel supports MIDI without any additional software (thanks to webmidi), just by adding methods to your pattern:\n\nmidin(inputName?)\n\nMIDI input: Opens a MIDI input port to receive MIDI control change me…",
+  "detail": "Normally, Strudel is used to pattern sound, using its own ‘web audio’-based synthesiser called SuperDough.\n\nIt is also possible to pattern other things with Strudel, such as software and hardware synthesisers with MIDI, other software using Open Sound Control/OSC (including the SuperDirt synthesiser commonly used with Strudel’s sibling TidalCycles), or the MQTT ‘internet of things’ protocol.\n\nStrudel supports MIDI without any additional software (thanks to webmidi), just by adding methods to your pattern:\n\nmidin(inputName?)\n\nMIDI input: Opens a MIDI input port to receive MIDI control change messages.\n\nThe output is a function that accepts a midi cc value to query as well as (optionally) a midi channel\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nmidikeys(inputName?)\n\nMIDI keyboard: Opens a MIDI input port to receive MIDI keyboard messages.\n\nThe note length is fixed as Superdough is not currently set up for undetermined\nnote durations\n\nThe 'midichan' control value contains the number of the channel the note is coming from\nso it could be filtered or manipulated further in the chain.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nmidi(outputName?,options?)\n\nEither connect a midi device or use the IAC Driver (Mac) or Midi Through Port (Linux) for internal midi messages.\nIf no outputName is given, it uses the first midi output it finds.\n\nIn the console, you will see a log of the available MIDI devices as soon as you run the code,\ne.g.\n\nThe .midi() function accepts an options object with the following properties:\n\nmidiport(outputName)\n\nSelects the MIDI output device to use, pattern can be used to switch between devices.\n\nMIDI port: Sets the MIDI port for the event.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nmidichan(number)\n\nSelects the MIDI channel to use. If not used, .midi will use channel 1 by default.\n\nmidicmd(command)\n\nmidicmd sends MIDI system real-time messages to control timing and transport on MIDI devices.\n\nIt supports the following commands:\n\nclock/midiClock - Sends MIDI timing clock messages\n\nstart - Sends MIDI start message\n\nstop - Sends MIDI stop message\n\ncontinue - Sends MIDI continue message\n\n// You can control the clock with a pattern and ensure it starts in sync when the repl begins.\n// Note: It might act unexpectedly if MIDI isn’t set up initially.\n\ncontrol, ccn && ccv\n\ncontrol sends MIDI control change messages to your MIDI device.\n\nccn sets the cc number. Depends on your synths midi mapping\n\nccv sets the cc value. normalized from 0 to 1.\n\nIn the above snippet, ccn is set to 74, which is the filter cutoff for many synths. ccv is controlled by a saw pattern.\nHaving everything in one pattern, the ccv pattern will be aligned to the note pattern, because the structure comes from the left by default.\nBut you can also control cc messages separately like this:\n\nInstead of setting ccn and ccv directly, you can also create mappings with midimaps:\n\nmidimaps\n\nAdds midimaps to the registry. Inside each midimap, control names (e.g. lpf) are mapped to cc numbers.\n\nSyntax\n\nArguments\n\nExamples\n\ndefaultmidimap\n\nconfigures the default midimap, which is used when no \"midimap\" port is set\n\nSyntax\n\nArguments\n\nExamples\n\nprogNum (Program Change)\n\nprogNum sends MIDI program change messages to switch between different presets/patches on your MIDI device.\nProgram change values should be numbers between 0 and 127.\n\nProgram change messages are useful for switching between different instrument sounds or presets during a performance.\nThe exact sound that each program number maps to depends on your MIDI device’s configuration.\n\nsysex, sysexid && sysexdata (System Exclusive Message)\n\nsysex sends MIDI System Exclusive (SysEx) messages to your MIDI device.\nysEx messages are device-specific commands that allow deeper control over synthesizer parameters.\nThe value should be an array of numbers between 0-255 representing the SysEx data bytes.\n\nThe exact format of SysEx messages depends on your MIDI device’s specification.\nConsult your device’s MIDI implementation guide for details on supported SysEx messages.\n\nmidibend && miditouch\n\nmidibend sets MIDI pitch bend (-1 - 1)\nmiditouch sets MIDI key after touch (0-1)\n\nIn TidalCycles, sound is usually generated using SuperDirt, which runs inside SuperCollider. Strudel also supports using SuperDirt, although it requires installing some additional software.\n\nThere is also StrudelDirt which is SuperDirt with some optimisations for working with Strudel. (A longer term aim is to merge these optimisations back into mainline SuperDirt)\n\nPrequisites\n\nTo get SuperDirt to work with Strudel, you need to\n\ninstall SuperCollider + sc3 plugins, see Tidal Docs (Install Tidal) for more info.\n\ninstall SuperDirt, or the StrudelDirt fork which is optimised for use with Strudel\n\ninstall node.js\n\ndownload Strudel Repo (or git clone, if you have git installed)\n\nrun pnpm i in the strudel directory\n\nrun pnpm run osc to start the osc server, which forwards OSC messages from Strudel REPL to SuperCollider\n\nNow you’re all set!\n\nUsage\n\nStart SuperCollider, either using SuperCollider IDE or by running sclang in a terminal\n\nOpen the Strudel REPL\n\n…or test it here:\n\nIf you now hear sound, congratulations! If not, you can get help on the #strudel channel in the TidalCycles discord.\n\nNote: if you have the ‘Audio Engine Target’ in settings set to ‘OSC’, you do not need to add .osc() to the end of your pattern.\n\nPattern.osc\n\nSends each hap as an OSC message, which can be picked up by SuperCollider or any other OSC-enabled software.\nFor more info, read MIDI & OSC in the docs\n\nSyntax\n\nReturns\n\nSuperDirt Params\n\nPlease refer to Tidal Docs for more info.\n\nBut can we use Strudel offline?\n\nMQTT is a lightweight network protocol, designed for ‘internet of things’ devices. For use with strudel, you will\nneed access to an MQTT server known as a ‘broker’ configured to accept secure ‘websocket’ connections. You could\nrun one yourself (e.g. by running mosquitto), although getting an SSL certificate that\nyour web browser will trust…",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "midin(input)",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "input : string | number",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "Promise.<function(number, number=): Pattern>",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "const cc = await midin('IAC Driver Bus 1')\nnote(\"c a f e\").lpf(cc(0).range(0, 1000)).lpq(cc(1).range(0, 10)).sound(\"sawtooth\")",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.input-output",
+  "name": "MQTT",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.midininputname"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.midikeysinputname"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.midioutputnameoptions"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.midiportoutputname"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.midichannumber"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.midicmdcommand"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.control-ccn-ccv"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.midimaps"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.defaultmidimap"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.prognum-program-change"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.sysex-sysexid-sysexdata-system-exclusive-message"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.midibend-miditouch"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.prequisites"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.usage"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.patternosc"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.superdirt-params"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.input-output.usage-1"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.input-output"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "concept.workshop.getting-started.what-is-strudel",
+  "entity_type": "concept",
+  "name": "What is Strudel?",
+  "description": "With Strudel, you can expressively write dynamic music pieces.\n\nStrudel is a version of Tidal Cycles written in JavaScript, initiated by Alex McLean and Felix Roos in 2022, quickly growing into a collective free/open source project with major contributors and maintainers including Jade Rowland and Aria.\nTidal Cycles, also known as Tidal, is a language for algorithmic pattern, and though it is most commonly used for making music, it can be used for any kind of pattern making activity, including weaving.\n\nTidal was first implemented as a library written in the Haskell functional programming lang…",
+  "attribution": "Official Strudel guide: Welcome — https://strudel.cc/workshop/getting-started/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "aliases": [],
+  "categories": [
+    "guide",
+    "workshop"
+  ],
+  "tags": [
+    "guide"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.guide.workshop.getting-started"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.workshop.getting-started"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "detail": "With Strudel, you can expressively write dynamic music pieces.\n\nStrudel is a version of Tidal Cycles written in JavaScript, initiated by Alex McLean and Felix Roos in 2022, quickly growing into a collective free/open source project with major contributors and maintainers including Jade Rowland and Aria.\nTidal Cycles, also known as Tidal, is a language for algorithmic pattern, and though it is most commonly used for making music, it can be used for any kind of pattern making activity, including weaving.\n\nTidal was first implemented as a library written in the Haskell functional programming language, and by itself it does not make any sound.\nTo make sound, it has to be connected to a sound engine, and by default this is a SuperCollider plugin called SuperDirt.\nAs such, it can be difficult for first-time users to install both Tidal Cycles and SuperDirt, as there are many small details to get right.\nStrudel however runs directly in your web browser, does not require any custom software installation, and can make sound all by itself.\n\nYou don’t need to know JavaScript or Tidal Cycles to make music with Strudel.\nThis interactive tutorial will guide you through the basics of Strudel.",
+  "examples": []
+}

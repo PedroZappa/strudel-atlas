@@ -1,0 +1,17 @@
+{
+  "retrieved_at": "2026-12-26",
+  "license": "AGPL-3.0-or-later",
+  "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "pages": [
+    {
+      "url": "https://strudel.cc/learn/mini-notation/",
+      "title": "Mini-notation",
+      "html": "<html><body><main><article id=\"article\"><div class=\"prose\">\n<h1 id=\"mini-notation\">Mini-notation</h1>\n<p>Intro prose about mini-notation &amp; patterns.</p>\n<astro-island><pre>sound(\"bd sd\")</pre></astro-island>\n<script>ignored()</script>\n<h2 id=\"-to-group\">[] to group</h2>\n<p>Grouping plays within one event. See <a href=\"/recipes/recipes/\">Recipes</a>.</p>\n<astro-island><pre>note(\"e5 [b4 c5] d5\")</pre></astro-island>\n</div></article></main></body></html>"
+    },
+    {
+      "url": "https://strudel.cc/recipes/recipes/",
+      "title": "Recipes",
+      "html": "<html><body><main><article id=\"article\"><div class=\"prose\">\n<h1 id=\"recipes\">Recipes</h1>\n<p>Common musical goals.</p>\n<h2 id=\"arpeggios\">Arpeggios</h2>\n<p>Play the notes of a chord one after another to form an arpeggio.</p>\n<astro-island><pre>note(\"c eb g c4\").clip(2)</pre></astro-island>\n<h2 id=\"arguments\">Arguments</h2>\n<p></p>\n<astro-island><pre>ignored()</pre></astro-island>\n</div></article></main></body></html>"
+    }
+  ]
+}

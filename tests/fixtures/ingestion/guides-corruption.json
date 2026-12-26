@@ -1,0 +1,12 @@
+{
+  "retrieved_at": "2026-12-26",
+  "license": "AGPL-3.0-or-later",
+  "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "pages": [
+    {
+      "url": "https://strudel.cc/learn/faq/",
+      "title": "FAQ",
+      "html": "<html><body><main><article id=\"article\"><div class=\"prose\">\n<h1 id=\"faq\">FAQ</h1>\n<p>Intro prose about FAQ &amp; patterns.</p>\n<ul><li>Outer item<script>window.dispatchEvent(new Event(\"astro:visible\"));</script><ul><li>Inner item</li></ul></li></ul>\n</li>\n<!-- <a href=\"/recipes/recipes/\">ignored comment link</a> -->\n<astro-island><pre>sound(\"bd\")</pre></astro-island>\n<astro-island><pre>// long example\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\nsound(\"bd sd hh oh \")\n</pre></astro-island>\n</div></article></main></body></html>"
+    }
+  ]
+}

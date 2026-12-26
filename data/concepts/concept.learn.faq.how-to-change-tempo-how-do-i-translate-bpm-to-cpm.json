@@ -1,0 +1,41 @@
+{
+  "id": "concept.learn.faq.how-to-change-tempo-how-do-i-translate-bpm-to-cpm",
+  "entity_type": "concept",
+  "name": "How to change tempo? How do I translate BPM to cpm?",
+  "description": "Strudel works in cycles, rather than beats, but if you assume a certain number of beats per cycle, you can convert between them.\n\nFor example, if you have your tempo in beats per minute and use 4 beats per cycle (e.g. if your track is in 4/4ths) then you can do setcpm(BPM/4)\nwhere BPM is your beats per minute.\n\nIf you have a different number of beats per bar or are using more or less beats per cycle (e.g. If you want to put only half a bar or\ntwo bars into one cycle), adjust accordingly.",
+  "attribution": "Official Strudel guide: Frequently Asked Questions — https://strudel.cc/learn/faq/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "aliases": [],
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "tags": [
+    "guide"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.guide.learn.faq"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.faq"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "detail": "Strudel works in cycles, rather than beats, but if you assume a certain number of beats per cycle, you can convert between them.\n\nFor example, if you have your tempo in beats per minute and use 4 beats per cycle (e.g. if your track is in 4/4ths) then you can do setcpm(BPM/4)\nwhere BPM is your beats per minute.\n\nIf you have a different number of beats per bar or are using more or less beats per cycle (e.g. If you want to put only half a bar or\ntwo bars into one cycle), adjust accordingly.",
+  "examples": []
+}

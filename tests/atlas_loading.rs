@@ -78,6 +78,24 @@ fn embedded_dataset_supports_lookups_and_search() {
     assert!(!atlas.search("jux", &SearchFilters::default(), 5).is_empty());
 }
 
+#[cfg(feature = "embedded-data")]
+#[test]
+fn embedded_matches_directory_dataset_content() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let disk = Atlas::open(root).expect("directory dataset");
+    let embedded = strudel_atlas::embedded::open().expect("embedded dataset");
+
+    assert_eq!(embedded.len(), disk.len());
+    assert_eq!(embedded.sources(), disk.sources());
+    assert_eq!(embedded.manifest(), disk.manifest());
+    for (id, entity) in disk.entities() {
+        let embedded_entity = embedded
+            .get(id)
+            .unwrap_or_else(|| panic!("embedded dataset missing {id}"));
+        assert_eq!(embedded_entity, entity, "embedded content differs for {id}");
+    }
+}
+
 #[test]
 fn from_entities_matches_file_loader() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));

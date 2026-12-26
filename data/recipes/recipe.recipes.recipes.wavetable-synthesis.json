@@ -1,0 +1,46 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Recipes — https://strudel.cc/recipes/recipes/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "recipes"
+  ],
+  "code": "note(\"<c eb g f>\").s(\"bd\").loop(1).loopEnd(.05).gain(.2)",
+  "complexity": "beginner",
+  "description": "You can loop a sample with loop / loopEnd:\n\nThis allows us to play the first 5% of the bass drum as a synth!\nTo simplify loading wavetables, any sample that starts with wt_ will be looped automatically:\n\nRunning through different wavetables can also give interesting variations:\n\n…adding a filter envelope + reverb:",
+  "entity_type": "recipe",
+  "expected_behavior": null,
+  "functions_used": [],
+  "id": "recipe.recipes.recipes.wavetable-synthesis",
+  "name": "Wavetable Synthesis",
+  "package": null,
+  "packages_required": [],
+  "purpose": "You can loop a sample with loop / loopEnd:\n\nThis allows us to play the first 5% of the bass drum as a synth!\nTo simplify loading wavetables, any sample that starts with wt_ will be looped automatically:\n\nRunning through different wavetables can also give interesting variations:\n\n…adding a filter envelope + reverb:",
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.recipes.recipes"
+    }
+  ],
+  "required_concepts": [],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.recipes.recipes"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

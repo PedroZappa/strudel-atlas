@@ -1,0 +1,65 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Strudel Packages — https://strudel.cc/technical-manual/packages/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "technical-manual"
+  ],
+  "description": "The strudel repo is organized as a monorepo, containing multiple npm packages.\nThe purpose of the multiple packages is to\n\norganize the codebase into more modular, encapsulated pieces\n\nbe able to opt out of certain functionalities\n\nkeep the dependencies of the core packages small\n\nOverview\n\nSee the latest published packages on npm.\nHere is an overview of all the packages:\n\nUmbrella Packages\n\nThese packages give you a batteries-included point of getting started, and most likely the thing you’d want to use in your project:\n\nrepl: The Strudel REPL as a web component.\n\nweb: Strudel library for the…",
+  "detail": "The strudel repo is organized as a monorepo, containing multiple npm packages.\nThe purpose of the multiple packages is to\n\norganize the codebase into more modular, encapsulated pieces\n\nbe able to opt out of certain functionalities\n\nkeep the dependencies of the core packages small\n\nOverview\n\nSee the latest published packages on npm.\nHere is an overview of all the packages:\n\nUmbrella Packages\n\nThese packages give you a batteries-included point of getting started, and most likely the thing you’d want to use in your project:\n\nrepl: The Strudel REPL as a web component.\n\nweb: Strudel library for the browser, without UI.\n\nTo find out more about these two, read Using Strudel in Your Project\n\nEssential Packages\n\nThese package are the most essential. You might want to use all of those if you’re using strudel in your project:\n\ncore: tidal pattern engine with core primitives\n\nmini: mini notation parser + core bindings\n\ntranspiler: user code transpiler. syntax sugar + highlighting\n\nLanguage Extensions\n\nThese packages extend the pattern language by specific functions\n\ntonal: tonal functions for scales and chords\n\nxen: microtonal / xenharmonic functions\n\nOutputs\n\nThese packages provide bindings for different ways to output strudel patterns:\n\nwebaudio: the default webaudio output\n\nosc: bindings to communicate via OSC\n\nmidi: webmidi bindings\n\ncsound: csound bindings\n\nsoundfonts: Soundfont support\n\nserial: webserial bindings\n\nOthers\n\nembed: embeddable REPL web component\n\nNo Longer Maintained\n\nreact: react hooks and components for strudel\n\neval: old code transpiler\n\ntone: bindings for Tone.js instruments and effects\n\nwebdirt: webdirt bindings, replaced by webaudio package\n\nany @strudel.cycles/* packages have been renamed to @strudel/* since version 0.10.0.\n\nTools\n\npnpm for package management, workspaces and publishing\n\nlerna for bumping versions\n\nsee CONTRIBUTING.md for more info",
+  "entity_type": "tutorial",
+  "examples": [],
+  "id": "tutorial.technical-manual.packages",
+  "name": "Strudel Packages",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.packages.overview"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.packages.umbrella-packages"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.packages.essential-packages"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.packages.language-extensions"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.packages.outputs"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.packages.no-longer-maintained"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.packages.tools"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.technical-manual.packages"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

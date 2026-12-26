@@ -1,0 +1,54 @@
+{
+  "id": "concept.learn.lfo.referencing-your-lfos-with-id",
+  "entity_type": "concept",
+  "name": "Referencing your lfos with id",
+  "description": "All the lfos are numbered from the first starting with 0, the second having an id of 1 and so on.\n\nYou can refer to this in a later call if you want to modify a specific lfo.\n\nThe id is outside of the config json (which is different from the other parameters of lfo()\n\nTry out how the sound changes when you replace the 0 with a 1.\n\nYou can also name your lfos and refer to them by name, using the id parameter",
+  "attribution": "Official Strudel guide: Low frequency oscillators (LFO) — https://strudel.cc/learn/lfo/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "aliases": [],
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "tags": [
+    "guide"
+  ],
+  "package": null,
+  "sources": [
+    {
+      "source_id": "official.guide.learn.lfo"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.lfo"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "introduced_in": null,
+    "deprecated_in": null,
+    "removed_in": null,
+    "signature_changes": [],
+    "behavior_changes": [],
+    "compatibility": [],
+    "examples": []
+  },
+  "schema_version": "1",
+  "detail": "All the lfos are numbered from the first starting with 0, the second having an id of 1 and so on.\n\nYou can refer to this in a later call if you want to modify a specific lfo.\n\nThe id is outside of the config json (which is different from the other parameters of lfo()\n\nTry out how the sound changes when you replace the 0 with a 1.\n\nYou can also name your lfos and refer to them by name, using the id parameter",
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"saw\").lfo().lpf(800)\n.lfo({s: \"<4 8 0.5>\"})\n.sometimes(x => x.lfo({dr: \"4\"},0))",
+      "description": null,
+      "verification": null
+    },
+    {
+      "name": null,
+      "code": "s(\"saw\").lfo({}, \"lfo_freq_saw\").lpf(800)\n.lfo({s: \"<4 8 0.5>\"}, \"lfo_lpf\")\n.sometimes(x => x.lfo({dr: \"4\"},\"<lfo_lpf lfo_freq_saw>\"))",
+      "description": null,
+      "verification": null
+    }
+  ]
+}

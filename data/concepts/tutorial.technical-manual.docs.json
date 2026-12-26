@@ -1,0 +1,82 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Docs — https://strudel.cc/technical-manual/docs/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "technical-manual"
+  ],
+  "description": "The docs page is built ontop of astro’s docs site.\n\nAdding a new Docs Page\n\nadd a .mdx file in a path under website/src/pages/, e.g. website/src/pages/learn/code.mdx will be available under https://strudel.cc/learn/code/ (or locally under http://localhost:4321/learn/code/)\n\nmake sure to copy the top part of another existing docs page. Adjust the title accordingly\n\nTo add a link to the sidebar, add a new entry to SIDEBAR to config.ts\n\nUsing the Mini REPL\n\nTo add a Mini REPL, make sure to import:\n\nadd a mini repl with\n\nclient:idle is required to tell astro that the repl should be interactive, se…",
+  "detail": "The docs page is built ontop of astro’s docs site.\n\nAdding a new Docs Page\n\nadd a .mdx file in a path under website/src/pages/, e.g. website/src/pages/learn/code.mdx will be available under https://strudel.cc/learn/code/ (or locally under http://localhost:4321/learn/code/)\n\nmake sure to copy the top part of another existing docs page. Adjust the title accordingly\n\nTo add a link to the sidebar, add a new entry to SIDEBAR to config.ts\n\nUsing the Mini REPL\n\nTo add a Mini REPL, make sure to import:\n\nadd a mini repl with\n\nclient:idle is required to tell astro that the repl should be interactive, see Client Directive\n\ntune: be any valid pattern code\n\npunchcard: if added, a punchcard / pianoroll visualization is renderd\n\ndrawTime: time window for drawing, defaults to [0, 4]\n\ncanvasHeight: height of the canvas, defaults to 100px\n\nSee mini-notation.mdx for usage examples\n\nIn-Source Documentation\n\nYou can add the in-source documentation for a function by using the JsDoc component. Import:\n\nUsage:\n\nname: function name, as named with @name in jsdoc\n\nh: level of heading. 0 will hide the heading. Hiding it allows using a manual heading which results in a nav link being generated in the right sidebar.\n\nhideDescription: if set, the description will be hidden\n\nWriting jsdoc\n\nDocumentation is written with jsdoc comments. Example:\n\nBefore each build, these comments will be rendered into doc.json using jsdoc-json as a template\n\nTo regenerate the doc.json file manually, run npm run jsdoc-json\n\nThe file is used by the JsDoc component to find the documentation by name\n\nAlso, it is used for the examples.test.mjs snapshot test\n\nHow does Strudel do its Testing?",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "import { MiniRepl } from '../../docs/MiniRepl';",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "<MiniRepl client:idle tune={`note(\"a3 c#4 e4 a4\")`} />",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "import { JsDoc } from '../../docs/JsDoc';",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "<JsDoc client:idle entity={docs['bandf']} h={0} />",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.technical-manual.docs",
+  "name": "Docs",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.code"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.docs.adding-a-new-docs-page"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.docs.using-the-mini-repl"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.docs.in-source-documentation"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.technical-manual.docs.writing-jsdoc"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.technical-manual.docs"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

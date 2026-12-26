@@ -1,0 +1,46 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Recipes — https://strudel.cc/recipes/recipes/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "recipes"
+  ],
+  "code": "note(\"g1 bb1 <c2 eb2> d2\")\n.s(\"sawtooth\")\n.lpf(400).lpenv(4)\n.scope()",
+  "complexity": "beginner",
+  "description": "Using lpenv, we can make the filter move:\n\nThe type of envelope depends on the methods you’re setting. Let’s set lpa:\n\nNow the filter is attacking, rather than decaying as before (decay is the default). We can also do both\n\nYou can play around with lpa | lpd | lps | lpd to see what the filter envelope will do.",
+  "entity_type": "recipe",
+  "expected_behavior": null,
+  "functions_used": [],
+  "id": "recipe.recipes.recipes.filter-envelopes",
+  "name": "Filter Envelopes",
+  "package": null,
+  "packages_required": [],
+  "purpose": "Using lpenv, we can make the filter move:\n\nThe type of envelope depends on the methods you’re setting. Let’s set lpa:\n\nNow the filter is attacking, rather than decaying as before (decay is the default). We can also do both\n\nYou can play around with lpa | lpd | lps | lpd to see what the filter envelope will do.",
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.recipes.recipes"
+    }
+  ],
+  "required_concepts": [],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.recipes.recipes"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

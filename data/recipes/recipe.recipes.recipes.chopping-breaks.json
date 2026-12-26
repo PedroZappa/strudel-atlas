@@ -1,0 +1,46 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Recipes — https://strudel.cc/recipes/recipes/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "recipes"
+  ],
+  "code": "samples('github:yaxu/clean-breaks')\ns(\"amen/4\").fit().chop(32)",
+  "complexity": "beginner",
+  "description": "A sample can be looped and chopped like this:\n\nThis fits the break into 8 cycles + chops it in 16 pieces.\nThe chops are not audible yet, because we’re not doing any manipulation.\nLet’s add randmized doubling + reversing:\n\nIf we want to specify the order of samples, we can replace chop with slice:\n\nIf we use splice instead of slice, the speed adjusts to the duration of the event:\n\nNote that we don’t need fit, because splice will do that by itself.",
+  "entity_type": "recipe",
+  "expected_behavior": null,
+  "functions_used": [],
+  "id": "recipe.recipes.recipes.chopping-breaks",
+  "name": "Chopping Breaks",
+  "package": null,
+  "packages_required": [],
+  "purpose": "A sample can be looped and chopped like this:\n\nThis fits the break into 8 cycles + chops it in 16 pieces.\nThe chops are not audible yet, because we’re not doing any manipulation.\nLet’s add randmized doubling + reversing:\n\nIf we want to specify the order of samples, we can replace chop with slice:\n\nIf we use splice instead of slice, the speed adjusts to the duration of the event:\n\nNote that we don’t need fit, because splice will do that by itself.",
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.recipes.recipes"
+    }
+  ],
+  "required_concepts": [],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.recipes.recipes"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

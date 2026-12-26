@@ -95,6 +95,18 @@ enum Commands {
         #[arg(long)]
         refresh: bool,
     },
+    IngestGuides {
+        /// Pinned guide snapshot JSON file, relative to --root or absolute.
+        source: PathBuf,
+        /// Source ID prefix; each page needs a `<prefix>.<url-path>` catalog entry.
+        #[arg(long, default_value = "official.guide")]
+        source_id: String,
+        #[arg(long, default_value = "candidates")]
+        out: PathBuf,
+        /// Replace existing candidate files instead of skipping them.
+        #[arg(long)]
+        overwrite: bool,
+    },
     Completions {
         shell: clap_complete::Shell,
     },
@@ -137,7 +149,10 @@ fn main() {
     if using_embedded
         && matches!(
             cli.command,
-            Commands::Validate | Commands::Candidates { .. } | Commands::Ingest { .. }
+            Commands::Validate
+                | Commands::Candidates { .. }
+                | Commands::Ingest { .. }
+                | Commands::IngestGuides { .. }
         )
     {
         eprintln!(
@@ -154,6 +169,24 @@ fn main() {
         }
     };
     std::process::exit(code);
+}
+
+/// Reject candidate output paths inside the canonical dataset directory.
+fn ensure_candidate_out(root: &Path, out: &Path) -> Result<(), String> {
+    let data_root = root.join("data");
+    let data_canon = data_root.canonicalize().unwrap_or(data_root);
+    let out_resolved = if out.is_absolute() {
+        out.to_path_buf()
+    } else {
+        std::env::current_dir()
+            .map_err(|error| error.to_string())?
+            .join(out)
+    };
+    let out_canon = out_resolved.canonicalize().unwrap_or(out_resolved);
+    if out_canon.starts_with(&data_canon) {
+        return Err("candidate output must be outside the canonical data/ directory".to_string());
+    }
+    Ok(())
 }
 
 /// Open a directory-backed dataset, falling back to the embedded artifacts for
@@ -201,19 +234,22 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             match cli.format {
                 OutputFormat::Json => println!(
                     "{}",
-                    serde_json::to_string_pretty(&res_to_json(&res)).unwrap()
+                    serde_json::to_string_pretty(&res_to_json(&res)?).map_err(|e| e.to_string())?
                 ),
-                OutputFormat::Compact => {
-                    println!("{}", serde_json::to_string(&res_to_json(&res)).unwrap())
-                }
+                OutputFormat::Compact => println!(
+                    "{}",
+                    serde_json::to_string(&res_to_json(&res)?).map_err(|e| e.to_string())?
+                ),
                 OutputFormat::Human => {
                     for r in &res {
                         println!(
                             "{}  {}  [{}]  {}",
                             r.entity_id,
-                            r.name,
+                            strudel_atlas::text::sanitize_text(&r.name),
                             r.match_type_priority(),
-                            r.description.clone().unwrap_or_default()
+                            strudel_atlas::text::sanitize_text(
+                                r.description.as_deref().unwrap_or_default()
+                            )
                         );
                     }
                     println!("{} results", res.len());
@@ -225,21 +261,24 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             let e = atlas.get(entity).or_else(|| atlas.resolve_alias(entity));
             match e {
                 Some(ent) => {
-                    let v = serde_json::to_value(ent).unwrap();
+                    let v = serde_json::to_value(ent).map_err(|e| e.to_string())?;
                     match cli.format {
                         OutputFormat::Json | OutputFormat::Compact => println!(
                             "{}",
                             if matches!(cli.format, OutputFormat::Compact) {
-                                serde_json::to_string(&v).unwrap()
+                                serde_json::to_string(&v).map_err(|e| e.to_string())?
                             } else {
-                                serde_json::to_string_pretty(&v).unwrap()
+                                serde_json::to_string_pretty(&v).map_err(|e| e.to_string())?
                             }
                         ),
                         OutputFormat::Human => {
                             println!("{}", ent.id());
-                            println!("name: {}", ent.common().name);
+                            println!(
+                                "name: {}",
+                                strudel_atlas::text::sanitize_text(&ent.common().name)
+                            );
                             if let Some(d) = &ent.common().description {
-                                println!("description: {d}");
+                                println!("description: {}", strudel_atlas::text::sanitize_text(d));
                             }
                             println!("package: {:?}", ent.common().package);
                             println!("categories: {:?}", ent.common().categories);
@@ -256,7 +295,7 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             let mut hits = Vec::new();
             for e in atlas.entities().values() {
                 // MiniNotation entities have symbol field; check via serialized value
-                let v = serde_json::to_value(e).unwrap();
+                let v = serde_json::to_value(e).map_err(|e| e.to_string())?;
                 if let Some(sym) = v.get("symbol").and_then(|x| x.as_str())
                     && (sym == symbol || sym.contains(symbol))
                 {
@@ -271,7 +310,10 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                 }
             } else {
                 for e in hits {
-                    println!("{}", serde_json::to_string_pretty(e).unwrap());
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(e).map_err(|e| e.to_string())?
+                    );
                 }
             }
             Ok(())
@@ -283,7 +325,10 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                 format!("package.{name}")
             };
             if let Some(e) = atlas.get(&key) {
-                println!("{}", serde_json::to_string_pretty(e).unwrap());
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(e).map_err(|e| e.to_string())?
+                );
             } else {
                 // search by package name
                 let res = atlas.search(name, &SearchFilters::default(), 5);
@@ -291,7 +336,10 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                     if r.entity_id.starts_with("package.")
                         && let Some(e) = atlas.get(&r.entity_id)
                     {
-                        println!("{}", serde_json::to_string_pretty(e).unwrap());
+                        println!(
+                            "{}",
+                            serde_json::to_string_pretty(e).map_err(|e| e.to_string())?
+                        );
                     }
                 }
             }
@@ -304,7 +352,15 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                     let id = ent.id().to_string();
                     let rels = atlas.related(&id);
                     for (r, t) in &rels {
-                        println!("{:?}  ->  {} ({})", r.relation, t.id(), t.common().name);
+                        println!(
+                            "{}  ->  {} ({})",
+                            serde_json::to_value(r.relation)
+                                .ok()
+                                .and_then(|value| value.as_str().map(str::to_string))
+                                .unwrap_or_default(),
+                            t.id(),
+                            strudel_atlas::text::sanitize_text(&t.common().name)
+                        );
                     }
                     if rels.is_empty() {
                         println!("no related entities");
@@ -318,12 +374,12 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             let res = atlas.search(query, &SearchFilters::default(), 20);
             for r in &res {
                 if let Some(e) = atlas.get(&r.entity_id) {
-                    let v = serde_json::to_value(e).unwrap();
+                    let v = serde_json::to_value(e).map_err(|e| e.to_string())?;
                     // print examples if any
                     if let Some(exs) = v.get("examples").and_then(|x| x.as_array()) {
                         for ex in exs {
                             if let Some(code) = ex.get("code").and_then(|x| x.as_str()) {
-                                println!("{}", code);
+                                println!("{}", strudel_atlas::text::sanitize_text(code));
                             }
                         }
                     }
@@ -365,34 +421,21 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             }
         }
         Commands::Export { format } => {
-            match format.as_str() {
-                "json" => {
-                    let all: Vec<_> = atlas.entities().values().collect();
-                    println!("{}", serde_json::to_string_pretty(&all).unwrap());
-                }
-                "compact-json" => {
-                    let all: Vec<_> = atlas.entities().values().collect();
-                    println!("{}", serde_json::to_string(&all).unwrap());
-                }
-                "markdown" => {
-                    for e in atlas.entities().values() {
-                        println!("# {}\n", e.common().name);
-                        if let Some(d) = &e.common().description {
-                            println!("{}\n", d);
-                        }
-                    }
-                }
-                "meta" => println!(
-                    "{}",
-                    strudel_atlas::export::dataset_metadata(
-                        atlas.manifest(),
-                        atlas.len(),
-                        atlas.sources().len()
-                    )
+            let all: Vec<_> = atlas.entities().values().collect();
+            let text = match format.as_str() {
+                "json" => strudel_atlas::export::full_json(&all),
+                "compact-json" => strudel_atlas::export::compact_json(&all),
+                "markdown" => strudel_atlas::export::markdown(&all),
+                "meta" => strudel_atlas::export::dataset_metadata(
+                    atlas.manifest(),
+                    atlas.len(),
+                    atlas.sources().len(),
                 ),
-                "sources" => println!("{}", strudel_atlas::export::source_catalog(atlas.sources())),
+                "sources" => strudel_atlas::export::source_catalog(atlas.sources()),
                 _ => return Err(format!("unknown export format: {format}")),
             }
+            .map_err(|error| error.to_string())?;
+            println!("{text}");
             Ok(())
         }
         Commands::Dataset { sub } => match sub {
@@ -495,6 +538,7 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
             };
             let source_path = resolve(source);
             let out_path = resolve(out);
+            ensure_candidate_out(&cli.root, &out_path)?;
             let result = if *refresh {
                 strudel_atlas::ingestion::ingest_live_docs_refresh(&source_path, source_id, atlas)
             } else {
@@ -517,14 +561,68 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                     println!(
                         "{}",
                         if matches!(cli.format, OutputFormat::Compact) {
-                            serde_json::to_string(&value).unwrap()
+                            serde_json::to_string(&value).map_err(|e| e.to_string())?
                         } else {
-                            serde_json::to_string_pretty(&value).unwrap()
+                            serde_json::to_string_pretty(&value).map_err(|e| e.to_string())?
                         }
                     );
                 }
                 OutputFormat::Human => {
                     println!("input entries: {}", report.input_entries);
+                    println!("candidates: {}", report.candidates);
+                    println!("written: {written}");
+                    println!("skipped existing: {}", report.skipped_existing);
+                    println!("skipped unsupported: {}", report.skipped_unsupported);
+                    println!("skipped files: {skipped_files}");
+                    for rejection in &report.rejected {
+                        println!("rejected: {rejection}");
+                    }
+                }
+            }
+            Ok(())
+        }
+        Commands::IngestGuides {
+            source,
+            source_id,
+            out,
+            overwrite,
+        } => {
+            let resolve = |path: &PathBuf| {
+                if path.is_absolute() {
+                    path.clone()
+                } else {
+                    cli.root.join(path)
+                }
+            };
+            let source_path = resolve(source);
+            let out_path = resolve(out);
+            ensure_candidate_out(&cli.root, &out_path)?;
+            let result = strudel_atlas::ingestion::ingest_guides(&source_path, source_id, atlas)
+                .map_err(|error| error.to_string())?;
+            let (written, skipped_files) = strudel_atlas::ingestion::write_candidates(
+                &result.candidates,
+                &out_path,
+                *overwrite,
+            )
+            .map_err(|error| error.to_string())?;
+            let report = &result.report;
+            match cli.format {
+                OutputFormat::Json | OutputFormat::Compact => {
+                    let mut value =
+                        serde_json::to_value(report).map_err(|error| error.to_string())?;
+                    value["written"] = json!(written);
+                    value["skipped_files"] = json!(skipped_files);
+                    println!(
+                        "{}",
+                        if matches!(cli.format, OutputFormat::Compact) {
+                            serde_json::to_string(&value).map_err(|e| e.to_string())?
+                        } else {
+                            serde_json::to_string_pretty(&value).map_err(|e| e.to_string())?
+                        }
+                    );
+                }
+                OutputFormat::Human => {
+                    println!("input pages: {}", report.input_entries);
                     println!("candidates: {}", report.candidates);
                     println!("written: {written}");
                     println!("skipped existing: {}", report.skipped_existing);
@@ -543,28 +641,33 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
 
 // helper trait for match type display
 trait MatchTypeExt {
-    fn match_type_priority(&self) -> &'static str;
+    fn match_type_priority(&self) -> String;
 }
 impl MatchTypeExt for strudel_atlas::SearchResult {
-    fn match_type_priority(&self) -> &'static str {
-        "match"
+    fn match_type_priority(&self) -> String {
+        serde_json::to_value(self.match_type)
+            .ok()
+            .and_then(|value| value.as_str().map(str::to_string))
+            .unwrap_or_else(|| "match".to_string())
     }
 }
 
-fn res_to_json(res: &[strudel_atlas::SearchResult]) -> serde_json::Value {
-    json!(
-        res.iter()
-            .map(|r| json!({
+fn res_to_json(res: &[strudel_atlas::SearchResult]) -> Result<serde_json::Value, String> {
+    let items = res
+        .iter()
+        .map(|r| {
+            Ok(json!({
                 "entity_id": r.entity_id,
                 "name": r.name,
-                "entity_type": format!("{:?}", r.entity_type),
+                "entity_type": serde_json::to_value(r.entity_type).map_err(|e| e.to_string())?,
                 "description": r.description,
-                "match_type": format!("{:?}", r.match_type),
+                "match_type": serde_json::to_value(r.match_type).map_err(|e| e.to_string())?,
                 "score": r.score,
                 "category": r.category,
                 "package": r.package,
-                "verification": format!("{:?}", r.verification),
+                "verification": serde_json::to_value(r.verification).map_err(|e| e.to_string())?,
             }))
-            .collect::<Vec<_>>()
-    )
+        })
+        .collect::<Result<Vec<_>, String>>()?;
+    Ok(json!(items))
 }

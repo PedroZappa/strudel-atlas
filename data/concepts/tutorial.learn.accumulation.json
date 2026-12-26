@@ -1,0 +1,90 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Accumulation Modifiers — https://strudel.cc/learn/accumulation/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "learn"
+  ],
+  "description": "superimpose\n\nSuperimposes the result of the given function(s) on top of the original pattern:\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nlayer\n\nLayers the result of the given function(s). Like superimpose, but without the original pattern:\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\noff\n\nSuperimposes the function result on top of the original pattern, delayed by the given time.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\necho\n\nSuperimpose and offset multiple times, gradually decreasing the velocity\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nechoWith\n\nSuperimpose and offset multiple times, applying the given fun…",
+  "detail": "superimpose\n\nSuperimposes the result of the given function(s) on top of the original pattern:\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nlayer\n\nLayers the result of the given function(s). Like superimpose, but without the original pattern:\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\noff\n\nSuperimposes the function result on top of the original pattern, delayed by the given time.\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\necho\n\nSuperimpose and offset multiple times, gradually decreasing the velocity\n\nSyntax\n\nArguments\n\nReturns\n\nExamples\n\nechoWith\n\nSuperimpose and offset multiple times, applying the given function each time.\n\nSyntax\n\nArguments\n\nExamples\n\nstut\n\nDeprecated. Like echo, but the last 2 parameters are flipped.\n\nSyntax\n\nArguments\n\nExamples\n\nThere are also Tonal Functions.",
+  "entity_type": "tutorial",
+  "examples": [
+    {
+      "code": "pattern.superimpose(funcs)",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "funcs : any",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "Pattern",
+      "description": null,
+      "name": null,
+      "verification": null
+    },
+    {
+      "code": "\"<0 2 4 6 ~ 4 ~ 2 0!3 ~!5>*8\"\n  .superimpose(x=>x.add(2))\n  .scale('C minor').note()",
+      "description": null,
+      "name": null,
+      "verification": null
+    }
+  ],
+  "id": "tutorial.learn.accumulation",
+  "name": "Accumulation Modifiers",
+  "package": null,
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.learn.tonal"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.accumulation.superimpose"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.accumulation.layer"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.accumulation.off"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.accumulation.echo"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.accumulation.echowith"
+    },
+    {
+      "relation": "related_to",
+      "target": "concept.learn.accumulation.stut"
+    }
+  ],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.accumulation"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}

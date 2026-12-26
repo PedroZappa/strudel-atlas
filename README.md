@@ -8,7 +8,7 @@ The authoritative specification is [AGENTS.md](AGENTS.md); the topic split lives
 
 ## Status
 
-Active early development. The package is at `0.1.0`, the dataset manifest declares `dataset_version: 0.1.0` and `schema_version: 1`, and the canonical dataset contains 652 entities across 11 domains. Planned capabilities are tracked in [docs/roadmap.md](docs/roadmap.md); finished phases are archived in [docs/roadmap-archive.md](docs/roadmap-archive.md).
+Active early development. The package is at `0.2.0`, the dataset manifest declares `dataset_version: 0.2.0` and `schema_version: 1`, and the canonical dataset contains 979 entities across 11 domains from 44 recorded sources, including 26 pinned official website guide pages. Planned capabilities are tracked in [docs/roadmap.md](docs/roadmap.md); finished phases are archived in [docs/roadmap-archive.md](docs/roadmap-archive.md).
 
 ## Requirements
 
@@ -38,6 +38,7 @@ cargo run -- export --format json
 cargo run -- export --format meta       # version and counts for the generated artifacts
 cargo run -- export --format sources    # source catalog with licenses and attribution
 cargo run -- ingest /path/to/live-docs.json --out candidates
+cargo run -- ingest-guides sources/strudel-guides-current.json --source-id official.guide
 ```
 
 The binary is named `atlas`. Two global options can be set before the subcommand:
@@ -49,7 +50,7 @@ cargo run -- --format json search fast --limit 5
 
 `search` also accepts `--type`, `--category`, `--package`, `--tag` and `--limit`. Shell completion scripts are generated with `atlas completions <shell>` (see `atlas completions --help` for supported shells).
 
-CLI command families: `search`, `info`, `mini`, `package`, `related`, `examples`, `validate`, `export`, `dataset info|stats`, `candidates list|validate|promote`, `ingest`, and `completions`. See [docs/cli.md](docs/cli.md) for the intended command surface.
+CLI command families: `search`, `info`, `mini`, `package`, `related`, `examples`, `validate`, `export`, `dataset info|stats`, `candidates list|validate|promote`, `ingest`, `ingest-guides`, and `completions`. See [docs/cli.md](docs/cli.md) for the intended command surface.
 
 ## Using the library
 
@@ -59,7 +60,7 @@ needing a path into this checkout:
 
 ```toml
 [dependencies]
-strudel-atlas = "0.1"
+strudel-atlas = "0.2"
 ```
 
 ```rust
@@ -119,6 +120,7 @@ The `atlas` CLI installed from crates.io works offline from any directory for re
 | --- | --- |
 | `data/` | Canonical dataset: one JSON file per entity, grouped by domain (`functions/`, `methods/`, `mini-notation/`, `packages/`, `concepts/`, `synthesis/`, `effects/`, `tonal/`, `samples/`, `protocols/`, `examples/`). `manifest.json` declares the dataset and schema versions. |
 | `sources/sources.json` | Source catalog referenced by entity `sources` fields. |
+| `sources/strudel-guides-current.json` | Pinned snapshot of 26 official `strudel.cc` guide pages used by `atlas ingest-guides`. |
 | `schemas/` | Versioned JSON Schemas for common metadata and entity types. |
 | `src/` | Library modules (`model`, `atlas`, `search`, `validation`, `export`, `ingestion`, `maintenance`) and the `atlas` binary. |
 | `candidates/` | Staging area for unreviewed ingestion candidates; empty after promotion. `atlas ingest` writes them, `atlas candidates validate` checks them and `atlas candidates promote --apply` moves reviewed records into `data/`. |

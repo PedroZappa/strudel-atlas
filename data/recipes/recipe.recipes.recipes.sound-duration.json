@@ -1,0 +1,46 @@
+{
+  "aliases": [],
+  "attribution": "Official Strudel guide: Recipes — https://strudel.cc/recipes/recipes/ — AGPL-3.0-or-later — Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
+  "categories": [
+    "guide",
+    "recipes"
+  ],
+  "code": "note(\"f ab bb c\")\n.clip(\"<2 1 .5 .25>\")",
+  "complexity": "beginner",
+  "description": "There are a number of ways to change the sound duration. Using clip:\n\nThe value of clip is relative to the duration of each event.\nWe can also create overlaps using release:\n\nThis will smoothly fade out each sound for the given number of seconds.\nWe could also make the notes shorter by using a decay envelope:\n\nWhen using samples, we also have .end to cut relative to the sample length:\n\nCompare that to clip:\n\nor decay:",
+  "entity_type": "recipe",
+  "expected_behavior": null,
+  "functions_used": [],
+  "id": "recipe.recipes.recipes.sound-duration",
+  "name": "Sound Duration",
+  "package": null,
+  "packages_required": [],
+  "purpose": "There are a number of ways to change the sound duration. Using clip:\n\nThe value of clip is relative to the duration of each event.\nWe can also create overlaps using release:\n\nThis will smoothly fade out each sound for the given number of seconds.\nWe could also make the notes shorter by using a decay envelope:\n\nWhen using samples, we also have .end to cut relative to the sample length:\n\nCompare that to clip:\n\nor decay:",
+  "relationships": [
+    {
+      "relation": "related_to",
+      "target": "tutorial.recipes.recipes"
+    }
+  ],
+  "required_concepts": [],
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "official.guide.recipes.recipes"
+    }
+  ],
+  "tags": [
+    "guide"
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {
+    "behavior_changes": [],
+    "compatibility": [],
+    "deprecated_in": null,
+    "examples": [],
+    "introduced_in": null,
+    "removed_in": null,
+    "signature_changes": []
+  }
+}
