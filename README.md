@@ -8,7 +8,7 @@ The authoritative specification is [AGENTS.md](AGENTS.md); the topic split lives
 
 ## Status
 
-Active early development. The package is at `0.2.0`, the dataset manifest declares `dataset_version: 0.2.0` and `schema_version: 1`, and the canonical dataset contains 979 entities across 11 domains from 44 recorded sources, including 26 pinned official website guide pages. Planned capabilities are tracked in [docs/roadmap.md](docs/roadmap.md); finished phases are archived in [docs/roadmap-archive.md](docs/roadmap-archive.md).
+Active early development. The package is at `0.2.1`, the dataset manifest declares `dataset_version: 0.2.1` and `schema_version: 1`, and the canonical dataset contains 985 entities across 11 domains from 45 recorded sources, including 26 pinned official website guide pages. Planned capabilities are tracked in [docs/roadmap.md](docs/roadmap.md); finished phases are archived in [docs/roadmap-archive.md](docs/roadmap-archive.md).
 
 ## Requirements
 

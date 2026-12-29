@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 — 2026-12-29
 
 - Added `generated/live-docs-normalized.json` via
   `atlas export --format live-docs-normalized`, making Atlas the single owner of
@@ -17,8 +17,7 @@
 - A-16 alignment: added `function.kabelsalat-s` (`name: S`) with pinned
   `@strudel/core@1.3.0` `Pattern.K` JSDoc provenance (LSP ADR-201).
 - Canonical dataset now has 985 entities across 45 sources;
-  `dataset_version` remains `0.2.0` (local working-tree changes pending a
-  separate release decision).
+  `dataset_version` is `0.2.1`.
 
 ## 0.2.0 — 2026-12-26
 

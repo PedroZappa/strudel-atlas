@@ -1,6 +1,6 @@
 {
   "compact_export": "generated/dataset.compact.json",
-  "dataset_version": "0.2.0",
+  "dataset_version": "0.2.1",
   "entity_count": 985,
   "entity_export": "generated/dataset.json",
   "export_format": "entity-array",

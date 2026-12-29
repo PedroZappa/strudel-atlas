@@ -38,7 +38,7 @@ mod tests {
         assert!(!atlas.is_empty());
         assert_eq!(atlas.len(), 985);
         assert_eq!(atlas.sources().len(), 45);
-        assert_eq!(atlas.manifest()["dataset_version"].as_str(), Some("0.2.0"));
+        assert_eq!(atlas.manifest()["dataset_version"].as_str(), Some("0.2.1"));
 
         let sources: Vec<serde_json::Value> =
             serde_json::from_str(SOURCES_JSON).expect("embedded sources");
@@ -46,6 +46,6 @@ mod tests {
 
         let manifest: serde_json::Value =
             serde_json::from_str(MANIFEST_JSON).expect("embedded manifest");
-        assert_eq!(manifest["dataset_version"].as_str(), Some("0.2.0"));
+        assert_eq!(manifest["dataset_version"].as_str(), Some("0.2.1"));
     }
 }

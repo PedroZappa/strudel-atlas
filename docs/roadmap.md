@@ -16,7 +16,7 @@ Phases 0–10 and 12–16 are complete; see the [archive](roadmap-archive.md). P
 
 The canonical dataset has 985 entities across 11 domains from 45 recorded sources; API and guide records are `documentation_derived`, while pinned package records for `superdough` and `pattern` are `source_verified`. `generated/live-docs-normalized.json` is the single owner of normalized upstream prose for editor consumers. The 514 candidates from the pinned JSDoc extract were promoted with `atlas candidates promote --apply` after validation, and 501 records were later refreshed with bounded upstream prose and examples carrying per-entity attribution. The 327 guide records from 26 pinned official website pages were then ingested with `atlas ingest-guides` and promoted through the same validated flow. `candidates/` is now empty. The crate can be consumed offline through the library, the CLI and deterministic generated exports, including an in-memory constructor for embedded datasets. `make verify` passes (formatting, Clippy including `missing_docs` and `missing_errors_doc`, type-check, tests and strict rustdoc), and `atlas validate` reports zero errors with three expected upstream alias warnings.
 
-Phase 0 decisions for the cross-project guide-docs plan in [`../../PLAN_GUIDE_DOCS.md`](../../PLAN_GUIDE_DOCS.md) were settled on 2026-12-26: pinned official `strudel.cc` URLs, a local path override for `strudel-mcp`, the `:StrdlMcpDoc` float in `strdl.nvim`, and existing MCP `resources/read`. Atlas Phase 1 ([`GUIDE_DOCS_HANDOFF.md`](GUIDE_DOCS_HANDOFF.md)) is complete with `dataset_version: 0.2.0`. Phases 2 (`strudel-mcp`) and 3 (`strdl.nvim`) are owned by those consumer projects.
+Phase 0 decisions for the cross-project guide-docs plan in [`../../PLAN_GUIDE_DOCS.md`](../../PLAN_GUIDE_DOCS.md) were settled on 2026-12-26: pinned official `strudel.cc` URLs, a local path override for `strudel-mcp`, the `:StrdlMcpDoc` float in `strdl.nvim`, and existing MCP `resources/read`. Atlas Phase 1 ([`GUIDE_DOCS_HANDOFF.md`](GUIDE_DOCS_HANDOFF.md)) was completed with `dataset_version: 0.2.0`, superseded by `0.2.1` on 2026-12-29. Phases 2 (`strudel-mcp`) and 3 (`strdl.nvim`) are owned by those consumer projects.
 
 ## Active work
 
@@ -45,10 +45,10 @@ authorized for implementation yet. The remaining guide-docs phases belong to
   Per-entity decisions are recorded in
   [`provenance.md`](provenance.md#entities-absent-from-the-latest-documentation-extract);
   `atlas validate` reports zero errors.
-- [ ] **A-15 (P2): upstream maintenance cadence (Phase 10).** Define how often
-  the pinned upstream sources are checked for drift, and who approves an
-  update. Operator decision. Exit criteria: the cadence is recorded in
-  `docs/maintenance.md`.
+- [x] **A-15 (P2): upstream maintenance cadence (Done 2026-12-29).** Operator
+  chose a monthly read-only drift check of pinned upstream docs, guides and
+  source, with operator approval for any dataset update; recorded in
+  [`maintenance.md`](maintenance.md#pinned-source-drift-cadence-a-15-decided-2026-12-29).
 - [x] **A-16 (P2): cross-project language-fact alignment (Done 2026-12-29).**
   Added `function.kabelsalat-s` (`name: S`) with pinned `@strudel/core@1.3.0`
   `Pattern.K` JSDoc provenance (`pattern.mjs:3788`, LSP ADR-201). The
