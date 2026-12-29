@@ -72,3 +72,33 @@ fn deterministic_ordering() {
     let ids_b: Vec<&str> = b.iter().map(|r| r.entity_id.as_str()).collect();
     assert_eq!(ids_a, ids_b);
 }
+
+#[test]
+fn short_circuit_preserves_match_priority_across_match_types() {
+    let atlas = Atlas::open(Path::new(env!("CARGO_MANIFEST_DIR"))).expect("open");
+    let default = SearchFilters::default();
+    let exact = atlas.search("function.jux", &default, 20);
+    assert_eq!(
+        exact[0].match_type,
+        strudel_atlas::search::MatchType::ExactId
+    );
+    let fuzzy = atlas.search("juxx", &default, 20);
+    assert!(
+        fuzzy.iter().any(|r| r.entity_id == "function.jux"
+            && r.match_type == strudel_atlas::search::MatchType::Fuzzy),
+        "fuzzy match must survive the short-circuit: {fuzzy:?}"
+    );
+    let symbol = atlas.search("[]", &default, 20);
+    assert!(
+        symbol
+            .iter()
+            .any(|r| r.match_type == strudel_atlas::search::MatchType::Symbol)
+    );
+    let description = atlas.search("modulate the", &default, 50);
+    assert!(
+        description
+            .iter()
+            .any(|r| r.match_type == strudel_atlas::search::MatchType::Description),
+        "description-only matches must survive the short-circuit"
+    );
+}

@@ -31,6 +31,14 @@ pub enum AtlasError {
         /// Description of the manifest problem.
         message: String,
     },
+    /// A dataset path violated symlink, depth or size confinement.
+    #[error("unsafe dataset path {path}: {reason}")]
+    UnsafeDatasetPath {
+        /// Path that was rejected.
+        path: PathBuf,
+        /// Reason for rejection.
+        reason: String,
+    },
 }
 
 /// A loaded, read-only Atlas dataset.
@@ -52,19 +60,38 @@ impl Atlas {
     /// Returns [`AtlasError::DatasetNotFound`] when `data/` is absent,
     /// [`AtlasError::Io`] when a required file cannot be read,
     /// [`AtlasError::Json`] when JSON is malformed or an entity fails model
-    /// validation, and [`AtlasError::InvalidManifest`] when the manifest is not
-    /// a JSON object.
+    /// validation, [`AtlasError::InvalidManifest`] when the manifest is not
+    /// a JSON object, and [`AtlasError::UnsafeDatasetPath`] when a symlink,
+    /// excessive depth or oversized file is encountered.
     pub fn open(root: impl AsRef<Path>) -> Result<Self, AtlasError> {
         let root = root.as_ref().to_path_buf();
         let data_root = root.join("data");
         let sources_path = root.join("sources").join("sources.json");
         let manifest_path = data_root.join("manifest.json");
 
-        if !data_root.is_dir() {
+        let data_meta = fs::symlink_metadata(&data_root)
+            .map_err(|_| AtlasError::DatasetNotFound { path: root.clone() })?;
+        if data_meta.file_type().is_symlink() {
+            return Err(AtlasError::UnsafeDatasetPath {
+                path: data_root,
+                reason: "symlinked data/ directory is rejected".to_string(),
+            });
+        }
+        if !data_meta.is_dir() {
             return Err(AtlasError::DatasetNotFound { path: root });
         }
+        for guarded in [&manifest_path, &sources_path] {
+            if let Ok(meta) = fs::symlink_metadata(guarded)
+                && meta.file_type().is_symlink()
+            {
+                return Err(AtlasError::UnsafeDatasetPath {
+                    path: guarded.clone(),
+                    reason: "symlinks are not allowed in dataset paths".to_string(),
+                });
+            }
+        }
 
-        let manifest_text = fs::read_to_string(&manifest_path)?;
+        let manifest_text = read_bounded(&manifest_path)?;
         let manifest: Value = serde_json::from_str(&manifest_text)?;
         if !manifest.is_object() {
             return Err(AtlasError::InvalidManifest {
@@ -72,16 +99,18 @@ impl Atlas {
             });
         }
 
-        let sources_text = fs::read_to_string(&sources_path)?;
+        let sources_text = read_bounded(&sources_path)?;
         let sources: Vec<SourceRecord> = serde_json::from_str(&sources_text)?;
 
         let mut entities = Vec::new();
         let mut domain_index: BTreeMap<String, Vec<String>> = BTreeMap::new();
-        for file in collect_json_files(&data_root) {
+        let mut files = Vec::new();
+        collect_json_files(&data_root, 0, MAX_DATASET_DEPTH, &mut files)?;
+        for file in files {
             if file.file_name().and_then(|s| s.to_str()) == Some("manifest.json") {
                 continue;
             }
-            let text = fs::read_to_string(&file)?;
+            let text = read_bounded(&file)?;
             let entity: Entity = serde_json::from_str(&text)?;
             let id = entity.id().to_string();
             // Domain is the first path component under data_root.
@@ -407,17 +436,58 @@ fn levenshtein(a: &str, b: &str) -> usize {
     prev[b_chars.len()]
 }
 
-fn collect_json_files(root: &Path) -> Vec<PathBuf> {
-    let mut files = Vec::new();
-    if let Ok(entries) = fs::read_dir(root) {
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if path.is_dir() {
-                files.extend(collect_json_files(&path));
-            } else if path.extension().and_then(|s| s.to_str()) == Some("json") {
-                files.push(path);
-            }
+const MAX_DATASET_DEPTH: usize = 8;
+const MAX_DATASET_FILE_BYTES: u64 = 8 * 1024 * 1024;
+
+/// Read a dataset file only if it is a regular, non-symlink file within bounds.
+fn read_bounded(path: &Path) -> Result<String, AtlasError> {
+    let meta = fs::symlink_metadata(path).map_err(|_| AtlasError::UnsafeDatasetPath {
+        path: path.to_path_buf(),
+        reason: "cannot inspect dataset file".to_string(),
+    })?;
+    if !meta.is_file() || meta.file_type().is_symlink() {
+        return Err(AtlasError::UnsafeDatasetPath {
+            path: path.to_path_buf(),
+            reason: "only regular files are allowed".to_string(),
+        });
+    }
+    if meta.len() > MAX_DATASET_FILE_BYTES {
+        return Err(AtlasError::UnsafeDatasetPath {
+            path: path.to_path_buf(),
+            reason: format!("file exceeds {MAX_DATASET_FILE_BYTES} bytes"),
+        });
+    }
+    Ok(fs::read_to_string(path)?)
+}
+
+/// Collect regular JSON files under `root`, rejecting symlinks and deep trees.
+fn collect_json_files(
+    root: &Path,
+    depth: usize,
+    max_depth: usize,
+    out: &mut Vec<PathBuf>,
+) -> Result<(), AtlasError> {
+    if depth > max_depth {
+        return Err(AtlasError::UnsafeDatasetPath {
+            path: root.to_path_buf(),
+            reason: format!("directory depth exceeds {max_depth}"),
+        });
+    }
+    for entry in fs::read_dir(root)? {
+        let entry = entry?;
+        let path = entry.path();
+        let meta = fs::symlink_metadata(&path)?;
+        if meta.file_type().is_symlink() {
+            return Err(AtlasError::UnsafeDatasetPath {
+                path,
+                reason: "symlinks are not allowed in dataset directories".to_string(),
+            });
+        }
+        if meta.is_dir() {
+            collect_json_files(&path, depth + 1, max_depth, out)?;
+        } else if meta.is_file() && path.extension().and_then(|s| s.to_str()) == Some("json") {
+            out.push(path);
         }
     }
-    files
+    Ok(())
 }

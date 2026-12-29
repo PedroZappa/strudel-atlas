@@ -88,6 +88,42 @@ pub struct SearchResult {
     pub verification: VerificationStatus,
 }
 
+/// Bounded Levenshtein edit distance; returns `max + 1` once `max` is exceeded.
+fn edit_distance_bounded(a: &str, b: &str, max: usize) -> usize {
+    if a == b {
+        return 0;
+    }
+    let a_len = a.chars().count();
+    let b_len = b.chars().count();
+    if a_len.abs_diff(b_len) > max {
+        return max + 1;
+    }
+    if a_len == 0 {
+        return b_len;
+    }
+    if b_len == 0 {
+        return a_len;
+    }
+    let a: Vec<char> = a.chars().collect();
+    let b: Vec<char> = b.chars().collect();
+    let mut prev: Vec<usize> = (0..=b.len()).collect();
+    let mut curr = vec![0usize; b.len() + 1];
+    for (i, ca) in a.iter().enumerate() {
+        curr[0] = i + 1;
+        let mut row_min = curr[0];
+        for (j, cb) in b.iter().enumerate() {
+            let cost = if ca == cb { 0 } else { 1 };
+            curr[j + 1] = cmp::min(cmp::min(curr[j] + 1, prev[j + 1] + 1), prev[j] + cost);
+            row_min = cmp::min(row_min, curr[j + 1]);
+        }
+        if row_min > max {
+            return max + 1;
+        }
+        std::mem::swap(&mut prev, &mut curr);
+    }
+    prev[b.len()]
+}
+
 /// Levenshtein edit distance.
 pub fn edit_distance(a: &str, b: &str) -> usize {
     if a == b {
@@ -116,6 +152,31 @@ pub fn edit_distance(a: &str, b: &str) -> usize {
 
 fn lower(s: &str) -> String {
     s.to_lowercase()
+}
+
+fn consider(best: &mut Option<(MatchType, i32)>, candidate: (MatchType, i32)) {
+    if best
+        .as_ref()
+        .map(|b| candidate.0.priority() < b.0.priority())
+        .unwrap_or(true)
+    {
+        *best = Some(candidate);
+    }
+}
+
+fn emit_result(entity: &Entity, best: (MatchType, i32)) -> SearchResult {
+    let common = entity.common();
+    SearchResult {
+        entity_id: common.id.as_str().to_string(),
+        name: common.name.clone(),
+        entity_type: common.entity_type,
+        description: common.description.clone(),
+        match_type: best.0,
+        score: best.1,
+        category: common.categories.first().cloned(),
+        package: common.package.clone(),
+        verification: common.verification,
+    }
 }
 
 fn passes_filters(common: &EntityCommon, filters: &SearchFilters) -> bool {
@@ -161,6 +222,12 @@ pub fn search_entities<'a>(
     if q.is_empty() {
         return Vec::new();
     }
+    let q_len = q.chars().count();
+    let fuzzy_threshold = if q_len <= 4 {
+        1
+    } else {
+        (q_len / 3).clamp(1, 3)
+    };
 
     let mut results: Vec<SearchResult> = Vec::new();
 
@@ -170,165 +237,93 @@ pub fn search_entities<'a>(
             continue;
         }
 
-        // Determine best match.
         let mut best: Option<(MatchType, i32)> = None;
-
         let id_l = lower(common.id.as_str());
         let name_l = lower(&common.name);
 
-        // Exact ID
         if id_l == q {
             best = Some((MatchType::ExactId, 1000));
-        }
-        // Exact name
-        if name_l == q {
-            let cand = (MatchType::ExactName, 900);
-            if best
-                .as_ref()
-                .map(|b| cand.0.priority() < b.0.priority())
-                .unwrap_or(true)
-            {
-                best = Some(cand);
-            }
-        }
-        // Exact alias
-        if common.aliases.iter().any(|a| lower(a) == q) {
-            let cand = (MatchType::ExactAlias, 850);
-            if best
-                .as_ref()
-                .map(|b| cand.0.priority() < b.0.priority())
-                .unwrap_or(true)
-            {
-                best = Some(cand);
-            }
-        }
-
-        // Symbol (mini-notation)
-        if let Some(sym) = entity_symbol(entity)
-            && lower(sym) == q
-        {
-            let cand = (MatchType::Symbol, 950);
-            if best
-                .as_ref()
-                .map(|b| cand.0.priority() <= b.0.priority())
-                .unwrap_or(true)
-                && best.as_ref().map(|b| cand.1 > b.1).unwrap_or(true)
-            {
-                // prefer symbol exact over exact name? keep exact id priority
-                if best
-                    .as_ref()
-                    .map(|b| b.0.priority() > cand.0.priority())
-                    .unwrap_or(true)
-                {
-                    best = Some(cand);
-                }
-            }
-        }
-
-        // Prefix
-        if id_l.starts_with(&q) || name_l.starts_with(&q) {
-            let cand = (MatchType::Prefix, 800);
-            if best
-                .as_ref()
-                .map(|b| b.0.priority() > cand.0.priority())
-                .unwrap_or(true)
-            {
-                best = Some(cand);
-            }
-        }
-
-        // Fuzzy on name/id
-        let dist_name = edit_distance(&q, &name_l);
-        let dist_id = edit_distance(&q, &id_l);
-        let dist = dist_name.min(dist_id);
-        let threshold = if q.chars().count() <= 4 {
-            1
         } else {
-            (q.chars().count() / 3).clamp(1, 3)
-        };
-        if dist > 0 && dist <= threshold {
-            let score = 700 - (dist as i32 * 50);
-            let cand = (MatchType::Fuzzy, score);
-            if best
-                .as_ref()
-                .map(|b| b.0.priority() > cand.0.priority())
-                .unwrap_or(true)
+            if name_l == q {
+                consider(&mut best, (MatchType::ExactName, 900));
+            }
+            if common.aliases.iter().any(|a| lower(a) == q) {
+                consider(&mut best, (MatchType::ExactAlias, 850));
+            }
+            if let Some(sym) = entity_symbol(entity)
+                && lower(sym) == q
             {
-                best = Some(cand);
+                consider(&mut best, (MatchType::Symbol, 950));
+            }
+            if id_l.starts_with(&q) || name_l.starts_with(&q) {
+                consider(&mut best, (MatchType::Prefix, 800));
             }
         }
 
-        // Category match
-        if common.categories.iter().any(|c| lower(c).contains(&q)) {
-            let cand = (MatchType::Category, 600);
-            if best
-                .as_ref()
-                .map(|b| b.0.priority() > cand.0.priority())
-                .unwrap_or(true)
-            {
-                best = Some(cand);
-            }
+        // A match at priority <= Fuzzy cannot be displaced by any weaker check
+        // below, so skip Levenshtein and text containment work for that entity.
+        if let Some(b) = best
+            && b.0.priority() <= MatchType::Fuzzy.priority()
+        {
+            results.push(emit_result(entity, b));
+            continue;
         }
-        // Package match
+
+        let dist_name = edit_distance_bounded(&q, &name_l, fuzzy_threshold);
+        let dist_id = edit_distance_bounded(&q, &id_l, fuzzy_threshold);
+        let dist = dist_name.min(dist_id);
+        if dist > 0 && dist <= fuzzy_threshold {
+            consider(&mut best, (MatchType::Fuzzy, 700 - dist as i32 * 50));
+        }
+
+        if let Some(b) = best
+            && b.0.priority() <= MatchType::Category.priority()
+        {
+            results.push(emit_result(entity, b));
+            continue;
+        }
+        if common.categories.iter().any(|c| lower(c).contains(&q)) {
+            consider(&mut best, (MatchType::Category, 600));
+        }
+
+        if let Some(b) = best
+            && b.0.priority() <= MatchType::Package.priority()
+        {
+            results.push(emit_result(entity, b));
+            continue;
+        }
         if common
             .package
             .as_deref()
             .map(|p| lower(p).contains(&q))
             .unwrap_or(false)
         {
-            let cand = (MatchType::Package, 580);
-            if best
-                .as_ref()
-                .map(|b| b.0.priority() > cand.0.priority())
-                .unwrap_or(true)
-            {
-                best = Some(cand);
-            }
+            consider(&mut best, (MatchType::Package, 580));
         }
-        // Description match
+
+        if let Some(b) = best
+            && b.0.priority() <= MatchType::Description.priority()
+        {
+            results.push(emit_result(entity, b));
+            continue;
+        }
         if common
             .description
             .as_deref()
             .map(|d| lower(d).contains(&q))
             .unwrap_or(false)
         {
-            let cand = (MatchType::Description, 500);
-            if best
-                .as_ref()
-                .map(|b| b.0.priority() > cand.0.priority())
-                .unwrap_or(true)
-            {
-                best = Some(cand);
-            }
+            consider(&mut best, (MatchType::Description, 500));
         }
-        // Example match (code)
-        if entity_examples_contain(entity, &q) {
-            let cand = (MatchType::Example, 400);
-            if best
-                .as_ref()
-                .map(|b| b.0.priority() > cand.0.priority())
-                .unwrap_or(true)
-            {
-                best = Some(cand);
-            }
+        if best.is_none() && entity_examples_contain(entity, &q) {
+            best = Some((MatchType::Example, 400));
         }
 
-        if let Some((mt, score)) = best {
-            results.push(SearchResult {
-                entity_id: common.id.as_str().to_string(),
-                name: common.name.clone(),
-                entity_type: common.entity_type,
-                description: common.description.clone(),
-                match_type: mt,
-                score,
-                category: common.categories.first().cloned(),
-                package: common.package.clone(),
-                verification: common.verification,
-            });
+        if let Some(b) = best {
+            results.push(emit_result(entity, b));
         }
     }
 
-    // Sort: priority asc, score desc, id asc.
     results.sort_by(|a, b| {
         let pa = a.match_type.priority();
         let pb = b.match_type.priority();
@@ -369,4 +364,34 @@ fn entity_examples_contain(entity: &Entity, q: &str) -> bool {
         _ => Vec::new(),
     };
     codes.iter().any(|c| lower(c).contains(q))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{edit_distance, edit_distance_bounded};
+
+    #[test]
+    fn bounded_edit_distance_agrees_with_full_distance_up_to_threshold() {
+        let pairs = [
+            ("jux", "jux"),
+            ("juxx", "jux"),
+            ("pattern", "patern"),
+            ("sound", "sund"),
+            ("abcdefgh", "abxdefgh"),
+            ("", "abc"),
+            ("abc", ""),
+            ("completely-different", "unrelated-text"),
+        ];
+        for (a, b) in pairs {
+            let full = edit_distance(a, b);
+            for max in 0..=4 {
+                let bounded = edit_distance_bounded(a, b, max);
+                if full <= max {
+                    assert_eq!(bounded, full, "({a}, {b}, max {max})");
+                } else {
+                    assert!(bounded > max, "({a}, {b}, max {max})");
+                }
+            }
+        }
+    }
 }

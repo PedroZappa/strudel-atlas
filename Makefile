@@ -49,7 +49,7 @@ D = $(shell tput sgr0 2>/dev/null)
 _SUCCESS = [$(GRN)SUCCESS$(D)]
 _INFO    = [$(BLU)INFO$(D)]
 
-.PHONY: all build check test fmt fmt-check lint doc doc-check generate clean verify ci docs help
+.PHONY: all build check test bench bench-check fmt fmt-check lint doc doc-check generate clean verify ci docs help
 
 #==============================================================================#
 #                                  RULES                                       #
@@ -92,6 +92,14 @@ lint:	## Run Clippy lints and treat warnings as errors
 	@echo "$(YEL)Running Clippy...$(D)"
 	@$(CARGO) clippy $(CARGO_CLIPPY_FLAGS)
 	@echo "$(YEL)* $(_SUCCESS) Clippy checks completed$(D)"
+
+##@ Performance 📊
+
+bench:	## Measure p50/p95/p99 and peak RSS and write benchmarks/baseline.json
+	@$(CARGO) run --release --quiet --example benchmark
+
+bench-check:	## Compare a fresh measurement against benchmarks/baseline.json (advisory)
+	@$(CARGO) run --release --quiet --example benchmark -- --check benchmarks/baseline.json
 
 ##@ Verification ✅
 

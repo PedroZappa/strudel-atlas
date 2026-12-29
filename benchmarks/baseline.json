@@ -1,0 +1,94 @@
+{
+  "environment": {
+    "arch": "x86_64",
+    "cpu_model": "12th Gen Intel(R) Core(TM) i9-12900KF",
+    "crate_version": "0.2.1",
+    "dataset_entities": 985,
+    "logical_cpus": 24,
+    "os": "linux",
+    "peak_rss_kib": 8560,
+    "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25) (Arch Linux rust 1:1.100.1-2)",
+    "total_memory_bytes": 33443446784
+  },
+  "method": {
+    "export_samples": 10,
+    "percentiles": "nearest-rank, ceil(q * n) - 1",
+    "samples": 30,
+    "scope": "in-process library workloads on the committed dataset; no CLI or filesystem spawn in timed loops",
+    "warmup": 5
+  },
+  "workloads": {
+    "alias_lookup": {
+      "max_ms": 0.000082,
+      "mean_ms": 0.00004063333333333335,
+      "min_ms": 0.000037,
+      "p50_ms": 0.000038,
+      "p95_ms": 0.000058,
+      "p99_ms": 0.000082,
+      "samples": 30
+    },
+    "compact_export": {
+      "max_ms": 0.987953,
+      "mean_ms": 0.8037998999999999,
+      "min_ms": 0.7526889999999999,
+      "p50_ms": 0.780904,
+      "p95_ms": 0.987953,
+      "p99_ms": 0.987953,
+      "samples": 10
+    },
+    "dataset_load": {
+      "max_ms": 16.018968,
+      "mean_ms": 11.870037866666667,
+      "min_ms": 11.159894,
+      "p50_ms": 11.521569000000001,
+      "p95_ms": 12.856193,
+      "p99_ms": 16.018968,
+      "samples": 30
+    },
+    "exact_lookup": {
+      "max_ms": 0.000187,
+      "mean_ms": 0.0000475,
+      "min_ms": 0.00004,
+      "p50_ms": 0.000041,
+      "p95_ms": 0.000065,
+      "p99_ms": 0.000187,
+      "samples": 30
+    },
+    "filtered_search": {
+      "max_ms": 0.107144,
+      "mean_ms": 0.08361076666666666,
+      "min_ms": 0.07980100000000001,
+      "p50_ms": 0.082437,
+      "p95_ms": 0.09117499999999999,
+      "p99_ms": 0.107144,
+      "samples": 30
+    },
+    "fuzzy_search": {
+      "max_ms": 0.29115599999999997,
+      "mean_ms": 0.2682939333333333,
+      "min_ms": 0.25567199999999995,
+      "p50_ms": 0.26587099999999997,
+      "p95_ms": 0.285215,
+      "p99_ms": 0.29115599999999997,
+      "samples": 30
+    },
+    "prefix_search": {
+      "max_ms": 0.30367000000000005,
+      "mean_ms": 0.2674282333333334,
+      "min_ms": 0.25489300000000004,
+      "p50_ms": 0.265183,
+      "p95_ms": 0.29074,
+      "p99_ms": 0.30367000000000005,
+      "samples": 30
+    },
+    "relationship_lookup": {
+      "max_ms": 0.000166,
+      "mean_ms": 0.00009906666666666668,
+      "min_ms": 0.000094,
+      "p50_ms": 0.000095,
+      "p95_ms": 0.000124,
+      "p99_ms": 0.000166,
+      "samples": 30
+    }
+  }
+}

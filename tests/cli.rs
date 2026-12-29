@@ -245,3 +245,121 @@ fn cli_embedded_fallback_rejects_directory_backed_commands() {
     assert!(!out.status.success());
     assert!(String::from_utf8_lossy(&out.stderr).contains("requires a dataset root"));
 }
+
+#[test]
+fn cli_rejects_symlinked_dataset_paths() {
+    use std::{fs, os::unix::fs::symlink};
+
+    let bin = env!("CARGO_BIN_EXE_atlas");
+    let root = env!("CARGO_MANIFEST_DIR");
+    let temp = std::env::temp_dir().join(format!(
+        "atlas-symlink-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .expect("clock")
+            .as_nanos()
+    ));
+    fs::create_dir_all(&temp).expect("create temp root");
+    symlink(format!("{root}/data"), temp.join("data")).expect("symlink data");
+    symlink(format!("{root}/sources"), temp.join("sources")).expect("symlink sources");
+    let out = Command::new(bin)
+        .args(["--root", temp.to_str().expect("temp path"), "search", "jux"])
+        .output()
+        .expect("run cli");
+    assert!(
+        !out.status.success(),
+        "symlinked dataset root must be rejected"
+    );
+    let _ = fs::remove_dir_all(&temp);
+}
+
+#[test]
+fn cli_rejects_candidate_out_through_symlinked_parent() {
+    use std::{fs, os::unix::fs::symlink};
+
+    let bin = env!("CARGO_BIN_EXE_atlas");
+    let root = env!("CARGO_MANIFEST_DIR");
+    let temp = std::env::temp_dir().join(format!(
+        "atlas-out-link-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .expect("clock")
+            .as_nanos()
+    ));
+    fs::create_dir_all(&temp).expect("create temp dir");
+    symlink(format!("{root}/data"), temp.join("alias")).expect("symlink alias");
+    let out = Command::new(bin)
+        .args([
+            "--root",
+            root,
+            "ingest",
+            "sources/strudel-docs-current.json",
+            "--out",
+            temp.join("alias/escape.json").to_str().expect("out path"),
+        ])
+        .output()
+        .expect("run cli");
+    assert!(
+        !out.status.success(),
+        "symlinked parent inside data/ must be rejected"
+    );
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(stderr.contains("outside the canonical data/"), "{stderr}");
+    let _ = fs::remove_dir_all(&temp);
+}
+
+#[test]
+fn cli_examples_sanitize_ansi_escapes() {
+    use std::fs;
+
+    let bin = env!("CARGO_BIN_EXE_atlas");
+    let root = env!("CARGO_MANIFEST_DIR");
+    let temp = std::env::temp_dir().join(format!(
+        "atlas-ansi-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .expect("clock")
+            .as_nanos()
+    ));
+    fs::create_dir_all(temp.join("data/functions")).expect("create data dir");
+    fs::create_dir_all(temp.join("sources")).expect("create sources dir");
+    fs::copy(
+        format!("{root}/sources/sources.json"),
+        temp.join("sources/sources.json"),
+    )
+    .expect("copy sources");
+    fs::copy(
+        format!("{root}/data/manifest.json"),
+        temp.join("data/manifest.json"),
+    )
+    .expect("copy manifest");
+    let code = format!("note(\"c4\") {}RED{}", char::from(0x1b), char::from(0x1b));
+    let mut entity: serde_json::Value = serde_json::from_str(
+        &fs::read_to_string(format!("{root}/data/functions/jux.json"))
+            .expect("read template entity"),
+    )
+    .expect("parse template entity");
+    entity["id"] = serde_json::json!("function.sanitize-demo");
+    entity["name"] = serde_json::json!("sanitizeDemo");
+    entity["examples"][0]["code"] = serde_json::json!(code);
+    fs::write(
+        temp.join("data/functions/function.sanitize-demo.json"),
+        entity.to_string(),
+    )
+    .expect("write entity");
+    let out = Command::new(bin)
+        .args([
+            "--root",
+            temp.to_str().expect("temp path"),
+            "examples",
+            "sanitize",
+        ])
+        .output()
+        .expect("run cli");
+    assert!(out.status.success());
+    assert!(!out.stdout.contains(&0x1b), "ANSI escape must be sanitized");
+    let _ = fs::remove_dir_all(&temp);
+}

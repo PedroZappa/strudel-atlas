@@ -174,7 +174,9 @@ fn main() {
 /// Reject candidate output paths inside the canonical dataset directory.
 fn ensure_candidate_out(root: &Path, out: &Path) -> Result<(), String> {
     let data_root = root.join("data");
-    let data_canon = data_root.canonicalize().unwrap_or(data_root);
+    let data_canon = data_root
+        .canonicalize()
+        .unwrap_or_else(|_| data_root.clone());
     let out_resolved = if out.is_absolute() {
         out.to_path_buf()
     } else {
@@ -182,7 +184,25 @@ fn ensure_candidate_out(root: &Path, out: &Path) -> Result<(), String> {
             .map_err(|error| error.to_string())?
             .join(out)
     };
-    let out_canon = out_resolved.canonicalize().unwrap_or(out_resolved);
+    // Canonicalize the nearest existing ancestor and append any remaining
+    // components, so a symlinked parent cannot hide a path inside data/.
+    let mut ancestor = out_resolved.as_path();
+    let mut missing = Vec::new();
+    while !ancestor.exists() {
+        match (ancestor.file_name(), ancestor.parent()) {
+            (Some(name), Some(parent)) => {
+                missing.push(name.to_os_string());
+                ancestor = parent;
+            }
+            _ => break,
+        }
+    }
+    let mut out_canon = ancestor
+        .canonicalize()
+        .map_err(|error| format!("cannot resolve candidate output path: {error}"))?;
+    for component in missing.iter().rev() {
+        out_canon.push(component);
+    }
     if out_canon.starts_with(&data_canon) {
         return Err("candidate output must be outside the canonical data/ directory".to_string());
     }
@@ -384,7 +404,7 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                         }
                     }
                     if let Some(code) = v.get("code").and_then(|x| x.as_str()) {
-                        println!("{}", code);
+                        println!("{}", strudel_atlas::text::sanitize_text(code));
                     }
                 }
             }
