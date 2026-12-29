@@ -1,0 +1,56 @@
+{
+  "id": "operator.mini.degrade",
+  "entity_type": "mini_notation_operator",
+  "name": "Degrade",
+  "description": "Seeded random deletion: a? drops with 50% probability, a?0.8 with 80%, and extra ? halve the keep probability.",
+  "aliases": [],
+  "categories": [
+    "mini-notation"
+  ],
+  "tags": [
+    "mini-notation",
+    "syntax"
+  ],
+  "package": "mini",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.mini-notation"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.mini"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "symbol": "?",
+  "semantics": "Seeded random deletion: a? drops with 50% probability, a?0.8 with 80%, and extra ? halve the keep probability.",
+  "operand_rules": [
+    "event",
+    "probability"
+  ],
+  "constraints": [],
+  "nesting_rules": null,
+  "precedence": null,
+  "associativity": null,
+  "parser_mappings": [
+    {
+      "parser": "tree-sitter-strudel@3.0.2",
+      "node_type": "mini_degrade"
+    }
+  ],
+  "ast_mapping": null,
+  "examples": [
+    {
+      "name": null,
+      "code": "note(\"[f4 f5 c5 a4]?0.2*4\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ],
+  "attribution": "Official Strudel mini-notation guide — https://strudel.cc/learn/mini-notation/ — AGPL-3.0-or-later — Strudel contributors"
+}

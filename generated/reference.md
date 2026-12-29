@@ -3831,6 +3831,13 @@ Like jux, but flips the ears each cycle.
 
 Like juxBy, except it flips the ears each cycle.
 
+## S
+
+- ID: `function.kabelsalat-s`
+- Type: `function`
+
+Kabelsalat helper for wrapping Strudel expressions, documented in @strudel/core@1.3.0 Pattern.K JSDoc.
+
 ## _keyDown
 
 - ID: `function.keydown`
@@ -7373,6 +7380,20 @@ Plays a portion of a pattern, specified by the beginning and end of a time span.
 
 Plays one element per cycle.
 
+## Alternation
+
+- ID: `operator.mini.alternation`
+- Type: `mini_notation_operator`
+
+Plays one alternative per visit (one per cycle at the top level).
+
+## Degrade
+
+- ID: `operator.mini.degrade`
+- Type: `mini_notation_operator`
+
+Seeded random deletion: a? drops with 50% probability, a?0.8 with 80%, and extra ? halve the keep probability.
+
 ## Division
 
 - ID: `operator.mini.division`
@@ -7393,6 +7414,13 @@ Gives an event additional temporal weight.
 - Type: `mini_notation_operator`
 
 Expands an event into a Euclidean rhythm.
+
+## Feet
+
+- ID: `operator.mini.feet`
+- Type: `mini_notation_operator`
+
+Feet shorthand: a . b c equals a [b c]; whitespace around . changes its meaning.
 
 ## Grouping
 
@@ -7449,6 +7477,20 @@ Creates silence for an event slot.
 - Type: `mini_notation_operator`
 
 Separates events within one cycle.
+
+## Step marker
+
+- ID: `operator.mini.step-marker`
+- Type: `mini_notation_operator`
+
+Marks the first step of a sequence for _steps timing.
+
+## Tail
+
+- ID: `operator.mini.tail`
+- Type: `mini_notation_operator`
+
+Multiple values per event, e.g. sound:n:gain or control parameter lists.
 
 ## @strudel/codemirror
 

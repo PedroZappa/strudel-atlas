@@ -1,0 +1,55 @@
+{
+  "id": "operator.mini.step-marker",
+  "entity_type": "mini_notation_operator",
+  "name": "Step marker",
+  "description": "Marks the first step of a sequence for _steps timing.",
+  "aliases": [],
+  "categories": [
+    "mini-notation"
+  ],
+  "tags": [
+    "mini-notation",
+    "syntax"
+  ],
+  "package": "mini",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.mini-notation"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.mini"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "symbol": "^",
+  "semantics": "Marks the first step of a sequence for _steps timing.",
+  "operand_rules": [
+    "sequence"
+  ],
+  "constraints": [],
+  "nesting_rules": null,
+  "precedence": null,
+  "associativity": null,
+  "parser_mappings": [
+    {
+      "parser": "tree-sitter-strudel@3.0.2",
+      "node_type": "mini_step"
+    }
+  ],
+  "ast_mapping": null,
+  "examples": [
+    {
+      "name": null,
+      "code": "s(\"^[a b] c\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ],
+  "attribution": "Official Strudel mini-notation guide — https://strudel.cc/learn/mini-notation/ — AGPL-3.0-or-later — Strudel contributors"
+}

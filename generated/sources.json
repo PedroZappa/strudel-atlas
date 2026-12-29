@@ -696,5 +696,21 @@
     "license": "AGPL-3.0-or-later",
     "attribution": "Strudel contributors; pinned page snapshot in sources/strudel-guides-current.json",
     "schema_version": "1"
+  },
+  {
+    "source_id": "upstream.main-e1928d26",
+    "name": "Strudel upstream main source tree (e1928d26)",
+    "url": "https://codeberg.org/uzu/strudel",
+    "source_type": "upstream_source_code",
+    "publisher_or_project": "strudel",
+    "upstream_package": null,
+    "upstream_version": "main tree e1928d264770b49decfafa7cd7b79678b3460dee",
+    "retrieval": {
+      "retrieved_at": "2026-12-29",
+      "method": "http_get"
+    },
+    "license": "AGPL-3.0-or-later",
+    "attribution": "Authoritative upstream source verified against the main tree at 2026-12-29; Strudel contributors",
+    "schema_version": "1"
   }
 ]

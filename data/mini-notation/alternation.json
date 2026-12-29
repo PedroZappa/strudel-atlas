@@ -1,0 +1,55 @@
+{
+  "id": "operator.mini.alternation",
+  "entity_type": "mini_notation_operator",
+  "name": "Alternation",
+  "description": "Plays one alternative per visit (one per cycle at the top level).",
+  "aliases": [],
+  "categories": [
+    "mini-notation"
+  ],
+  "tags": [
+    "mini-notation",
+    "syntax"
+  ],
+  "package": "mini",
+  "sources": [
+    {
+      "source_id": "official.guide.learn.mini-notation"
+    }
+  ],
+  "relationships": [
+    {
+      "relation": "belongs_to_package",
+      "target": "package.mini"
+    }
+  ],
+  "verification": "documentation_derived",
+  "version": null,
+  "version_metadata": {},
+  "schema_version": "1",
+  "symbol": "<>",
+  "semantics": "Plays one alternative per visit (one per cycle at the top level).",
+  "operand_rules": [
+    "alternatives"
+  ],
+  "constraints": [],
+  "nesting_rules": null,
+  "precedence": null,
+  "associativity": null,
+  "parser_mappings": [
+    {
+      "parser": "tree-sitter-strudel@3.0.2",
+      "node_type": "mini_choice"
+    }
+  ],
+  "ast_mapping": null,
+  "examples": [
+    {
+      "name": null,
+      "code": "sound(\"<bd sd>\")",
+      "description": null,
+      "verification": "documentation_derived"
+    }
+  ],
+  "attribution": "Official Strudel mini-notation guide — https://strudel.cc/learn/mini-notation/ — AGPL-3.0-or-later — Strudel contributors"
+}

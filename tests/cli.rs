@@ -90,8 +90,8 @@ fn cli_embedded_fallback_reports_sources_and_manifest() {
     );
     let stdout = String::from_utf8_lossy(&out.stdout);
     assert!(stdout.contains("root: embedded"));
-    assert!(stdout.contains("entities: 979"));
-    assert!(stdout.contains("sources: 44"));
+    assert!(stdout.contains("entities: 985"));
+    assert!(stdout.contains("sources: 45"));
 }
 
 #[test]

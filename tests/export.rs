@@ -97,6 +97,10 @@ fn export_metadata_matches_dataset() {
     assert_eq!(meta["export_format"], "entity-array");
     assert_eq!(meta["entity_export"], "generated/dataset.json");
     assert_eq!(meta["sources_export"], "generated/sources.json");
+    assert_eq!(
+        meta["live_docs_export"],
+        "generated/live-docs-normalized.json"
+    );
 }
 
 #[test]
@@ -139,6 +143,10 @@ fn committed_exports_match_live_cli_output() {
         ("markdown", "generated/reference.md"),
         ("meta", "generated/dataset.meta.json"),
         ("sources", "generated/sources.json"),
+        (
+            "live-docs-normalized",
+            "generated/live-docs-normalized.json",
+        ),
     ] {
         let output = Command::new(bin)
             .args(["--root", root, "export", "--format", format])

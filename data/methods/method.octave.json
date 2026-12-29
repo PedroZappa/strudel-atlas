@@ -16,6 +16,9 @@
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "upstream.main-e1928d26"
     }
   ],
   "relationships": [
@@ -24,7 +27,7 @@
       "target": "package.core"
     }
   ],
-  "verification": "documentation_derived",
+  "verification": "source_verified",
   "version": null,
   "version_metadata": {
     "introduced_in": null,
@@ -52,5 +55,6 @@
   ],
   "returns": "Pattern",
   "constraints": [],
-  "examples": []
+  "examples": [],
+  "attribution": "Verified in uzu/strudel main tree e1928d26 (2026-12-29), packages/core/controls.mjs:2531,2540: Public upstream control `@name octave` / `oct` tagged `superdirt` (not in the web REPL)."
 }

@@ -69,11 +69,29 @@ All 44 catalog sources — including the 26 pinned official website guide pages 
 
 ## Entities absent from the latest documentation extract
 
-Thirteen promoted entities are sourced only from `official.live-docs` (the earlier Strudel 1.2.5 live documentation extract) and do not appear in the newer pinned `official.live-docs-current` extract:
+The 13 promoted entities sourced only from `official.live-docs` (Strudel 1.2.5)
+and absent from `official.live-docs-current` were verified on 2026-12-29 against
+the authoritative upstream `uzu/strudel` main tree `e1928d26` via the pinned
+source `upstream.main-e1928d26`. All 13 exist upstream; none was removed, so all
+are retained with `verification: source_verified` and exact file/line
+attribution. Absence from a documentation extract is not evidence of removal
+(`AGENTS.md` §7.2).
 
-`function.applygraduallowpass`, `function.euclidrot`, `function.exportcheckpoint`, `function.getallchanneldata`, `function.keydown`, `function.olaprocessor`, `function.randomsample`, `method.choose`, `method.cpm`, `method.fadetime`, `method.octave`, `method.panspan`, `method.pansplay`.
-
-These records remain `documentation_derived` with `version: null` and their original source reference. Absence from a documentation extract is not evidence of upstream removal or deprecation (`AGENTS.md` §7.2), so their status is left unchanged rather than fabricated. Verify against the upstream source repository before marking any of them deprecated or removing them.
+| Entity ID | Upstream evidence (main tree `e1928d26`) | Decision |
+| --- | --- | --- |
+| `function.applygraduallowpass` | `packages/superdough/reverbGen.mjs:88` (`var applyGradualLowpass`) | Retain as unexported internal helper |
+| `function.euclidrot` | `packages/pattern/euclid.mjs:218` (`register(['euclidrot', 'euclidRot'], ...)`) | Retain as registered public method |
+| `function.exportcheckpoint` | `packages/webaudio/webaudio.mjs:20,27` (`getExportCheckpoints`, `ExportCheckpoint` type) | Retain as internal webaudio helper/type |
+| `function.getallchanneldata` | `packages/superdough/reverbGen.mjs:123` (`var getAllChannelData`) | Retain as unexported internal helper |
+| `function.keydown` | `packages/pattern/signal.mjs:1095` (`export function _keyDown`) | Retain as exported underscore helper |
+| `function.olaprocessor` | `packages/superdough/ola-processor.js:7` (`class OLAProcessor`) | Retain as internal worklet class |
+| `function.randomsample` | `packages/superdough/reverbGen.mjs:133` (`var randomSample`) | Retain as unexported internal helper |
+| `method.choose` | `packages/pattern/signal.mjs:639` (`@name choose`) | Retain as public pattern method |
+| `method.cpm` | `packages/core/repl.mjs:259` (`register('cpm', ...)`) | Retain as public REPL-injected method |
+| `method.fadetime` | `packages/core/controls.mjs:2314,2324` (`@name fadeTime`, `@tags superdirt`) | Retain as public upstream `superdirt` control |
+| `method.octave` | `packages/core/controls.mjs:2531,2540` (`@name octave`, `@tags superdirt`) | Retain as public upstream `superdirt` control |
+| `method.panspan` | `packages/core/controls.mjs:2610,2619` (`@name panspan`, `@tags superdirt`) | Retain as public upstream `superdirt` control |
+| `method.pansplay` | `packages/core/controls.mjs:2623,2632` (`@name pansplay`, `@tags superdirt`) | Retain as public upstream `superdirt` control |
 
 ## Discrepancies
 

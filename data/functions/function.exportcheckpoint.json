@@ -12,6 +12,9 @@
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "upstream.main-e1928d26"
     }
   ],
   "relationships": [
@@ -20,7 +23,7 @@
       "target": "package.webaudio"
     }
   ],
-  "verification": "documentation_derived",
+  "verification": "source_verified",
   "version": null,
   "version_metadata": {
     "introduced_in": null,
@@ -37,5 +40,6 @@
   "parameters": [],
   "returns": null,
   "constraints": [],
-  "examples": []
+  "examples": [],
+  "attribution": "Verified in uzu/strudel main tree e1928d26 (2026-12-29), packages/webaudio/webaudio.mjs:20,27: Internal `getExportCheckpoints` helper and `ExportCheckpoint` type; not exported as a user-facing function."
 }

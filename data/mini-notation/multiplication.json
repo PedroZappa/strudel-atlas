@@ -35,7 +35,12 @@
   "nesting_rules": null,
   "precedence": null,
   "associativity": null,
-  "parser_mappings": [],
+  "parser_mappings": [
+    {
+      "parser": "tree-sitter-strudel@3.0.2",
+      "node_type": "mini_fast"
+    }
+  ],
   "ast_mapping": null,
   "examples": [
     {

@@ -27,7 +27,7 @@
   "version_metadata": {},
   "schema_version": "1",
   "symbol": "(pulses,steps)",
-  "semantics": "Expands an event into a Euclidean rhythm.",
+  "semantics": "Expands an event into a Euclidean rhythm with optional rotation; negative pulses invert and negative steps are legato.",
   "operand_rules": [
     "pulses",
     "steps",
@@ -37,12 +37,23 @@
   "nesting_rules": null,
   "precedence": null,
   "associativity": null,
-  "parser_mappings": [],
+  "parser_mappings": [
+    {
+      "parser": "tree-sitter-strudel@3.0.2",
+      "node_type": "mini_euclidean"
+    }
+  ],
   "ast_mapping": null,
   "examples": [
     {
       "name": null,
       "code": "bd(3,8)",
+      "description": null,
+      "verification": "documentation_derived"
+    },
+    {
+      "name": null,
+      "code": "sound(\"bd,rim(3,8,1)\")",
       "description": null,
       "verification": "documentation_derived"
     }

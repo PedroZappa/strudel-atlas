@@ -12,6 +12,9 @@
   "sources": [
     {
       "source_id": "official.live-docs"
+    },
+    {
+      "source_id": "upstream.main-e1928d26"
     }
   ],
   "relationships": [
@@ -20,7 +23,7 @@
       "target": "package.superdough"
     }
   ],
-  "verification": "documentation_derived",
+  "verification": "source_verified",
   "version": null,
   "version_metadata": {
     "introduced_in": null,
@@ -48,5 +51,6 @@
   ],
   "returns": "Array.<!Float32Array>",
   "constraints": [],
-  "examples": []
+  "examples": [],
+  "attribution": "Verified in uzu/strudel main tree e1928d26 (2026-12-29), packages/superdough/reverbGen.mjs:123: Unexported internal helper `var getAllChannelData`; not a public documented API."
 }

@@ -123,6 +123,7 @@ generate: build	## Regenerate committed export artifacts from canonical data
 	@$(CARGO) run --quiet -- --root "$(CURDIR)" export --format markdown > generated/reference.md
 	@$(CARGO) run --quiet -- --root "$(CURDIR)" export --format meta > generated/dataset.meta.json
 	@$(CARGO) run --quiet -- --root "$(CURDIR)" export --format sources > generated/sources.json
+	@$(CARGO) run --quiet -- --root "$(CURDIR)" export --format live-docs-normalized > generated/live-docs-normalized.json
 	@echo "$(YEL)* $(_SUCCESS) Exports regenerated$(D)"
 
 ##@ Utility Rules 🛠

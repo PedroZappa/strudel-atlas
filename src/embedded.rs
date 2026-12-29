@@ -36,8 +36,8 @@ mod tests {
     fn embedded_artifacts_parse() {
         let atlas = open().expect("embedded dataset");
         assert!(!atlas.is_empty());
-        assert_eq!(atlas.len(), 979);
-        assert_eq!(atlas.sources().len(), 44);
+        assert_eq!(atlas.len(), 985);
+        assert_eq!(atlas.sources().len(), 45);
         assert_eq!(atlas.manifest()["dataset_version"].as_str(), Some("0.2.0"));
 
         let sources: Vec<serde_json::Value> =

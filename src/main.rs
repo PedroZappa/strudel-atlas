@@ -432,6 +432,18 @@ fn run(atlas: &Atlas, cli: &Cli) -> Result<(), String> {
                     atlas.sources().len(),
                 ),
                 "sources" => strudel_atlas::export::source_catalog(atlas.sources()),
+                "live-docs-normalized" => {
+                    let root = if atlas.root().as_os_str().is_empty() {
+                        Path::new(".")
+                    } else {
+                        atlas.root()
+                    };
+                    let source = root.join("sources").join("strudel-docs-current.json");
+                    Ok(
+                        strudel_atlas::export::live_docs::normalized_live_docs(&source)
+                            .map_err(|error| error.to_string())?,
+                    )
+                }
                 _ => return Err(format!("unknown export format: {format}")),
             }
             .map_err(|error| error.to_string())?;

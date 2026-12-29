@@ -1,5 +1,7 @@
 //! Reproducible exports for Strudel Atlas.
 
+pub mod live_docs;
+
 use serde_json::{Value, json, to_string_pretty};
 
 use crate::model::{Entity, SourceRecord};
@@ -70,6 +72,7 @@ pub fn dataset_metadata(
         "compact_export": "generated/dataset.compact.json",
         "markdown_export": "generated/reference.md",
         "sources_export": "generated/sources.json",
+        "live_docs_export": "generated/live-docs-normalized.json",
         "export_format": "entity-array"
     }))
 }
